@@ -1,0 +1,144 @@
+.icon-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 1999;
+  background: var(--color-bg-card);
+  backdrop-filter: blur(16px);
+  border-radius: 22px;
+  border: 1px solid var(--color-border-light);
+  padding: 9px 18px;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-glow-hover);
+}
+
+.dock-container {
+  display: flex;
+  flex-direction: row;
+  gap: 14px;
+  position: relative;
+}
+
+.dock-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dock-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-text-muted);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+}
+
+.dock-icon {
+  font-size: 28px;
+  transition: all var(--transition-fast);
+}
+
+.dock-link:hover {
+  color: var(--color-primary);
+  transform: translateY(-5px) scale(1.15);
+}
+
+.dock-item.active .dock-link {
+  color: var(--color-primary);
+  position: relative;
+}
+
+.dock-item.active .dock-icon {
+  transform: scale(1.05);
+}
+
+.dock-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  height: 3px;
+  width: 20px;
+  border-radius: 12px;
+  background: var(--gradient-primary);
+  pointer-events: none;
+}
+
+.dock-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  background: var(--color-bg-card);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 4px 16px;
+  z-index: 9999;
+  white-space: nowrap;
+  animation: tooltipFade 0.2s ease-out;
+  pointer-events: none;
+}
+
+.tooltip-text {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  letter-spacing: 0.3px;
+}
+
+@keyframes tooltipFade {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .icon-dock {
+    border-radius: 16px;
+    padding: 12px;
+  }
+
+  .dock-container {
+    gap: 6px;
+  }
+
+  .dock-link {
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--color-text-muted);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+  }
+
+  .dock-icon {
+    font-size: 18px;
+    transition: all var(--transition-fast);
+  }
+
+  .dock-tooltip {
+    border-radius: 6px;
+    padding: 1px 8px;
+  }
+
+  .tooltip-text {
+    font-size: 11px;
+  }
+}

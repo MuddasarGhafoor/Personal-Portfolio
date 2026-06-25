@@ -1,0 +1,212 @@
+.attractive-section-header {
+  position: relative;
+  width: 100%;
+  padding: 14px 28px;
+  overflow: hidden;
+  min-height: 20vh;
+  text-align: start;
+}
+
+.header-container {
+  max-width: 90%;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.unified-neon-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, var(--color-primary) 0px, var(--color-primary) 1px, transparent 1px, transparent 8px),
+    repeating-linear-gradient(90deg, var(--color-accent) 0px, var(--color-accent) 1px, transparent 1px, transparent 8px);
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.attractive-section-header.neon,
+.attractive-section-header.retro,
+.attractive-section-header.glassmorphic,
+.attractive-section-header.brutalist,
+.attractive-section-header.cosmic,
+.attractive-section-header.aurora {
+  background: var(--color-bg);
+  position: relative;
+  border: 1px solid var(--color-border);
+}
+
+.unified-subtitle-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.unified-subtitle {
+  display: inline-flex;
+  align-items: center;
+}
+
+.neon-subtitle-variant {
+  font-family: monospace;
+  font-size: 14px;
+  color: var(--color-primary);
+}
+
+.neon-subtitle-variant .neon-bracket {
+  color: var(--color-accent);
+  font-weight: bold;
+  margin: 0 3px;
+}
+
+.retro-subtitle-variant span {
+  background: var(--color-bg-dark);
+  color: var(--color-primary);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-radius: 20px;
+  box-shadow: 2px 2px 0 var(--color-secondary);
+  transform: rotate(-1deg);
+}
+
+.glass-subtitle-variant {
+  gap: 8px;
+  background: var(--color-bg-card);
+  backdrop-filter: blur(8px);
+  padding: 2px 14px;
+  border-radius: 30px;
+  border: 1px solid var(--color-border);
+}
+
+.glass-subtitle-variant i {
+  font-size: 8px;
+  color: var(--color-primary);
+}
+
+.glass-subtitle-variant span {
+  font-size: 12px;
+  color: var(--color-primary);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.brutalist-subtitle-variant span {
+  font-family: monospace;
+  font-size: 12px;
+  background: var(--color-bg-dark);
+  color: var(--color-primary);
+  padding: 2px 8px;
+  font-weight: bold;
+}
+
+.cosmic-subtitle-variant span {
+  font-size: 12px;
+  color: var(--color-primary);
+  letter-spacing: 3px;
+  font-family: monospace;
+  background: var(--color-bg-dark);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.aurora-subtitle-variant span {
+  font-size: 12px;
+  color: var(--color-primary);
+  letter-spacing: 2px;
+  background: var(--color-bg-card-alt);
+  padding: 2px 12px;
+  border-radius: 4px;
+}
+
+.unified-title {
+  font-size: 48px;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  text-align: right;
+  line-height: 1;
+  margin-bottom: 8px;
+  padding: 8px 0;
+}
+
+.unified-description {
+  width: 100%;
+}
+
+.unified-description p {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  text-align: start;
+  line-height: 1;
+}
+
+.unified-end-animation {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 11px;
+  width: 100%;
+}
+
+.unified-end-animation i {
+  font-size: 8px;
+  color: var(--color-primary);
+  animation: retroHeartbeat 1s ease-in-out infinite;
+}
+
+.unified-end-animation i:nth-child(2) {
+  animation-delay: 0.15s;
+  color: var(--color-secondary);
+}
+
+.unified-end-animation i:nth-child(3) {
+  animation-delay: 0.3s;
+  color: var(--color-accent);
+}
+
+@keyframes retroHeartbeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@media (max-width: 768px) {
+  .unified-title {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-container {
+    max-width: 100%;
+  }
+
+  .neon-subtitle-variant span,
+  .retro-subtitle-variant span,
+  .glass-subtitle-variant span,
+  .brutalist-subtitle-variant span,
+  .cosmic-subtitle-variant span,
+  .aurora-subtitle-variant span {
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+
+  .unified-title {
+    font-size: 28px;
+  }
+
+  .unified-description p {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,131 @@
+'use client';
+
+import { useState, useEffect, useRef } from 'react';
+import { useTheme } from '@/components/ThemeWidget/ThemeContext';
+import { themeConfigs } from '@/lib/data';
+import './minimal-theme-widget.css';
+
+export default function MinimalThemeWidget() {
+  const [isOpen, setIsOpen] = useState(false);
+  const { mode, colorTheme, toggleMode, setColorTheme } = useTheme();
+  const widgetRef = useRef<HTMLDivElement>(null);
+
+  const toggleWidget = () => setIsOpen(!isOpen);
+  const closeWidget = () => setIsOpen(false);
+
+  const handleColorThemeChange = (themeId: typeof themeConfigs[number]['id']) => {
+    setColorTheme(themeId);
+  };
+
+  const currentTheme = themeConfigs.find(t => t.id === colorTheme);
+  const currentPreviewColors = currentTheme?.previewColors || themeConfigs[0].previewColors;
+
+  const firstRowThemes = themeConfigs.filter(theme => theme.row === 1);
+  const secondRowThemes = themeConfigs.filter(theme => theme.row === 2);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (widgetRef.current && !widgetRef.current.contains(event.target as Node)) {
+        closeWidget();
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && isOpen) {
+        closeWidget();
+      }
+    };
+
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [isOpen]);
+
+  return (
+    <div className="minimal-theme-widget" ref={widgetRef}>
+      <button
+        className={`minimal-trigger ${isOpen ? 'active' : ''}`}
+        onClick={toggleWidget}
+        aria-label="Theme settings"
+        title="Customize theme"
+      >
+        <i className="fas fa-palette minimal-trigger-icon"></i>
+      </button>
+
+      {isOpen && (
+        <div className="minimal-panel">
+          <div className="minimal-mode-section">
+            <button
+              className={`minimal-mode-btn ${mode === 'dark' ? 'active' : ''}`}
+              onClick={() => mode === 'light' && toggleMode()}
+              title="Dark mode"
+            >
+              <i className="fas fa-moon"></i>
+              <span>Dark</span>
+            </button>
+            <button
+              className={`minimal-mode-btn ${mode === 'light' ? 'active' : ''}`}
+              onClick={() => mode === 'dark' && toggleMode()}
+              title="Light mode"
+            >
+              <i className="fas fa-sun"></i>
+              <span>Light</span>
+            </button>
+          </div>
+
+          <div className="minimal-divider"></div>
+
+          <div className="minimal-themes-row">
+            {firstRowThemes.map((theme) => (
+              <button
+                key={theme.id}
+                className={`minimal-theme-circle ${colorTheme === theme.id ? 'active' : ''}`}
+                onClick={() => handleColorThemeChange(theme.id)}
+                title={theme.name}
+                style={{ backgroundColor: theme.color }}
+              />
+            ))}
+          </div>
+
+          <div className="minimal-themes-row">
+            {secondRowThemes.map((theme) => (
+              <button
+                key={theme.id}
+                className={`minimal-theme-circle ${colorTheme === theme.id ? 'active' : ''}`}
+                onClick={() => handleColorThemeChange(theme.id)}
+                title={theme.name}
+                style={{ backgroundColor: theme.color }}
+              />
+            ))}
+          </div>
+
+          <div className="minimal-divider"></div>
+
+          <div className="minimal-preview-section">
+            <div className="minimal-preview-bars">
+              {currentPreviewColors.map((color, index) => (
+                <div
+                  key={index}
+                  className="minibar"
+                  style={{ backgroundColor: color }}
+                ></div>
+              ))}
+            </div>
+            <span className="minimal-preview-label">
+              {currentTheme?.name || 'Default'}
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,733 @@
+.about-container {
+  padding: 0 28px;
+  position: relative;
+  z-index: 2;
+  width: 100% ;
+}
+
+.bio-section {
+  margin-bottom: 36px;
+}
+
+.bio-card {
+  width: 80%;
+  margin: auto;
+  background: var(--color-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  border: 1px solid rgba(var(--color-primary-rgb), 0.3);
+  box-shadow: 0 0 30px rgba(var(--color-primary-rgb), 0.1);
+  overflow: hidden;
+}
+
+.bio-card:hover {
+  border-color: rgba(var(--color-primary-rgb), 0.5);
+  box-shadow: 0 0 40px rgba(var(--color-primary-rgb), 0.2);
+}
+
+.terminal-bar {
+  background: var(--color-bg-alt);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.terminal-dot.red {
+  background: #ff5f56;
+}
+
+.terminal-dot.yellow {
+  background: #ffbd2e;
+}
+
+.terminal-dot.green {
+  background: #27c93f;
+}
+
+.terminal-title {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  font-family: monospace;
+  flex: 1;
+}
+
+.terminal-command-indicator {
+  font-size: 9px;
+  color: var(--color-primary);
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+.terminal-content {
+  padding: 24px;
+}
+
+.terminal-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-family: monospace;
+}
+
+.prompt {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.command {
+  color: var(--color-text-primary);
+  font-size: 18px;
+}
+
+.terminal-output {
+  margin: 0 0 16px 12px;
+  border-left: 2px solid rgba(var(--color-primary-rgb), 0.3);
+}
+
+.ascii-art {
+  font-family: monospace;
+  font-size: 12px;
+  color: var(--color-primary);
+  opacity: 0.8;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.bio-output p {
+  margin-bottom: 11px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  position: relative;
+  padding-left: 12px;
+}
+
+.bio-highlight {
+  color: var(--color-primary);
+  font-weight: 800;
+  margin-right: 11px;
+}
+
+.blinking-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.bio-signature-terminal {
+  background: var(--color-bg-alt);
+  padding: 18px;
+  border-top: 1px solid rgba(var(--color-primary-rgb), 0.2);
+  display: flex;
+  align-items: center;
+  font-family: monospace;
+}
+
+.signature-text {
+  color: var(--color-text-muted);
+  font-style: italic;
+  font-size: 14px;
+}
+
+.signature-cursor {
+  color: var(--color-primary);
+  animation: blink 1s step-end infinite;
+}
+
+.stats-section {
+  margin-bottom: 24px;
+}
+
+.hierarchy-stats {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  position: relative;
+  padding: 20px;
+}
+
+.hierarchy-item {
+  flex: 1;
+  min-width: 100px;
+  position: relative;
+  text-align: center;
+}
+
+.hierarchy-connection {
+  position: relative;
+  height: 60px;
+}
+
+.h-horizontal-line {
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: var(--color-primary);
+  transform: translateX(50%);
+}
+
+.hierarchy-item:first-child .h-horizontal-line {
+  background: linear-gradient(90deg, transparent, var(--color-primary));
+}
+
+.hierarchy-item:last-child .h-horizontal-line {
+  background: linear-gradient(90deg, var(--color-primary), transparent);
+}
+
+.h-vertical-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 50px;
+  background: linear-gradient(180deg, var(--color-primary), rgba(var(--color-primary-rgb), 0.4));
+  transform: translateX(-50%);
+  transition: height 0.3s ease;
+}
+
+.hierarchy-item:hover .h-vertical-line {
+  height: 60px;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-primary));
+}
+
+.h-junction-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px rgba(var(--color-primary-rgb), 0.6);
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.hierarchy-item:hover .h-junction-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--color-primary);
+  box-shadow: 0 0 15px rgba(var(--color-primary-rgb), 0.9);
+}
+
+.hierarchy-content {
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.h-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--color-primary-rgb), 0.08);
+  border-radius: 22px;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.hierarchy-item:hover .h-icon {
+  background: var(--gradient-primary);
+  transform: translateY(-5px) scale(1.05);
+}
+
+.h-icon i {
+  font-size: 28px;
+  color: var(--color-primary);
+  transition: all 0.3s ease;
+}
+
+.hierarchy-item:hover .h-icon i {
+  color: var(--color-text-inverse);
+  transform: scale(1.1);
+}
+
+.h-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+  transition: all 0.3s ease;
+}
+
+.hierarchy-item:hover .h-value {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.h-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.hierarchy-item:hover .h-label {
+  color: var(--color-primary);
+  letter-spacing: 1.5;
+}
+
+.philosophy-section {
+  margin-bottom: 0;
+}
+
+.section-header {
+  text-align: center;
+  margin: 48px;
+}
+
+.title-decoration {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.decoration-star {
+  font-size: 16px;
+  color: var(--color-primary);
+  animation: spinStar 3s linear infinite;
+}
+
+@keyframes spinStar {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+}
+
+.philosophy-title {
+  font-size: 42px;
+  font-weight: 800;
+  text-align: center;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 4px;
+  margin: 0;
+  position: relative;
+  display: inline-block;
+  text-transform: uppercase;
+}
+
+.philosophy-title:hover {
+  text-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.3);
+  transition: text-shadow var(--transition-fast);
+  cursor: pointer;
+}
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.philosophy-card {
+  position: relative;
+  background: var(--color-bg-card);
+  border-radius: 16px;
+  padding: 18px;
+  transition: all var(--transition-fast);
+  overflow: hidden;
+  border: 1px solid rgba(var(--color-primary-rgb), 0.15);
+}
+
+.philosophy-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: rgba(var(--color-primary-rgb), 0.5);
+  box-shadow: 0 20px 40px -20px rgba(var(--color-primary-rgb), 0.3);
+}
+
+.card-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.philosophy-icon-ring {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  margin: 12px auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-progress {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(var(--color-primary-rgb), 0.2);
+  animation: driftShadow 4s ease-in-out infinite alternate;
+  transition: all 0.3s ease;
+}
+
+.philosophy-icon-ring i {
+  font-size: 32px;
+  color: var(--color-primary);
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.philosophy-card:hover .ring-progress {
+  animation: driftShadowHover 1.5s ease-in-out infinite alternate;
+  border-color: rgba(var(--color-primary-rgb), 0.5);
+}
+
+.philosophy-card:hover .philosophy-icon-ring i {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 4px rgba(var(--color-primary-rgb), 0.5));
+}
+
+@keyframes driftShadow {
+  0% {
+    box-shadow: 12px 12px 20px -8px rgba(var(--color-primary-rgb), 0.25),
+      -4px -4px 8px -4px rgba(var(--color-primary-rgb), 0.05);
+    transform: translate(0, 0);
+  }
+
+  100% {
+    box-shadow: -12px -12px 20px -8px rgba(var(--color-primary-rgb), 0.25),
+      4px 4px 8px -4px rgba(var(--color-primary-rgb), 0.05);
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes driftShadowHover {
+  0% {
+    box-shadow: 12px 12px 20px -8px rgba(var(--color-primary-rgb), 0.4),
+      -6px -6px 12px -4px rgba(var(--color-primary-rgb), 0.1);
+    border-color: rgba(var(--color-primary-rgb), 0.6);
+  }
+
+  100% {
+    box-shadow: -12px -12px 20px -8px rgba(var(--color-primary-rgb), 0.4),
+      6px 6px 12px -4px rgba(var(--color-primary-rgb), 0.1);
+    border-color: rgba(var(--color-primary-rgb), 0.6);
+  }
+}
+
+.philosophy-card h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.philosophy-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.philosophy-divider span {
+  width: 30px;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.philosophy-divider i {
+  font-size: 12px;
+  color: var(--color-primary);
+}
+
+.philosophy-card p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.card-magnetic-line {
+  width: 0px;
+  height: 2px;
+  background: var(--gradient-primary);
+  margin: 24px auto 0;
+  transition: width var(--transition-fast);
+}
+
+.philosophy-card:hover .card-magnetic-line {
+  width: 50px;
+}
+
+.card-corner {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-color: var(--color-primary);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.philosophy-card:hover .card-corner {
+  opacity: 0.5;
+}
+
+.corner-tl {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.corner-tr {
+  top: 10px;
+  right: 10px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+
+.corner-bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+
+.corner-br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+@media (max-width: 1024px) {
+  .bio-card {
+    width: 90%;
+  }
+
+  .ascii-art {
+    font-size: 9px;
+  }
+
+  .hierarchy-item {
+    min-width: 80px;
+  }
+
+  .h-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .h-icon i {
+    font-size: 22px;
+  }
+
+  .h-value {
+    font-size: 20px;
+  }
+
+  .h-label {
+    font-size: 10px;
+  }
+
+  .section-header {
+    margin: 40px;
+  }
+
+  .philosophy-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .philosophy-title {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-container {
+    padding: 0 18px;
+  }
+
+  .bio-card {
+    width: 100%;
+  }
+
+  .terminal-content {
+    padding: 18px;
+  }
+
+  .prompt,
+  .command {
+    font-size: 16px;
+  }
+
+  .ascii-art {
+    font-size: 6px;
+  }
+
+  .bio-output p {
+    font-size: 12px;
+  }
+
+  .bio-highlight {
+    margin-right: 6px;
+  }
+
+  .bio-signature-terminal {
+    padding: 14px;
+  }
+
+  .signature-text {
+    font-size: 12px;
+  }
+
+  .hierarchy-connection {
+    display: none;
+  }
+
+  .hierarchy-stats {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .hierarchy-item {
+    width: 120px;
+    flex: none;
+    margin: auto;
+  }
+
+  .hierarchy-content {
+    margin: 16px 0px;
+  }
+
+  .h-icon {
+    width: 55px;
+    height: 55px;
+  }
+
+  .section-header {
+    margin: 32px;
+  }
+
+  .title-decoration {
+    gap: 12px;
+  }
+
+  .philosophy-grid {
+    gap: 12px;
+  }
+
+  .philosophy-title {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+
+  .philosophy-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-container {
+    padding: 0;
+  }
+
+  .terminal-bar {
+    padding: 8px 12px;
+  }
+
+  .terminal-dots {
+    gap: 4px;
+  }
+
+  .terminal-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .terminal-title {
+    font-size: 10px;
+  }
+
+  .terminal-content {
+    padding: 11px;
+  }
+
+  .prompt,
+  .command {
+    font-size: 14px;
+  }
+
+  .ascii-art {
+    font-size: 5px;
+  }
+
+  .bio-output p {
+    margin-bottom: 8px;
+  }
+
+  .signature-text {
+    font-size: 11px;
+  }
+
+  .hierarchy-content {
+    margin: 8px 0px;
+  }
+
+  .section-header {
+    margin: 24px;
+  }
+
+  .philosophy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .philosophy-card {
+    max-width: 300px;
+    margin: auto;
+  }
+
+  .philosophy-title {
+    font-size: 24px;
+    letter-spacing: 1px;
+  }
+
+  .philosophy-card h3 {
+    font-size: 18px;
+  }
+
+  .philosophy-card p {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,230 @@
+.minimal-theme-widget {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  z-index: 1999;
+}
+
+.minimal-trigger {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-light);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  position: relative;
+  backdrop-filter: blur(10px);
+}
+
+.minimal-trigger:hover {
+  transform: scale(1.05);
+  border-color: var(--color-primary);
+  background: var(--color-bg-card-alt);
+}
+
+.minimal-trigger.active {
+  transform: scale(0.95);
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+  animation: triggerGlow 2s ease-in-out infinite;
+}
+
+@keyframes triggerGlow {
+
+  0%,
+  100% {
+    box-shadow: var(--shadow-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 0 3px var(--color-primary), var(--shadow-glow);
+  }
+}
+
+.minimal-trigger.active .minimal-trigger-icon {
+  color: var(--color-text-inverse);
+}
+
+.minimal-trigger-icon {
+  font-size: 24px;
+  color: var(--color-primary);
+  transition: all var(--transition-fast);
+}
+
+.minimal-trigger:hover .minimal-trigger-icon {
+  transform: rotate(25deg);
+}
+
+.minimal-trigger.active .minimal-trigger-icon {
+  transform: rotate(0deg);
+}
+
+.minimal-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  background: var(--color-bg-card);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid var(--color-border-light);
+  padding: 14px;
+  animation: panelFadeIn var(--transition-fast) ease-out;
+  transform-origin: top right;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.minimal-mode-section {
+  display: flex;
+  gap: 11px;
+  padding: 4px 0;
+}
+
+.minimal-mode-btn {
+  flex: 1;
+  background: var(--color-bg-card-alt);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--color-text-muted);
+}
+
+.minimal-mode-btn i {
+  font-size: 12px;
+  transition: all var(--transition-fast);
+}
+
+.minimal-mode-btn span {
+  font-size: 14px;
+}
+
+.minimal-mode-btn:hover {
+  background: var(--color-bg-dark);
+  transform: translateY(-1px);
+  border-color: var(--color-primary);
+}
+
+.minimal-mode-btn:hover i {
+  color: var(--color-primary);
+  transform: scale(1.1);
+}
+
+.minimal-mode-btn.active {
+  background: var(--gradient-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-primary);
+}
+
+.minimal-divider {
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent,
+      var(--color-border-light),
+      var(--color-border),
+      var(--color-border-light),
+      transparent);
+  margin: 12px 0;
+}
+
+.minimal-themes-row {
+  display: flex;
+  justify-content: space-around;
+  padding: 4px 0;
+}
+
+.minimal-theme-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.minimal-theme-circle:hover {
+  transform: scale(1.15);
+}
+
+.minimal-theme-circle.active {
+  transform: scale(1.1);
+}
+
+.minimal-theme-circle.active::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-text-inverse);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.minimal-preview-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--color-bg-card-alt);
+  border-radius: 12px;
+  padding: 8px;
+  border: 1px solid var(--color-border-light);
+  transition: all var(--transition-fast);
+}
+
+.minimal-preview-bars {
+  display: flex;
+  gap: 3px;
+  flex: 1;
+  height: 18px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.minibar {
+  flex: 1;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.minimal-preview-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-transform: capitalize;
+  min-width: 50px;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .minimal-trigger {
+    width: 36px;
+    height: 36px;
+  }
+
+  .minimal-trigger-icon {
+    font-size: 18px;
+  }
+}
