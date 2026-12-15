@@ -87,16 +87,20 @@ export interface HomeContent {
   quoteAccent: string;
   quotelast: string;
   openToWorkText: string;
+  openToWorkAction: string;
+  projectsButtonText: string;
   sinceYear: string;
 }
 
 export const homeContent: HomeContent = {
-  titles: ['WEB DEVELOPER',],
+  titles: ['WEB DEVELOPER', 'FULL-STACK DEVELOPER', 'APP DEVELOPER'],
   quote: "I don't just write code.",
   iquote: "I create",
   quoteAccent: "experiences",
   quotelast: "that leave marks.",
-  openToWorkText: 'Open to Work',
+  openToWorkText: 'Open to work',
+  openToWorkAction: "Let's talk",
+  projectsButtonText: 'VIEW PROJECTS',
   sinceYear: 'SINCE 2024'
 };
 
