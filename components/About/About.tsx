@@ -1,10 +1,23 @@
 'use client';
 
-import { useEffect } from 'react';
-import { bioContent, coreStats, philosophies } from '@/lib/data';
+import { useEffect, useState } from 'react';
+import { bioContent, coreStats } from '@/lib/data';
 import './about.css';
 
+/* whole years from a 'YYYY-MM-DD' date to today */
+function yearsSince(date: string) {
+  const [year, month, day] = date.split('-').map(Number);
+  const today = new Date();
+  const beforeAnniversary =
+    today.getMonth() + 1 < month || (today.getMonth() + 1 === month && today.getDate() < day);
+  return today.getFullYear() - year - (beforeAnniversary ? 1 : 0);
+}
+
 export default function About() {
+  /* worked out in the browser, so the years count stays right without rebuilding the site */
+  const [today, setToday] = useState(false);
+  useEffect(() => setToday(true), []);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -18,7 +31,7 @@ export default function About() {
       { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
     );
 
-    document.querySelectorAll('.bio-card, .hierarchy-item, .philosophy-card').forEach(el => {
+    document.querySelectorAll('.bio-card, .hierarchy-item').forEach(el => {
       observer.observe(el);
     });
 
@@ -86,44 +99,11 @@ export default function About() {
                   <div className="h-icon">
                     <i className={stat.icon}></i>
                   </div>
-                  <div className="h-value">{stat.value}</div>
+                  <div className="h-value">
+                    {stat.since ? (today ? `${yearsSince(stat.since)}+` : '\u00A0') : stat.value}
+                  </div>
                   <div className="h-label">{stat.label}</div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="philosophy-section">
-          <div className="section-header">
-            <div className="title-decoration">
-              <span className="decoration-star">✦</span>
-              <span className="decoration-star">✧</span>
-              <span className="decoration-star">✦</span>
-            </div>
-            <h2 className='philosophy-title'>Philosophy</h2>
-          </div>
-          <div className="philosophy-grid">
-            {philosophies.map((item, index) => (
-              <div key={index} className="philosophy-card animate-on-scroll animate-bottom-up">
-                <div className="card-content">
-                  <div className="philosophy-icon-ring">
-                    <div className="ring-progress"></div>
-                    <i className={item.icon}></i>
-                  </div>
-                  <h3>{item.title}</h3>
-                  <div className="philosophy-divider">
-                    <span></span>
-                    <i className="fas fa-bolt"></i>
-                    <span></span>
-                  </div>
-                  <p>{item.description}</p>
-                  <div className="card-magnetic-line"></div>
-                </div>
-                <div className="card-corner corner-tl"></div>
-                <div className="card-corner corner-tr"></div>
-                <div className="card-corner corner-bl"></div>
-                <div className="card-corner corner-br"></div>
               </div>
             ))}
           </div>

@@ -171,14 +171,10 @@ export interface Bio {
 
 export interface Stats {
   icon: string;
-  value: string;
+  value?: string;
+  /* 'YYYY-MM-DD': the value becomes the whole years since this date, e.g. 2+ */
+  since?: string;
   label: string;
-}
-
-export interface Philosophy {
-  icon: string;
-  title: string;
-  description: string;
 }
 
 export const bioContent: Bio = {
@@ -192,49 +188,17 @@ export const bioContent: Bio = {
     ╚═╝     ╚═╝ ╚═════╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
     `,
   bioParagraphs: [
-    "I'm Muddasar Ali Ghafoor, a Software Engineering student and Full-Stack Developer focused on turning ideas into reliable digital products.",
-    "My journey spans from academic projects and startup concepts to freelance client work, where I've learned that successful software solves real problems - not just technical ones.",
-    "I enjoy working across the entire development process, from designing user interfaces and architecting databases to building APIs and deploying applications.",
-    "Whether it's a portfolio website, a fintech platform, or a business dashboard, I aim to create solutions that are scalable, maintainable, and user-focused.",
-    "Every project is an opportunity to learn, improve, and build something better than the last."
+    "I'm Muddasar Ali Ghafoor, a full-stack developer focused on building software that is fast, accessible and easy to maintain. I design and develop complete applications, from the user interface to the API and database, using Next.js, React, TypeScript and PostgreSQL, and I also build mobile and desktop apps.",
+    "My work spans roles at software companies, freelance client projects and team-based AI development, all alongside my Software Engineering degree at COMSATS University Islamabad, Lahore Campus. I approach every project the same way: understand the problem, plan carefully, write clean code, and keep improving after launch."
   ],
-  signatureText: "Ability to inference creates new opportunities..."
+  signatureText: "The ability to infer creates new opportunities..."
 };
 
 export const coreStats: Stats[] = [
-  { icon: 'fas fa-calendar-alt', value: '4+', label: 'CODING YEARS' },
-  { icon: 'fas fa-folder-open', value: '10+', label: 'PROJECTS BUILT' },
-  { icon: 'fas fa-brain', value: '12+', label: 'TECHNOLOGIES MASTERED' },
-  { icon: 'fas fa-users', value: '4', label: 'HAPPY CLIENTS' },
-  { icon: 'fas fa-mobile-screen', value: '100%', label: 'RESPONSIVE DESIGN' },
-  { icon: 'fas fa-clock', value: '24H', label: 'RESPONSE TIME' },
+  { icon: 'fas fa-calendar-alt', since: '2024-01-01', label: 'YEARS CODING' },
+  { icon: 'fas fa-layer-group', value: '29', label: 'TECHNOLOGIES USED' },
+  { icon: 'fas fa-code', value: '6', label: 'LANGUAGES' },
 ]
-
-export const philosophies: Philosophy[] = [
-  {
-    icon: 'fas fa-puzzle-piece',
-    title: 'Problem First',
-    description: 'I focus on understanding the problem before choosing the technology.'
-  },
-  {
-    icon: 'fas fa-layer-group',
-    title: 'Build to Scale',
-    description: 'I design systems that remain maintainable as requirements grow.'
-  },
-  {
-    icon: 'fas fa-user-check',
-    title: 'User-Centered',
-    description: 'Every feature should provide clear value and a smooth experience.'
-  },
-  {
-    icon: 'fas fa-book-open',
-    title: 'Always Learning',
-    description: 'Technology evolves constantly, and so does my skill set.'
-  }
-];
-
-
-
 
 export interface Skill {
   id: number;
