@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { featureFlags } from '@/lib/data';
 import { ThemeProvider } from '@/components/ThemeWidget/ThemeContext';
 import { loadingConfig } from '@/lib/data';
@@ -13,36 +13,35 @@ const ENABLE = featureFlags;
 
 export default function ClientWrapper({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(ENABLE.loading);
+  const site = useRef<HTMLDivElement>(null);
 
+  /* while the intro plays, the page underneath can't scroll or take focus */
   useEffect(() => {
-    if (ENABLE.loading && loading) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'auto';
-    }
+    if (site.current) site.current.inert = loading;
+    if (!loading) return;
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     };
   }, [loading]);
 
-  if (ENABLE.loading && loading) {
-    return (
-      <ThemeProvider>
+  return (
+    <ThemeProvider>
+      {loading && (
         <LoadingScreen
           name={loadingConfig.name}
           role={loadingConfig.role}
           onLoadingComplete={() => setLoading(false)}
         />
-      </ThemeProvider>
-    );
-  }
+      )}
 
-  return (
-    <ThemeProvider>
-      {ENABLE.navbar && <Navbar />}
-      <main>{children}</main>
-      {ENABLE.footer && <Footer />}
-      {ENABLE.themeWidget && <ThemeWidget />}
+      {/* the page is built under the intro, so it's in the server HTML and ready when the intro fades */}
+      <div ref={site} style={{ display: 'contents' }}>
+        {ENABLE.navbar && <Navbar />}
+        <main>{children}</main>
+        {ENABLE.footer && <Footer />}
+        {ENABLE.themeWidget && <ThemeWidget />}
+      </div>
     </ThemeProvider>
   );
 }

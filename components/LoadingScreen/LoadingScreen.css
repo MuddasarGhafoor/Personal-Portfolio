@@ -1,574 +1,160 @@
-.loading-screen {
+/* Intro: the name, a line, then the role. About 3 s in all, and the
+   close button or Esc skips it. The page is already built underneath. */
+
+.intro {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-bg);
-  overflow: hidden;
-}
-
-.loading-bg {
-  position: absolute;
   inset: 0;
-  z-index: -1;
-  overflow: hidden;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(55% 45% at 50% 50%, rgba(var(--color-primary-rgb), 0.12), transparent 70%),
+    var(--color-bg);
+  transition: opacity 0.5s ease;
+  /* if scripts never load, the intro still gets out of the way */
+  animation: introFailsafe 0.5s 6s forwards;
+}
+
+.intro.is-leaving,
+.intro.is-skipping {
+  opacity: 0;
   pointer-events: none;
 }
 
-.shining-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.25;
-  animation: orbFloat 14s ease-in-out infinite;
-  will-change: transform;
+.intro.is-skipping {
+  transition-duration: 0.3s;
 }
 
-.orb1 {
-  top: 25%;
-  left: 20%;
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle, var(--color-primary) 0%, var(--color-primary) 40%, transparent 70%);
-  animation-delay: 0s;
-  animation-duration: 16s;
-  opacity: 0.3;
-}
-
-.orb2 {
-  top: 55%;
-  left: 60%;
-  width: 650px;
-  height: 650px;
-  background: radial-gradient(circle, var(--color-secondary) 0%, var(--color-primary) 40%, transparent 70%);
-  animation-delay: -5s;
-  animation-duration: 19s;
-  opacity: 0.25;
-}
-
-.orb3 {
-  bottom: 15%;
-  right: 15%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, var(--color-accent) 0%, var(--color-secondary) 40%, transparent 70%);
-  animation-delay: -10s;
-  animation-duration: 22s;
-  opacity: 0.2;
-}
-
-.orb4 {
-  top: 65%;
-  left: 10%;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
-  animation-delay: -3s;
-  animation-duration: 25s;
-  opacity: 0.15;
-  filter: blur(100px);
-}
-
-.shining-circle {
-  position: absolute;
-  border-radius: 50%;
-  animation: shineRotate 25s linear infinite;
-  box-shadow: var(--shadow-glow);
-  backdrop-filter: blur(2px);
-}
-
-.circle1 {
-  top: 12%;
-  left: 8%;
-  width: 220px;
-  height: 220px;
-  animation-duration: 22s;
-  box-shadow: 0 0 15px rgba(var(--color-primary-rgb), 0.1);
-}
-
-.circle2 {
-  top: 72%;
-  right: 10%;
-  width: 300px;
-  height: 300px;
-  animation-duration: 30s;
-  animation-direction: reverse;
-  box-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.08);
-}
-
-.circle3 {
-  bottom: 18%;
-  left: 18%;
-  width: 180px;
-  height: 180px;
-  animation-duration: 35s;
-  animation-delay: -5s;
-}
-
-.circle4 {
-  top: 40%;
-  left: 78%;
-  width: 140px;
-  height: 140px;
-  animation-duration: 28s;
-  animation-direction: reverse;
-  animation-delay: -8s;
-}
-
-.circle5 {
-  bottom: 45%;
-  right: 30%;
-  width: 100px;
-  height: 100px;
-  animation-duration: 40s;
-  animation-delay: -12s;
-}
-
-.circle6 {
-  top: 80%;
-  left: 45%;
-  width: 120px;
-  height: 120px;
-  border: 2px solid rgba(var(--color-primary-rgb), 0.06);
-  animation-duration: 45s;
-  animation-delay: -3s;
-}
-
-.glow-ring {
-  position: absolute;
-  border-radius: 50%;
-  background: transparent;
-  animation: pulseRing 4s ease-in-out infinite;
-}
-
-.ring1 {
-  top: 50%;
-  left: 50%;
-  width: 300px;
-  height: 300px;
-  border: 1px solid rgba(var(--color-primary-rgb), 0.15);
-  transform: translate(-50%, -50%);
-  animation-delay: 0s;
-}
-
-.ring2 {
-  top: 50%;
-  left: 50%;
-  width: 500px;
-  height: 500px;
-  border: 1px solid rgba(var(--color-primary-rgb), 0.1);
-  transform: translate(-50%, -50%);
-  animation-delay: 1s;
-}
-
-.ring3 {
-  top: 50%;
-  left: 50%;
-  width: 700px;
-  height: 700px;
-  border: 1px solid rgba(var(--color-primary-rgb), 0.06);
-  transform: translate(-50%, -50%);
-  animation-delay: 2s;
-}
-
-@keyframes orbFloat {
-  0% {
-    transform: scale(1) translate(0, 0);
-  }
-
-  33% {
-    transform: scale(1.08) translate(25px, -35px);
-  }
-
-  66% {
-    transform: scale(0.96) translate(-20px, 30px);
-  }
-
-  100% {
-    transform: scale(1) translate(0, 0);
-  }
-}
-
-@keyframes shineRotate {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes pulseRing {
-  0% {
-    opacity: 0.3;
-    transform: translate(-50%, -50%) scale(0.8);
-  }
-
-  50% {
-    opacity: 0.6;
-    transform: translate(-50%, -50%) scale(1);
-  }
-
-  100% {
-    opacity: 0.3;
-    transform: translate(-50%, -50%) scale(1.2);
-  }
-}
-
-.loading-container {
-  position: relative;
-  z-index: 1;
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px;
   text-align: center;
-  background: rgba(var(--color-bg), 0.3);
-  backdrop-filter: blur(20px);
-  border-radius: 24px;
-  border: 1px solid var(--color-border);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  width: auto;
-  max-width: 90vw;
-  transition: all 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
-  opacity: 0;
-  transform: scale(0.9);
 }
 
-.loading-container.name-stage,
-.loading-container.role-stage {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.loading-content {
-  padding: 64px;
-  transition: padding 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
-  animation: fadeInScale 0.8s cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
-}
-
-@keyframes fadeInScale {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.loading-container.name-stage .loading-content,
-.loading-container.role-stage .loading-content {
-  padding: 48px 64px;
-}
-
-.loading-name {
-  font-size: 125px;
-  font-weight: 800;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  color: transparent;
-  margin-bottom: 22px;
-  opacity: 0;
-  animation: nameContainerFadeIn 0.01s 0.1s forwards;
-  position: relative;
-  display: inline-block;
-}
-
-.loading-name::before {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 5px;
-  background: linear-gradient(90deg, transparent, var(--color-primary), var(--color-secondary), transparent);
-  animation: nameUnderline 0.8s 0.8s ease-out forwards;
-}
-
-@keyframes nameUnderline {
-  to {
-    width: 90%;
-  }
-}
-
-@keyframes nameContainerFadeIn {
-  to {
-    opacity: 1;
-  }
-}
-
-.loading-name-letter {
-  display: inline-block;
-  opacity: 0;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transform: translateY(80px) rotateX(-30deg) scale(0.8);
-  animation: letterReveal3D 0.6s forwards cubic-bezier(0.34, 1.3, 0.64, 1);
-  transition: all var(--transition-fast);
-}
-
-@keyframes letterReveal3D {
-  0% {
-    opacity: 0;
-    transform: translateY(80px) rotateX(-30deg) scale(0.8);
-    filter: blur(10px);
-  }
-
-  50% {
-    filter: blur(2px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0) rotateX(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-.loading-role-wrapper {
-  opacity: 0;
-  animation: roleWrapperFade 0.01s 0.3s forwards;
-  position: relative;
-  margin-top: 16px;
-}
-
-@keyframes roleWrapperFade {
-  to {
-    opacity: 1;
-  }
-}
-
-.loading-role {
-  font-size: 75px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-accent) 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+.intro-name {
   margin: 0;
-  opacity: 0;
-  transform: translateY(40px) scale(0.95);
-  animation: roleSlideUpGlow 0.8s 0.4s forwards cubic-bezier(0.23, 1, 0.32, 1);
-  position: relative;
+  font-size: clamp(2.75rem, 11vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+/* each letter rises in, one after another */
+.intro-name span {
   display: inline-block;
-  padding: 0 22px;
-}
-
-.loading-role::before,
-.loading-role::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 40px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
   opacity: 0;
-  animation: roleSideLines 0.6s 0.9s ease-out forwards;
+  transform: translateY(0.4em);
+  filter: blur(6px);
+  animation: introLetter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.15s + var(--i) * 0.05s);
 }
 
-.loading-role::before {
-  left: -50px;
-  transform: translateY(-50%);
+/* the separator grows out from the middle */
+.intro-line {
+  display: block;
+  width: min(320px, 60vw);
+  height: 3px;
+  margin: clamp(18px, 3vw, 28px) 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), var(--color-accent), transparent);
+  transform: scaleX(0);
+  animation: introLine 0.6s 0.85s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
-.loading-role::after {
-  right: -50px;
-  transform: translateY(-50%);
+.intro-role {
+  margin: 0;
+  /* matches the trailing letter-spacing, so the word stays centred */
+  padding-left: 0.4em;
+  font-size: clamp(0.95rem, 2.6vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  color: var(--color-primary);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: introRole 0.6s 1.2s ease-out forwards;
 }
 
-@keyframes roleSideLines {
-  to {
-    opacity: 0.6;
-    width: 60px;
-  }
-}
-
-@keyframes roleSlideUpGlow {
-  0% {
-    opacity: 0;
-    transform: translateY(40px) scale(0.95);
-    filter: blur(5px);
-  }
-
-  50% {
-    filter: blur(2px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-    text-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.3);
-  }
-}
-
-.particle-container {
+.intro-close {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.particle {
-  position: absolute;
-  background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
+  top: clamp(14px, 3vw, 28px);
+  right: clamp(14px, 3vw, 28px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
   border-radius: 50%;
-  opacity: 0;
-  animation: particleFloat 3s ease-in-out infinite;
+  background: var(--color-bg-card);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-@keyframes particleFloat {
-  0% {
+.intro-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.intro-close:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: rotate(90deg);
+}
+
+.intro-close:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@keyframes introLetter {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes introLine {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes introRole {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes introFailsafe {
+  to {
     opacity: 0;
-    transform: translateY(0) scale(0);
-  }
-
-  20% {
-    opacity: 0.5;
-  }
-
-  80% {
-    opacity: 0.3;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-200px) scale(1.5);
+    visibility: hidden;
   }
 }
 
-@media (max-width: 1024px) {
-  .orb1 {
-    width: 450px;
-    height: 450px;
+/* no movement for visitors who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .intro-name span,
+  .intro-line,
+  .intro-role {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
   }
 
-  .orb2 {
-    width: 550px;
-    height: 550px;
-  }
-
-  .orb3 {
-    width: 400px;
-    height: 400px;
-  }
-
-  .loading-container.name-stage .loading-content,
-  .loading-container.role-stage .loading-content {
-    padding: 24px 48px;
-  }
-
-  .loading-name {
-    font-size: 88px;
-  }
-
-  .loading-role {
-    font-size: 64px;
-  }
-}
-
-@media (max-width: 768px) {
-  .orb1 {
-    width: 350px;
-    height: 350px;
-    filter: blur(60px);
-  }
-
-  .orb2 {
-    width: 450px;
-    height: 450px;
-    filter: blur(60px);
-  }
-
-  .orb3 {
-    width: 320px;
-    height: 320px;
-    filter: blur(60px);
-  }
-
-  .orb4 {
-    width: 280px;
-    height: 280px;
-    filter: blur(70px);
-  }
-
-  .shining-circle {
-    display: none;
-  }
-
-  .circle1,
-  .circle2,
-  .circle3 {
-    display: block;
-    opacity: 0.4;
-  }
-
-  .circle1 {
-    width: 150px;
-    height: 150px;
-  }
-
-  .circle2 {
-    width: 220px;
-    height: 220px;
-  }
-
-  .circle3 {
-    width: 110px;
-    height: 110px;
-  }
-
-  .loading-container.name-stage .loading-content,
-  .loading-container.role-stage .loading-content {
-    padding: 24px;
-  }
-
-  .loading-name {
-    font-size: 75px;
-  }
-
-  .loading-role {
-    font-size: 48px;
-  }
-
-  .loading-role::before,
-  .loading-role::after {
-    display: none;
-  }
-
-  .ring1,
-  .ring2,
-  .ring3 {
-    display: none;
-  }
-}
-
-@media (max-width: 480px) {
-  .loading-container.name-stage .loading-content,
-  .loading-container.role-stage .loading-content {
-    padding: 18px 4px;
-  }
-
-  .loading-name {
-    font-size: 48px;
-    letter-spacing: 1px;
-  }
-
-  .loading-role {
-    font-size: 32px;
+  .intro-close:hover {
+    transform: none;
   }
 }

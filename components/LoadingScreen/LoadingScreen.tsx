@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { loadingConfig } from '@/lib/data';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './LoadingScreen.css';
 
 interface LoadingScreenProps {
@@ -10,114 +9,82 @@ interface LoadingScreenProps {
   role?: string;
 }
 
+/* the whole intro lasts 3 s: name, line and role come in, hold, then the screen fades out */
+const INTRO_MS = 3000;
+const FADE_MS = 500;
+/* skipping fades out faster */
+const SKIP_MS = 300;
+
 export default function LoadingScreen({
   onLoadingComplete,
-  name = "MUDDASAR",
-  role = "SOFTWARE ENGINEER"
+  name = 'MUDDASAR',
+  role = 'SOFTWARE ENGINEER',
 }: LoadingScreenProps) {
-  const [containerStage, setContainerStage] = useState<'none' | 'name' | 'role'>('none');
-  const [stage, setStage] = useState<'initial' | 'name' | 'role' | 'complete'>('initial');
-  const [showParticles, setShowParticles] = useState(false);
+  const [phase, setPhase] = useState<'show' | 'leaving' | 'skipping'>('show');
+  const skipped = phase === 'skipping';
 
+  /* kept in a ref, so a new callback from the parent never restarts the timers */
+  const done = useRef(onLoadingComplete);
   useEffect(() => {
-    setShowParticles(true);
-  }, []);
-
-  useEffect(() => {
-    const timer1 = setTimeout(() => {
-      setStage('name');
-      setContainerStage('name');
-    }, 100);
-
-    const timer2 = setTimeout(() => {
-      setStage('role');
-      setContainerStage('role');
-    }, 2000);
-
-    const timer3 = setTimeout(() => {
-      setStage('complete');
-      onLoadingComplete?.();
-    }, 4000);
-
-    return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-    };
+    done.current = onLoadingComplete;
   }, [onLoadingComplete]);
 
-  if (stage === 'complete') return null;
+  useEffect(() => {
+    if (skipped) {
+      const end = setTimeout(() => done.current?.(), SKIP_MS);
+      return () => clearTimeout(end);
+    }
+    /* the intro is in the server HTML, so it's been on screen since the first paint:
+       count the 3 s from there, not from when the scripts finished loading */
+    const paint = performance.getEntriesByName('first-contentful-paint')[0]?.startTime;
+    const shown = paint === undefined ? 0 : Math.max(0, performance.now() - paint);
+    const fadeIn = Math.max(0, INTRO_MS - FADE_MS - shown);
+    const fade = setTimeout(() => setPhase('leaving'), fadeIn);
+    const end = setTimeout(() => done.current?.(), fadeIn + FADE_MS);
+    return () => {
+      clearTimeout(fade);
+      clearTimeout(end);
+    };
+  }, [skipped]);
 
-  const particles = showParticles ? Array.from({ length: 30 }, (_, i) => ({
-    id: i,
-    left: Math.random() * 100,
-    animationDelay: Math.random() * 5,
-    animationDuration: 4 + Math.random() * 4,
-    size: 2 + Math.random() * 6
-  })) : [];
+  /* Esc skips too */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPhase('skipping');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   return (
-    <div className="loading-screen">
-      <div className="loading-bg">
-        <div className="shining-orb orb1"></div>
-        <div className="shining-orb orb2"></div>
-        <div className="shining-orb orb3"></div>
-        <div className="shining-orb orb4"></div>
-        <div className="shining-circle circle1"></div>
-        <div className="shining-circle circle2"></div>
-        <div className="shining-circle circle3"></div>
-        <div className="shining-circle circle4"></div>
-        <div className="shining-circle circle5"></div>
-        <div className="shining-circle circle6"></div>
-        <div className="glow-ring ring1"></div>
-        <div className="glow-ring ring2"></div>
-        <div className="glow-ring ring3"></div>
-      </div>
+    <div
+      className={`intro${phase === 'show' ? '' : ` is-${phase}`}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${name}, ${role}`}
+    >
+      <button
+        type="button"
+        className="intro-close"
+        onClick={() => setPhase('skipping')}
+        aria-label="Skip intro"
+        title="Skip intro (Esc)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
 
-      {showParticles && (
-        <div className="particle-container">
-          {particles.map(particle => (
-            <div
-              key={particle.id}
-              className="particle"
-              style={{
-                left: `${particle.left}%`,
-                bottom: '0',
-                width: `${particle.size}px`,
-                height: `${particle.size}px`,
-                animationDelay: `${particle.animationDelay}s`,
-                animationDuration: `${particle.animationDuration}s`
-              }}
-            />
+      <div className="intro-content" aria-hidden="true">
+        <p className="intro-name">
+          {[...name].map((char, i) => (
+            <span key={i} style={{ '--i': i } as CSSProperties}>
+              {char === ' ' ? '\u00A0' : char}
+            </span>
           ))}
-        </div>
-      )}
-
-      <div className={`loading-container ${containerStage}-stage`}>
-        <div className="loading-content">
-          {stage === 'name' && (
-            <h1 className="loading-name">
-              {name.split('').map((char, index) => (
-                <span
-                  key={index}
-                  className="loading-name-letter"
-                  style={{
-                    animationDelay: `${index * 0.06}s`,
-                    display: 'inline-block',
-                  }}
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </span>
-              ))}
-            </h1>
-          )}
-
-          {stage === 'role' && (
-            <div className="loading-role-wrapper">
-              <p className="loading-role">{role}</p>
-            </div>
-          )}
-        </div>
+        </p>
+        <span className="intro-line" />
+        <p className="intro-role">{role}</p>
       </div>
     </div>
   );
