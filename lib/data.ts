@@ -187,68 +187,79 @@ export const bioContent: Bio = {
 };
 
 export interface Skill {
-  id: number;
   name: string;
   icon: string;
-  description: string;
+  /* the logo is black: shown in the text colour instead, so it works in dark mode */
+  mono?: boolean;
 }
 
-export interface Skills {
-  skill: Skill[];
-  quote: string;
+export interface SkillCategory {
+  title: string;
+  skills: Skill[];
 }
 
-export const skills: Skills = {
-  skill: [
-    { id: 1, name: "HTML5", icon: "devicon-html5-plain", description: "Structures semantic and accessible web pages" },
-    { id: 2, name: "CSS3", icon: "devicon-css3-plain", description: "Creates responsive and modern UI layouts" },
-    { id: 3, name: "JavaScript", icon: "devicon-javascript-plain", description: "Builds interactive and dynamic web features" },
-    { id: 4, name: "TypeScript", icon: "devicon-typescript-plain", description: "Adds type safety to scalable JavaScript applications" },
-
-    { id: 5, name: "React.js", icon: "devicon-react-original", description: "Builds reusable component-based user interfaces" },
-    { id: 6, name: "Next.js", icon: "devicon-nextjs-plain", description: "Develops SEO-friendly full-stack React applications" },
-
-    { id: 7, name: "Tailwind CSS", icon: "devicon-tailwindcss-plain", description: "Designs modern UI using utility-first styling" },
-    { id: 8, name: "Bootstrap", icon: "devicon-bootstrap-plain", description: "Rapidly builds responsive web layouts" },
-    { id: 9, name: "Sass", icon: "devicon-sass-original", description: "Writes maintainable and modular CSS styles" },
-
-    { id: 10, name: "Node.js", icon: "devicon-nodejs-plain-wordmark", description: "Builds scalable backend services and APIs" },
-    { id: 11, name: "Express.js", icon: "devicon-express-original", description: "Creates lightweight RESTful APIs" },
-    { id: 12, name: "REST APIs", icon: "devicon-fastapi-plain", description: "Enables communication between client and server systems" },
-    { id: 13, name: "Socket.IO", icon: "devicon-socketio-original", description: "Implements real-time communication features" },
-
-    { id: 14, name: "SQL", icon: "devicon-azuresqldatabase-plain", description: "Manages structured relational data efficiently" },
-    { id: 15, name: "MySQL", icon: "devicon-mysql-plain", description: "Designs and manages relational databases" },
-    { id: 16, name: "PostgreSQL", icon: "devicon-postgresql-plain", description: "Handles complex and scalable database systems" },
-    { id: 17, name: "MongoDB", icon: "devicon-mongodb-plain", description: "Stores flexible document-based data models" },
-
-    { id: 18, name: "VS Code", icon: "devicon-vscode-plain", description: "Primary development environment for coding" },
-    { id: 19, name: "Git", icon: "devicon-git-plain", description: "Tracks code changes and version control" },
-    { id: 20, name: "GitHub", icon: "devicon-github-original", description: "Collaborates and manages code repositories" },
-
-    { id: 21, name: "NPM", icon: "devicon-npm-original-wordmark", description: "Manages JavaScript dependencies" },
-    { id: 22, name: "PNPM", icon: "devicon-pnpm-plain", description: "Optimized and fast package management system" },
-
-    { id: 23, name: "AWS", icon: "devicon-amazonwebservices-plain-wordmark", description: "Deploys and scales cloud-based applications" },
-    { id: 24, name: "Vercel", icon: "devicon-vercel-original", description: "Deploys and hosts frontend applications" },
-
-    { id: 25, name: "Figma", icon: "devicon-figma-plain", description: "Designs UI layouts and prototypes" },
-    { id: 26, name: "Canva", icon: "devicon-canva-original", description: "Creates quick graphics and visual content" },
-
-    { id: 27, name: "C", icon: "devicon-c-original", description: "Implements low-level procedural programming logic" },
-    { id: 28, name: "C++", icon: "devicon-cplusplus-plain", description: "Develops object-oriented system-level applications" },
-    { id: 29, name: "Java", icon: "devicon-java-plain", description: "Builds robust object-oriented applications" },
-    { id: 30, name: "Python", icon: "devicon-python-plain", description: "Used for automation, scripting, and backend logic" },
-
-    { id: 31, name: "OOP", icon: "devicon-java-plain", description: "Applies object-oriented design principles in development" },
-    { id: 32, name: "Data Structures", icon: "devicon-dataspell-plain", description: "Organizes data for efficient problem solving" },
-    { id: 33, name: "Algorithms", icon: "devicon-thealgorithms-plain", description: "Designs efficient computational problem-solving logic" },
-  ],
-  quote: "Every great developer you know got there by solving problems they were unqualified to solve until they actually did it."
-};
-
-
-
+/* each category is one moving strip in the Skills section; add a block here (e.g. 'AI / ML') for a new one */
+export const skillCategories: SkillCategory[] = [
+  {
+    title: 'Web Dev',
+    skills: [
+      { name: 'HTML5', icon: 'devicon-html5-plain' },
+      { name: 'CSS3', icon: 'devicon-css3-plain' },
+      { name: 'React.js', icon: 'devicon-react-original' },
+      { name: 'Next.js', icon: 'devicon-nextjs-plain', mono: true },
+      { name: 'Tailwind CSS', icon: 'devicon-tailwindcss-plain' },
+      { name: 'Node.js', icon: 'devicon-nodejs-plain' },
+      { name: 'Three.js', icon: 'devicon-threejs-original', mono: true },
+      { name: 'Framer Motion', icon: 'devicon-framermotion-original', mono: true },
+      { name: 'Vite', icon: 'devicon-vite-plain' },
+    ],
+  },
+  {
+    title: 'App Dev',
+    skills: [
+      { name: 'Tauri', icon: 'devicon-tauri-plain' },
+      { name: 'Rust', icon: 'devicon-rust-original', mono: true },
+      { name: 'React Native', icon: 'devicon-reactnative-original' },
+      { name: 'Android', icon: 'devicon-android-plain' },
+    ],
+  },
+  {
+    title: 'Databases',
+    skills: [
+      { name: 'PostgreSQL', icon: 'devicon-postgresql-plain' },
+      { name: 'MySQL', icon: 'devicon-mysql-original' },
+      { name: 'SQLite', icon: 'devicon-sqlite-plain' },
+      { name: 'SQL Server', icon: 'devicon-microsoftsqlserver-plain' },
+      { name: 'Prisma', icon: 'devicon-prisma-original', mono: true },
+    ],
+  },
+  {
+    title: 'Languages',
+    skills: [
+      { name: 'JavaScript', icon: 'devicon-javascript-plain' },
+      { name: 'TypeScript', icon: 'devicon-typescript-plain' },
+      { name: 'Python', icon: 'devicon-python-plain' },
+      { name: 'Java', icon: 'devicon-java-plain' },
+      { name: 'C', icon: 'devicon-c-original' },
+      { name: 'C++', icon: 'devicon-cplusplus-plain' },
+    ],
+  },
+  {
+    title: 'Tools',
+    skills: [
+      { name: 'Git', icon: 'devicon-git-plain' },
+      { name: 'GitHub', icon: 'devicon-github-original', mono: true },
+      { name: 'VS Code', icon: 'devicon-vscode-plain' },
+      { name: 'npm', icon: 'devicon-npm-original-wordmark' },
+      { name: 'pnpm', icon: 'devicon-pnpm-plain' },
+      { name: 'Docker', icon: 'devicon-docker-plain' },
+      { name: 'Vercel', icon: 'devicon-vercel-original', mono: true },
+      { name: 'Figma', icon: 'devicon-figma-plain' },
+      { name: 'ESLint', icon: 'devicon-eslint-plain' },
+      { name: 'Markdown', icon: 'devicon-markdown-original', mono: true },
+    ],
+  },
+];
 
 export interface Service {
   id: number;
