@@ -134,7 +134,7 @@ export const sectionHeaders: SectionHeaderData[] = [
     id: 'services',
     title: 'Services',
     subtitle: 'WHAT I OFFER',
-    description: 'Design, development, and scalable digital solutions',
+    description: 'From a single page to a full app on web, phone or desktop',
     variant: 'glassmorphic'
   },
   {
@@ -261,103 +261,64 @@ export const skillCategories: SkillCategory[] = [
   },
 ];
 
+/* looks a technology up by its name in the Skills list, so its icon is defined only once */
+export const findSkill = (name: string) =>
+  skillCategories.flatMap((category) => category.skills).find((skill) => skill.name === name);
+
 export interface Service {
-  id: number;
+  /* also the card's place in the layout: see grid-template-areas in services.css */
+  id: 'web' | 'site' | 'mobile' | 'desktop' | 'api' | 'design';
   title: string;
   icon: string;
   description: string;
-  features: string[];
+  /* names from the Skills list */
+  tech: string[];
 }
 
 export const services: Service[] = [
   {
-    id: 1,
-    title: "Full Stack Web Development",
-    icon: "fas fa-layer-group",
-    description: "End-to-end web application development, handling both frontend and backend with scalable architecture.",
-    features: [
-      "Frontend & Backend Integration",
-      "Scalable Architecture",
-      "Authentication Systems",
-      "Full Project Lifecycle"
-    ]
+    id: 'web',
+    title: 'Web Apps',
+    icon: 'fas fa-layer-group',
+    description: 'Full-stack apps with user accounts, dashboards and a database, from the first screen to launch.',
+    tech: ['Next.js', 'React.js', 'PostgreSQL'],
   },
   {
-    id: 2,
-    title: "Frontend Development",
-    icon: "fas fa-desktop",
-    description: "Building fast, responsive, and visually engaging user interfaces using modern frontend technologies.",
-    features: [
-      "Responsive Design",
-      "Modern Frameworks",
-      "Performance Optimization",
-      "Cross-Browser Compatibility"
-    ]
+    id: 'site',
+    title: 'Websites',
+    icon: 'fas fa-globe',
+    description: 'Fast business sites, portfolios and landing pages that look right on every screen.',
+    tech: ['Next.js', 'Tailwind CSS'],
   },
   {
-    id: 3,
-    title: "Backend Development",
-    icon: "fas fa-server",
-    description: "Robust server-side development focused on performance, security, and scalability.",
-    features: [
-      "RESTful APIs",
-      "Authentication & Authorization",
-      "Business Logic Implementation",
-      "Server Optimization"
-    ]
+    id: 'mobile',
+    title: 'Mobile Apps',
+    icon: 'fas fa-mobile-screen',
+    description: 'Android apps that are quick, easy to use and work alongside your web app.',
+    tech: ['React Native', 'Android'],
   },
   {
-    id: 4,
-    title: "UI/UX Design",
-    icon: "fas fa-palette",
-    description: "Designing intuitive and aesthetically pleasing interfaces that enhance user experience.",
-    features: [
-      "Wireframing & Prototyping",
-      "User-Centered Design",
-      "Design Systems",
-      "Interactive UI Design"
-    ]
+    id: 'desktop',
+    title: 'Desktop Apps',
+    icon: 'fas fa-desktop',
+    description: 'Small, fast desktop apps that keep working offline.',
+    tech: ['Tauri', 'Rust'],
   },
   {
-    id: 5,
-    title: "Database Development",
-    icon: "fas fa-database",
-    description: "Designing and managing efficient, secure, and scalable database systems.",
-    features: [
-      "Database Design",
-      "SQL & NoSQL Solutions",
-      "Data Modeling",
-      "Query Optimization"
-    ]
+    id: 'api',
+    title: 'API Integration',
+    icon: 'fas fa-plug',
+    description: 'Third-party services and data connected to your app or dashboard.',
+    tech: ['Node.js', 'TypeScript'],
   },
   {
-    id: 6,
-    title: "API Integrations",
-    icon: "fas fa-plug",
-    description: "Seamless integration of third-party services and APIs into your applications.",
-    features: [
-      "Payment Gateway Integration",
-      "Third-Party APIs",
-      "Data Synchronization",
-      "API Testing & Debugging"
-    ]
+    id: 'design',
+    title: 'UI Design',
+    icon: 'fas fa-pen-ruler',
+    description: 'Clean, easy-to-use screens, planned before any code is written.',
+    tech: ['Figma'],
   },
-  {
-    id: 7,
-    title: "Deployment & Hosting",
-    icon: "fas fa-cloud-upload-alt",
-    description: "Reliable deployment and hosting solutions to keep your applications live and performant.",
-    features: [
-      "Cloud Deployment",
-      "CI/CD Pipelines",
-      "Server Management",
-      "Monitoring & Maintenance"
-    ]
-  }
 ];
-
-
-
 
 export interface Journey {
   id: number,

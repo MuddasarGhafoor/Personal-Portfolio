@@ -2,6 +2,7 @@
 
 import { memo, useEffect } from 'react';
 import { skillCategories, type SkillCategory } from '@/lib/data';
+import TechIcon from '@/components/TechIcon/TechIcon';
 import './skills.css';
 
 /* skills in one loop of a strip: enough to fill very wide screens, however few a category has */
@@ -29,10 +30,7 @@ function SkillsRow({ category, reverse }: { category: SkillCategory; reverse: bo
             <ul className="skills-list" key={copy} aria-hidden={copy > 0}>
               {category.skills.map((skill) => (
                 <li className="skill-pill" key={skill.name}>
-                  <i
-                    className={`${skill.icon} colored skill-icon${skill.mono ? ' is-mono' : ''}`}
-                    aria-hidden="true"
-                  ></i>
+                  <TechIcon skill={skill} />
                   <span>{skill.name}</span>
                 </li>
               ))}

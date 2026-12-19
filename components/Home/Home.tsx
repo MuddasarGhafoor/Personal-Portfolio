@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { homeContent, socialLinks } from '@/lib/data';
+import { scrollToSection } from '@/lib/scroll';
 import './home.css';
 
 /* typewriter speeds, in ms */
@@ -16,13 +17,6 @@ export default function Home() {
   const titles = homeContent.titles;
   /* the cursor only blinks while a whole title is shown; typing, deleting or empty, it stays solid */
   const holding = !isDeleting && displayText.length === titles[titleIndex].length;
-
-  /* same smooth scroll as the bottom menu */
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const section = document.getElementById(id);
-    if (section) window.scrollTo({ top: section.offsetTop, behavior: 'smooth' });
-  };
 
   /* types a title, holds it so it can be read, deletes it, then moves to the next */
   useEffect(() => {

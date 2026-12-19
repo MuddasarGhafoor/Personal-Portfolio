@@ -94,34 +94,8 @@
   color: var(--color-text-primary);
 }
 
-.skill-icon {
+.skill-pill .tech-icon {
   font-size: 25px;
-}
-
-/* black logos take the text colour, so they also show in dark mode */
-.skill-pill .skill-icon.is-mono {
-  color: var(--color-text-primary);
-}
-
-/* logos too dark for the dark theme, or too pale for the light one */
-body.dark .skill-pill .devicon-cplusplus-plain {
-  color: #659ad2;
-}
-
-body.dark .skill-pill .devicon-mysql-original {
-  color: #4ba3c3;
-}
-
-body.dark .skill-pill .devicon-postgresql-plain {
-  color: #6d9fcb;
-}
-
-body.dark .skill-pill .devicon-eslint-plain {
-  color: #8080f2;
-}
-
-body.light .skill-pill .devicon-c-original {
-  color: #5c86b3;
 }
 
 @media (max-width: 1024px) {
@@ -161,7 +135,7 @@ body.light .skill-pill .devicon-c-original {
     font-size: 13px;
   }
 
-  .skill-icon {
+  .skill-pill .tech-icon {
     font-size: 20px;
   }
 }

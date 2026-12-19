@@ -1,0 +1,25 @@
+/* black logos take the text colour, so they also show in dark mode */
+i.tech-icon.is-mono {
+  color: var(--color-text-primary);
+}
+
+/* logos too dark for the dark theme, or too pale for the light one */
+body.dark .tech-icon.devicon-cplusplus-plain {
+  color: #659ad2;
+}
+
+body.dark .tech-icon.devicon-mysql-original {
+  color: #4ba3c3;
+}
+
+body.dark .tech-icon.devicon-postgresql-plain {
+  color: #6d9fcb;
+}
+
+body.dark .tech-icon.devicon-eslint-plain {
+  color: #8080f2;
+}
+
+body.light .tech-icon.devicon-c-original {
+  color: #5c86b3;
+}
