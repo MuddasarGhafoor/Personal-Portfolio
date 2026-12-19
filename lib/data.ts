@@ -141,7 +141,7 @@ export const sectionHeaders: SectionHeaderData[] = [
     id: 'experience',
     title: 'Journey',
     subtitle: 'EXPERIENCE & EDUCATION',
-    description: 'Professional path and academic background that shaped my expertise',
+    description: 'Where I have worked and what I am studying',
     variant: 'brutalist'
   },
   {
@@ -320,115 +320,87 @@ export const services: Service[] = [
   },
 ];
 
-export interface Journey {
-  id: number,
-  type: string,
-  icon: string,
-  title: string,
-  institution: string,
-  duration: string,
-  location: string,
-  grade?: string;
-  description: string,
-  achievements: string[],
+export interface JourneyEntry {
+  id: string;
+  icon: string;
+  title: string;
+  organization: string;
+  campus?: string;
+  period: string;
+  location: string;
+  tag: string;
+  /* still going on, shown with a coloured tag */
+  current?: boolean;
+  description: string;
+  points: string[];
 }
 
-export const timelineData: Journey[] = [
+/* newest first */
+export const journey: JourneyEntry[] = [
   {
-    id: 1,
-    type: 'education',
-    title: 'Higher Secondary (HSC)',
-    institution: 'Vision College Gojra',
-    duration: '2021 - 2023',
-    location: 'Gojra, Toba Tek Singh, Pakistan',
-    grade: "A+ Grade",
-    description: 'Completed Higher Secondary education with a focus on Biology, Chemistry, and Physics, building strong analytical, problem-solving, and scientific reasoning skills.',
-    achievements: [
-      'Specialized in Pre-Medical studies',
-      'Developed strong analytical and critical-thinking abilities',
-      'Actively participated in academic and extracurricular activities'
-    ],
+    id: 'freelance',
     icon: 'fas fa-briefcase',
-  },
-  {
-    id: 2,
-    type: 'education',
-    title: 'Software Engineering (BSSE)',
-    institution: 'COMSATS University Islamabad, Lahore Campus',
-    duration: '2024 - Present',
-    location: 'Lahore, Punjab, Pakistan',
-    description: 'Pursuing a Software Engineering degree with a focus on software design, data structures, algorithms, web technologies, databases, and modern development practices. Building practical experience through academic projects and collaborative development.',
-    achievements: [
-      'Studying Software Engineering principles and methodologies',
-      'Developing full-stack web and software projects',
-      'Strengthening problem-solving and programming skills'
-    ],
-    icon: 'fas fa-graduation-cap',
-  },
-  {
-    id: 3,
-    type: 'experience',
-    title: 'Associate Web Developer',
-    institution: 'inFluCard',
-    duration: 'June 2025 - December 2025',
-    location: 'Remote',
-    description: 'Worked on the development of a fintech-oriented platform, contributing to frontend and backend features, system design discussions, and application development.',
-    achievements: [
-      'Contributed to full-stack application development',
-      'Participated in feature implementation and testing',
-      'Collaborated on product architecture and workflows'
-    ],
-    icon: 'fas fa-laptop-code',
-  },
-  {
-    id: 4,
-    type: 'experience',
-    title: 'Frontend Web Developer',
-    institution: 'Villaex Technologies',
-    duration: 'January 2026 - May 2026',
-    location: 'Lahore, Pubjab, Pakistan',
-    description: 'Worked as a full-stack web developer, contributing to the design, development, and maintenance of web applications while collaborating with cross-functional teams.',
-    achievements: [
-      'Developed and maintained full-stack web solutions',
-      'Implemented responsive and user-friendly interfaces',
-      'Collaborated with team members on project delivery'
-    ],
-    icon: 'fas fa-code',
-  },
-  {
-    id: 5,
-    type: 'experience',
-    title: 'Web Developer',
-    institution: 'NEXAVOXA AI - Villaex Technologies',
-    duration: 'January 2026 - May 2026',
-    location: 'Lahore, Pubjab, Pakistan',
-    description: 'Contributed to the NexaVoxa AI platform by integrating third-party services and APIs into the dashboard, improving functionality and data connectivity.',
-    achievements: [
-      'Integrated multiple APIs into the AI dashboard',
-      'Enhanced data flow between frontend and backend services',
-      'Improved platform functionality and user experience'
-    ],
-    icon: 'fas fa-robot',
-  },
-  {
-    id: 6,
-    type: 'experience',
     title: 'Freelance Full-Stack Developer',
-    institution: 'Fiverr',
-    duration: 'January 2026 - Present',
+    organization: 'Fiverr',
+    period: 'Jan 2026 – Present',
     location: 'Remote',
-    description: 'Providing freelance web development services to clients worldwide, delivering custom websites, web applications, and technical solutions tailored to business needs.',
-    achievements: [
-      'Developed custom websites and web applications',
-      'Worked directly with international clients',
-      'Delivered responsive, scalable, and maintainable solutions'
+    tag: 'Open for work',
+    current: true,
+    description: 'Available on Fiverr for websites and web apps, from a single landing page to a full product.',
+    points: [
+      'Websites, web apps and API integrations',
+      'You talk directly to me from the first message to delivery',
+      'Responsive pages and code that is easy to maintain',
     ],
-    icon: 'fas fa-briefcase',
   },
-]
-
-
-
+  {
+    id: 'villaex',
+    icon: 'fas fa-code',
+    title: 'Web Developer Intern',
+    organization: 'Villaex Technologies',
+    period: 'Jan 2026 – May 2026',
+    location: 'Lahore, Pakistan',
+    tag: '5 months',
+    description: 'Built and maintained web apps with the team, and worked on NexaVoxa AI, the company\'s AI platform.',
+    points: [
+      'Connected third-party services and APIs to the NexaVoxa AI dashboard',
+      'Improved how data moves between the front end and the back end',
+      'Built responsive, user-friendly pages',
+    ],
+  },
+  {
+    id: 'influcard',
+    icon: 'fas fa-laptop-code',
+    title: 'Associate Web Developer',
+    organization: 'inFluCard',
+    period: 'Jun 2025 – Dec 2025',
+    location: 'Remote',
+    tag: '7 months',
+    description: 'Worked on a fintech platform, on both the front end and the back end.',
+    points: [
+      'Built and tested new features across the full stack',
+      'Took part in system design discussions',
+      'Worked with the team on product structure and workflows',
+    ],
+  },
+  {
+    id: 'bsse',
+    icon: 'fas fa-graduation-cap',
+    title: 'BS Software Engineering',
+    organization: 'COMSATS University Islamabad',
+    campus: 'Lahore Campus',
+    period: '2024 – Present',
+    location: 'Lahore, Pakistan',
+    tag: 'In progress',
+    current: true,
+    description: 'Learning how software is designed, built and tested, and using it in academic and team projects.',
+    points: [
+      'Software design, data structures and algorithms',
+      'Databases and web technologies',
+      'Full-stack web and software projects',
+    ],
+  },
+];
 
 export interface TechItem {
   icon: string;

@@ -1,180 +1,102 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import { timelineData } from '@/lib/data';
+import { Fragment, memo, useEffect, useRef, useState } from 'react';
+import type { MouseEvent } from 'react';
+import { flushSync } from 'react-dom';
+import { journey } from '@/lib/data';
 import './experience.css';
 
-export default function Journey() {
-  const observerRef = useRef<IntersectionObserver | null>(null);
-  const [openId, setOpenId] = useState<number | null>(() => {
-    const initialData = [...timelineData].reverse();
-    return initialData.length > 0 ? initialData[0].id : null;
-  });
-  const [filter, setFilter] = useState<'experience' | 'education'>('experience');
-  const [visibleItems, setVisibleItems] = useState<Set<number>>(new Set());
+/* the entry that is open when the page loads */
+const OPEN_FIRST = 'villaex';
 
-  const filteredData = [...timelineData]
-    .filter(item => item.type === filter)
-    .reverse();
+function Experience() {
+  const [openId, setOpenId] = useState(OPEN_FIRST);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (filteredData.length > 0) {
-      setOpenId(filteredData[0].id);
-    }
-    setVisibleItems(new Set());
-  }, [filter]);
-
-  const toggleAccordion = (id: number) => {
-    setOpenId(openId === id ? null : id);
-  };
-
-  useEffect(() => {
-    if (observerRef.current) {
-      observerRef.current.disconnect();
-    }
-
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        const newVisible = new Set(visibleItems);
-        let hasNew = false;
-
-        entries.forEach((entry) => {
-          const itemEl = entry.target as HTMLElement;
-          const id = parseInt(itemEl.dataset.id || '0', 10);
-
-          if (entry.isIntersecting && !visibleItems.has(id)) {
-            newVisible.add(id);
-            hasNew = true;
-            itemEl.classList.add('visible');
-          }
-        });
-
-        if (hasNew) {
-          setVisibleItems(newVisible);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      { threshold: 0.1 }
     );
 
-    document.querySelectorAll('.accordion-item').forEach(el => {
-      observerRef.current?.observe(el);
-    });
+    if (gridRef.current) observer.observe(gridRef.current);
 
-    return () => {
-      observerRef.current?.disconnect();
-    };
-  }, [filter, visibleItems]);
+    return () => observer.disconnect();
+  }, []);
+
+  /* on a phone the details open inside the list, so closing the ones above
+     would move the tapped entry: scroll by the same amount to keep it in place */
+  const openEntry = (event: MouseEvent<HTMLButtonElement>, id: string) => {
+    const button = event.currentTarget;
+    const before = button.getBoundingClientRect().top;
+    flushSync(() => setOpenId(id));
+    const moved = button.getBoundingClientRect().top - before;
+    if (moved) window.scrollBy({ top: moved, behavior: 'instant' });
+  };
 
   return (
-    <div className="section">
-      <div className="accordion-container">
+    <div className="section journey-section">
+      <div
+        ref={gridRef}
+        className="journey-grid animate-on-scroll animate-bottom-up"
+        style={{ '--entries': journey.length } as React.CSSProperties}
+      >
+        {journey.map(entry => {
+          const isOpen = entry.id === openId;
 
-        <div className="accordion-filters">
-          <button
-            className={`filter-tab ${filter === 'experience' ? 'active' : ''}`}
-            onClick={() => setFilter('experience')}
-          >
-            <span>Experience</span>
-          </button>
-          <button
-            className={`filter-tab ${filter === 'education' ? 'active' : ''}`}
-            onClick={() => setFilter('education')}
-          >
-            <span>Education</span>
-          </button>
-        </div>
+          return (
+            <Fragment key={entry.id}>
+              <button
+                type="button"
+                className={`journey-entry ${isOpen ? 'is-open' : ''}`}
+                aria-expanded={isOpen}
+                aria-controls={`journey-${entry.id}`}
+                onClick={(e) => openEntry(e, entry.id)}
+              >
+                <span className="journey-icon"><i className={entry.icon} aria-hidden="true"></i></span>
+                <span className="journey-summary">
+                  <span className="journey-name">{entry.title}</span>
+                  <span className="journey-when">{entry.organization}</span>
+                  <span className="journey-when">{entry.period}</span>
+                </span>
+                <i className="fas fa-chevron-down journey-arrow" aria-hidden="true"></i>
+              </button>
 
-        <div className="timeline-wrapper">
-          <div className="timeline-vertical-line"></div>
-
-          <div className="accordion-list">
-            {filteredData.map((item, idx) => {
-              const isVisible = visibleItems.has(item.id);
-              return (
-                <div
-                  key={item.id}
-                  data-id={item.id}
-                  className={`accordion-item 
-                    ${openId === item.id ? 'open' : ''} 
-                    ${item.type} 
-                    animate-on-scroll 
-                    animate-left-right
-                    ${isVisible ? 'visible' : ''}`}
-                  style={{ transitionDelay: `${idx * 0.1}s` }}
-                >
-                  <div className="timeline-dot">
-                    <div className={`dot-inner ${item.type}`}>
-                      <i className={item.icon}></i>
-                    </div>
-                  </div>
-
-                  <div className="accordion-wrapper">
-                    <div
-                      className="accordion-trigger"
-                      onClick={() => toggleAccordion(item.id)}
-                    >
-                      <div className="trigger-left">
-                        <div className="trigger-meta">
-                          <span className="trigger-institution">
-                            {item.institution}
-                          </span>
-                          <span className="trigger-duration">
-                            {item.duration}
-                          </span>
-                        </div>
-                        <div className="trigger-title-row">
-                          <h3 className="trigger-title">{item.title}</h3>
-                        </div>
-                      </div>
-                      <div className="trigger-right">
-                        <div className={`expand-icon ${openId === item.id ? 'expanded' : ''}`}>
-                          <i className="fas fa-chevron-down"></i>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="accordion-content">
-                      <div className="content-inner">
-                        <div className="info-row">
-                          {item.location && (
-                            <div className="info-chip">
-                              <i className="fas fa-map-marker-alt"></i>
-                              <span>{item.location}</span>
-                            </div>
-                          )}
-                          {item.grade && (
-                            <div className="info-chip">
-                              <i className="fas fa-award"></i>
-                              <span>{item.grade}</span>
-                            </div>
-                          )}
-                        </div>
-
-                        <p className="content-description">{item.description}</p>
-
-                        {item.achievements && item.achievements.length > 0 && (
-                          <div className="achievements-section">
-                            <div className="achievements-header">
-                              <i className="fas fa-trophy"></i>
-                              <span>Key {item.type === 'education' ? 'Achievements' : 'Contributions'}</span>
-                            </div>
-                            <div className="achievements-list">
-                              {item.achievements.map((achievement, i) => (
-                                <span key={i} className="achievement-text">{achievement}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
+              <article id={`journey-${entry.id}`} className="journey-details" hidden={!isOpen}>
+                <div className="journey-head">
+                  <span className="journey-icon"><i className={entry.icon} aria-hidden="true"></i></span>
+                  <div>
+                    <h3 className="journey-title">{entry.title}</h3>
+                    <p className="journey-organization">{entry.organization}{entry.campus && `, ${entry.campus}`}</p>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
+
+                <div className="journey-facts">
+                  <span><i className="fas fa-calendar" aria-hidden="true"></i>{entry.period}</span>
+                  <span><i className="fas fa-location-dot" aria-hidden="true"></i>{entry.location}</span>
+                  <span className={`journey-tag ${entry.current ? 'is-current' : ''}`}>{entry.tag}</span>
+                </div>
+
+                <p className="journey-description">{entry.description}</p>
+
+                <ul className="journey-points">
+                  {entry.points.map(point => <li key={point}>{point}</li>)}
+                </ul>
+
+                <i className={`${entry.icon} journey-mark`} aria-hidden="true"></i>
+              </article>
+            </Fragment>
+          );
+        })}
       </div>
     </div>
   );
 }
+
+/* the page re-renders on every mouse move, this section does not need to */
+export default memo(Experience);
