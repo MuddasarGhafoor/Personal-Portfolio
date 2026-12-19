@@ -148,7 +148,7 @@ export const sectionHeaders: SectionHeaderData[] = [
     id: 'projects',
     title: 'Projects',
     subtitle: 'RECENT WORK',
-    description: 'Selected work built for impact and growth',
+    description: 'Projects you can open, try and read about',
     variant: 'cosmic'
   },
   {
@@ -402,129 +402,99 @@ export const journey: JourneyEntry[] = [
   },
 ];
 
-export interface TechItem {
-  icon: string;
-  name: string;
-}
-
-export interface Metric {
-  value: string;
-  label: string;
-}
+/* the home of every project, each one has a case study at /projects/<id> */
+export const codePlayUrl = 'https://codeplay-steel.vercel.app';
 
 export interface Project {
-  id: number;
-  image: string;
-  year: string;
+  /* same as the project's address on CodePlay */
+  id: string;
   title: string;
+  category: string;
+  year: number;
   description: string;
-  metrics: Metric[];
-  techStack: TechItem[];
-  challenge?: string;
-  solution?: string;
-  longDescription: string;
-  github?: string;
-  live?: string;
+  /* names from the Skills list */
+  tech: string[];
+  image: string;
+  imageAlt: string;
+  live: string;
+  code: string;
 }
 
-export const projectsData: Project[] = [
+/* shown in this order */
+export const projects: Project[] = [
   {
-    id: 1,
-    image: "/projects/portfolio.png",
-    year: "June 2026",
-    title: "Personal Portfolio Website",
-    description: "A modern developer portfolio to showcase skills, experience, and Projects.",
-    metrics: [
-      { value: "Portfolio", label: "USAGE" },
-      { value: "100%", label: "RESPONSIVE" },
-      { value: "Website", label: "Category" }
-    ],
-    techStack: [
-      { icon: "devicon-nextjs-plain", name: "Next.js" },
-      { icon: "devicon-typescript-plain", name: "TypeScript" },
-      { icon: "devicon-tailwindcss-plain", name: "CSS" },
-      { icon: "devicon-vercel-original", name: "Vercel" }
-    ],
-    challenge: "Creating a portfolio that feels unique while maintaining performance and responsiveness.",
-    solution: "Developed a modular Next.js architecture with reusable components, custom animations, and responsive layouts.",
-    longDescription:
-      "This portfolio serves as my professional digital presence, highlighting my projects, skills, education, and experience. The website focuses on performance, maintainability, responsive design, and an engaging user experience."
+    id: 'fdtms',
+    title: 'FDTMS',
+    category: 'Web App',
+    year: 2026,
+    description: 'A flood relief platform where every delivery is tracked until the victim confirms it.',
+    tech: ['Next.js', 'JavaScript', 'PostgreSQL'],
+    image: '/projects/fdtms-dashboard.webp',
+    imageAlt: 'FDTMS admin dashboard with counts of victims, providers, staff and stock',
+    live: 'https://fdtms.vercel.app/',
+    code: 'https://github.com/MuddasarGhafoor/FDTMS',
   },
-
   {
-    id: 2,
-    image: "/projects/codeplay.png",
-    year: "February 2026",
-    title: "CodePlay",
-    description: "A web platform showing all my work, including projects, webpages and more.",
-    metrics: [
-      { value: "All", label: "PROJECTS" },
-      { value: "100%", label: "RESPONSIVE" },
-      { value: "Website", label: "Category" }
-    ],
-    techStack: [
-      { icon: "devicon-nextjs-plain", name: "Next.js" },
-      { icon: "devicon-typescript-plain", name: "TypeScript" },
-      { icon: "devicon-tailwindcss-plain", name: "CSS" },
-      { icon: "devicon-vercel-original", name: "Vercel" }
-    ],
-    challenge: "Organizing technical project documentation in an accessible and engaging format.",
-    solution: "Designed a structured platform with project pages containing descriptions, functionalities, screenshots, implementation details, and technology stacks.",
-    longDescription:
-      "CodePlay is a centralized hub for showcasing software projects. Each project includes detailed documentation covering objectives, architecture, implementation details, challenges, solutions, screenshots, and technologies used."
+    id: 'dsa-visuals',
+    title: 'DSA Visuals',
+    category: 'Web App',
+    year: 2026,
+    description: 'See how data structures and algorithms work, one step at a time and on your own input.',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    image: '/projects/dsa-visuals-avl-tree.webp',
+    imageAlt: 'DSA Visuals running an AVL tree step by step',
+    live: 'https://dsa-visuals-ten.vercel.app/',
+    code: 'https://github.com/MuddasarGhafoor/DSA-Visuals',
   },
-
   {
-    id: 3,
-    image: "/projects/fdtms.png",
-    year: "January 2026",
-    title: "FDTMS",
-    description: "A Flood Donation Tracking Management System",
-    metrics: [
-      { value: "4", label: "USER ROLES" },
-      { value: "100%", label: "DATA TRACKING" },
-      { value: "Web Platform", label: "Category" }
-    ],
-    techStack: [
-      { icon: "devicon-nextjs-plain", name: "Next.js" },
-      { icon: "devicon-typescript-plain", name: "TypeScript" },
-      { icon: "devicon-tailwindcss-plain", name: "CSS" },
-      { icon: "devicon-mysql-plain", name: "MySQL" },
-      { icon: "devicon-vercel-original", name: "Vercel" }
-    ],
-    challenge: "Ensuring accurate donation tracking and transparent record management for the flood cases.",
-    solution: "Implemented a centralized system for managing donations, beneficiaries, and distribution records.",
-    longDescription:
-      "FDTMS was developed to streamline donation management during flood relief efforts. The system provides structured record keeping, donations, distribution tracking, and reporting features to improve transparency and operational efficiency."
+    id: 'cui-grades',
+    title: 'CUI Grades',
+    category: 'Web App',
+    year: 2026,
+    description: 'Marks, GPA and CGPA calculators for COMSATS students, with a planner for the grade you want.',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    image: '/projects/cui-grades-home.webp',
+    imageAlt: 'CUI Grades home page with its marks, GPA and CGPA calculators',
+    live: 'https://cui-grades.vercel.app/',
+    code: 'https://github.com/MuddasarGhafoor/CUI-Grades',
   },
-
   {
-    id: 4,
-    image: "/projects/nexavoxa.png",
-    year: "April 2026",
-    title: "NexaVoxa AI",
-    description: "An AI-powered platform where I contributed to dashboard development and API integration.",
-    metrics: [
-      { value: "AI", label: "PLATFORM" },
-      { value: "Industry Project", label: "STANDARD" },
-      { value: "Web Platform", label: "Category" }
-    ],
-    techStack: [
-      { icon: "devicon-react-original", name: "React" },
-      { icon: "devicon-fastapi-plain", name: "FastAPI" },
-      { icon: "devicon-postgresql-plain", name: "Database" },
-      { icon: "devicon-git-plain", name: "Git" },
-      { icon: "devicon-tailwindcss-original", name: "Tailwind CSS" }
-    ],
-    challenge: "Integrating external services while maintaining a smooth dashboard experience.",
-    solution: "Collaborated with the development team to implement and test API integrations within the platform.",
-    longDescription:
-      "NexaVoxa AI is an AI-driven platform developed at Villaex Technologies. My role involved integrating APIs, assisting with dashboard functionality, and collaborating with team members to enhance platform capabilities and overall user experience during my internship at Villaex Technologies."
-  }
+    id: 'team-planner',
+    title: 'Team Planner',
+    category: 'Web App',
+    year: 2026,
+    description: 'A task planner with personal and team spaces, where your role decides what you can do.',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    image: '/projects/team-planner-board.webp',
+    imageAlt: 'Team Planner board with to do, doing and done columns',
+    live: 'https://team-planner-panthoris.vercel.app/',
+    code: 'https://github.com/MuddasarGhafoor/Team-Planner-Panthoris',
+  },
+  {
+    id: 'pydp',
+    title: 'PYDP',
+    category: 'Website',
+    year: 2026,
+    description: 'A workspace where students find opportunities and write a policy brief step by step.',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    image: '/projects/pydp-home.webp',
+    imageAlt: 'PYDP home page with the line Your voice, your ideas, your next step',
+    live: 'https://pydp.vercel.app/',
+    code: 'https://github.com/MuddasarGhafoor/PYDP',
+  },
+  {
+    id: 'code-notebook',
+    title: 'Code Notebook',
+    category: 'Website',
+    year: 2025,
+    description: 'A developer blog with search and categories, where every post is a simple Markdown file.',
+    tech: ['Next.js', 'TypeScript', 'Markdown'],
+    image: '/projects/code-notebook-themes.webp',
+    imageAlt: 'Code Notebook blog page, half in the dark theme and half in the light one',
+    live: 'https://code-notebook-five.vercel.app/',
+    code: 'https://github.com/MuddasarGhafoor/Code-Notebook',
+  },
 ];
-
-
-
 
 export interface ContactDetail {
   icon: string;
