@@ -501,23 +501,33 @@ export interface ContactDetail {
   label: string;
   value: string;
   link?: string;
+  canCopy?: boolean;
 }
+
+export const contactIntro = {
+  title: 'Have something in mind?',
+  text: 'Tell me what you want to build, or just ask a question. I read every message myself.'
+};
+
+/* also in the chat */
+export const replyTime = 'within 24 hours';
 
 export const contactDetails: ContactDetail[] = [
   {
-    icon: 'fas fa-paper-plane',
+    icon: 'fas fa-envelope',
     label: 'Email',
     value: 'muddasaralighafoor@gmail.com',
-    link: 'mailto:muddasaralighafoor@gmail.com'
+    link: 'mailto:muddasaralighafoor@gmail.com',
+    canCopy: true
   },
   {
-    icon: 'fas fa-map-marker-alt',
+    icon: 'fas fa-location-dot',
     label: 'Location',
     value: 'Lahore, Pakistan'
   },
   {
     icon: 'fas fa-clock',
-    label: 'Response Time',
+    label: 'Reply time',
     value: 'Within 24 hours'
   },
 ];
