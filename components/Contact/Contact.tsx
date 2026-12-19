@@ -24,7 +24,7 @@ function CopyButton({ text }: { text: string }) {
   };
 
   return (
-    <button type="button" className="copy-button" onClick={copy}>
+    <button type="button" className="copy-button" title="Copy" onClick={copy}>
       <i className={copied ? 'fas fa-check' : 'far fa-copy'} aria-hidden="true"></i>
       <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
     </button>

@@ -1,5 +1,6 @@
 .chat-panel {
   --line: color-mix(in srgb, var(--color-text-muted) 28%, transparent);
+  --side: 22px;
   position: absolute;
   inset: 0;
   display: flex;
@@ -163,10 +164,59 @@
   flex-direction: column;
   gap: 12px;
   min-height: 0;
-  padding: 20px 22px;
+  padding: 20px var(--side);
   overflow-y: auto;
-  scrollbar-width: thin;
 }
+
+/* ---------- scrollbar of the messages and of a long text in the box ---------- */
+
+/* the page hides all other scrollbars; the see-through border makes the bar thin but easy to grab */
+.chat-messages::-webkit-scrollbar,
+.chat-input::-webkit-scrollbar {
+  display: block;
+  width: 12px;
+}
+
+.chat-messages::-webkit-scrollbar-track,
+.chat-input::-webkit-scrollbar-track {
+  margin: 8px 0;
+  background: rgba(var(--color-primary-rgb), 0.12) padding-box;
+  border: 4px solid transparent;
+  border-radius: 12px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb,
+.chat-input::-webkit-scrollbar-thumb {
+  min-height: 40px;
+  background: rgba(var(--color-primary-rgb), 0.75) padding-box;
+  border: 4px solid transparent;
+  border-radius: 12px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover,
+.chat-input::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary);
+  border-width: 3px;
+}
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  .chat-messages,
+  .chat-input {
+    scrollbar-color: var(--color-primary) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+/* with a mouse the bar has its own place, so messages do not jump when it appears */
+@media (hover: hover) and (pointer: fine) {
+  .chat-messages {
+    padding-right: calc(var(--side) - 12px);
+    scrollbar-gutter: stable;
+  }
+}
+
+/* ---------- message rows ---------- */
 
 /* a short chat sits at the bottom, next to the box */
 .chat-row:first-child {
@@ -453,6 +503,10 @@ textarea.chat-input {
 /* ---------- phones ---------- */
 
 @media (max-width: 600px) {
+  .chat-panel {
+    --side: 14px;
+  }
+
   .chat-header {
     gap: 10px;
     padding: 12px 14px;
@@ -468,7 +522,8 @@ textarea.chat-input {
   }
 
   .chat-messages {
-    padding: 16px 14px;
+    padding-top: 16px;
+    padding-bottom: 16px;
   }
 
   .chat-row {
@@ -525,7 +580,7 @@ textarea.chat-input {
 }
 
 /* the reply time is also in the list above the chat */
-@media (max-width: 340px) {
+@media (max-width: 359px) {
   .chat-owner span {
     display: none;
   }

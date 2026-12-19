@@ -218,8 +218,8 @@ export default function ContactChat() {
         {isResetting ? (
           <div className="chat-confirm" role="group" aria-label="Start over?">
             <span>Start over?</span>
-            <button type="button" autoFocus onClick={reset}>Yes</button>
-            <button type="button" onClick={() => setIsResetting(false)}>No</button>
+            <button type="button" autoFocus onClick={() => setIsResetting(false)}>No</button>
+            <button type="button" onClick={reset}>Yes</button>
           </div>
         ) : (
           <>
