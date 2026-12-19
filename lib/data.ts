@@ -328,8 +328,8 @@ export interface JourneyEntry {
   campus?: string;
   period: string;
   location: string;
+  /* how long it lasted, or the status if it is still going on */
   tag: string;
-  /* still going on, shown with a coloured tag */
   current?: boolean;
   description: string;
   points: string[];

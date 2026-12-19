@@ -60,35 +60,49 @@ function Experience() {
               >
                 <span className="journey-icon"><i className={entry.icon} aria-hidden="true"></i></span>
                 <span className="journey-summary">
-                  <span className="journey-name">{entry.title}</span>
                   <span className="journey-when">{entry.organization}</span>
+                  <span className="journey-name">{entry.title}</span>
                   <span className="journey-when">{entry.period}</span>
                 </span>
                 <i className="fas fa-chevron-down journey-arrow" aria-hidden="true"></i>
               </button>
 
               <article id={`journey-${entry.id}`} className="journey-details" hidden={!isOpen}>
-                <div className="journey-head">
-                  <span className="journey-icon"><i className={entry.icon} aria-hidden="true"></i></span>
-                  <div>
-                    <h3 className="journey-title">{entry.title}</h3>
-                    <p className="journey-organization">{entry.organization}{entry.campus && `, ${entry.campus}`}</p>
+                <div className="journey-body">
+                  <div className="journey-head">
+                    <span className="journey-icon"><i className={entry.icon} aria-hidden="true"></i></span>
+                    <div>
+                      <h3 className="journey-title">{entry.title}</h3>
+                      <p className="journey-organization">{entry.organization}{entry.campus && `, ${entry.campus}`}</p>
+                    </div>
                   </div>
+
+                  <p className="journey-description">{entry.description}</p>
+
+                  <ul className="journey-points">
+                    {entry.points.map(point => <li key={point}>{point}</li>)}
+                  </ul>
+
+                  <i className={`${entry.icon} journey-mark`} aria-hidden="true"></i>
                 </div>
 
-                <div className="journey-facts">
-                  <span><i className="fas fa-calendar" aria-hidden="true"></i>{entry.period}</span>
-                  <span><i className="fas fa-location-dot" aria-hidden="true"></i>{entry.location}</span>
-                  <span className={`journey-tag ${entry.current ? 'is-current' : ''}`}>{entry.tag}</span>
-                </div>
-
-                <p className="journey-description">{entry.description}</p>
-
-                <ul className="journey-points">
-                  {entry.points.map(point => <li key={point}>{point}</li>)}
-                </ul>
-
-                <i className={`${entry.icon} journey-mark`} aria-hidden="true"></i>
+                <dl className="journey-facts">
+                  <div className="journey-fact">
+                    <i className="fas fa-calendar" aria-hidden="true"></i>
+                    <dt>Dates</dt>
+                    <dd>{entry.period}</dd>
+                  </div>
+                  <div className="journey-fact">
+                    <i className={`fas ${entry.current ? 'fa-circle-check' : 'fa-hourglass-half'}`} aria-hidden="true"></i>
+                    <dt>{entry.current ? 'Status' : 'Duration'}</dt>
+                    <dd>{entry.tag}</dd>
+                  </div>
+                  <div className="journey-fact">
+                    <i className="fas fa-location-dot" aria-hidden="true"></i>
+                    <dt>Location</dt>
+                    <dd>{entry.location}</dd>
+                  </div>
+                </dl>
               </article>
             </Fragment>
           );
