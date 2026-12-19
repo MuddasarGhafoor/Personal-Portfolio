@@ -169,14 +169,6 @@ export interface Bio {
   signatureText: string;
 }
 
-export interface Stats {
-  icon: string;
-  value?: string;
-  /* 'YYYY-MM-DD': the value becomes the whole years since this date, e.g. 2+ */
-  since?: string;
-  label: string;
-}
-
 export const bioContent: Bio = {
   asciiArt:
     `   
@@ -193,12 +185,6 @@ export const bioContent: Bio = {
   ],
   signatureText: "The ability to infer creates new opportunities..."
 };
-
-export const coreStats: Stats[] = [
-  { icon: 'fas fa-calendar-alt', since: '2024-01-01', label: 'YEARS CODING' },
-  { icon: 'fas fa-layer-group', value: '29', label: 'TECHNOLOGIES USED' },
-  { icon: 'fas fa-code', value: '6', label: 'LANGUAGES' },
-]
 
 export interface Skill {
   id: number;
