@@ -104,53 +104,39 @@ export const homeContent: HomeContent = {
 export interface SectionHeaderData {
   id: string;
   title: string;
-  subtitle: string;
   description: string;
-  variant: 'neon' | 'retro' | 'glassmorphic' | 'brutalist' | 'cosmic' | 'aurora';
 }
 
 export const sectionHeaders: SectionHeaderData[] = [
   {
     id: 'about',
     title: 'About Me',
-    subtitle: 'WHO I AM',
-    description: 'Developer focused on building useful digital products',
-    variant: 'neon'
+    description: 'Who I am and how I work'
   },
   {
     id: 'skills',
     title: 'Skills',
-    subtitle: 'TECHNICAL EXPERTISE',
-    description: 'Technologies I use to solve real problems',
-    variant: 'retro'
+    description: 'Technologies I use to solve real problems'
   },
   {
     id: 'services',
     title: 'Services',
-    subtitle: 'WHAT I OFFER',
-    description: 'From a single page to a full app on web, phone or desktop',
-    variant: 'glassmorphic'
+    description: 'From a single page to a full app on web, phone or desktop'
   },
   {
     id: 'experience',
     title: 'Journey',
-    subtitle: 'EXPERIENCE & EDUCATION',
-    description: 'Where I have worked and what I am studying',
-    variant: 'brutalist'
+    description: 'Where I have worked and what I am studying'
   },
   {
     id: 'projects',
     title: 'Projects',
-    subtitle: 'RECENT WORK',
-    description: 'Projects you can open, try and read about',
-    variant: 'cosmic'
+    description: 'Projects you can open, try and read about'
   },
   {
     id: 'contact',
     title: 'Contact',
-    subtitle: 'GET IN TOUCH',
-    description: 'Available for collaborations and opportunities',
-    variant: 'aurora'
+    description: 'Write to me here, by email or on social media'
   }
 ];
 

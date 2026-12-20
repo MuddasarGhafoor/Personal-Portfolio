@@ -6,7 +6,7 @@
 
 /* the rows share the height between the Skills heading and the bottom menu, so all of them fit on one screen */
 .skills-categories {
-  --row: clamp(7.4rem, calc((100vh - max(20vh, 15.5rem) - 11.8rem) / var(--rows)), 12.8rem);
+  --row: clamp(7.4rem, calc((100vh - var(--header-height) - 11.8rem) / var(--rows)), 12.8rem);
   width: 100%;
 }
 

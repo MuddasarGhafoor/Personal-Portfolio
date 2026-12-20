@@ -1,218 +1,78 @@
 .attractive-section-header {
-  position: relative;
-  width: 100%;
-  padding: 1.4rem var(--gutter);
-  overflow: hidden;
-  min-height: 20vh;
-  text-align: start;
-}
-
-.header-container {
+  --line: color-mix(in srgb, var(--color-text-muted) 42%, transparent);
   position: relative;
   z-index: 2;
-}
-
-.unified-neon-bg {
-  position: absolute;
-  inset: 0;
-  background-image:
-    repeating-linear-gradient(0deg, var(--color-primary) 0px, var(--color-primary) 1px, transparent 1px, transparent 0.8rem),
-    repeating-linear-gradient(90deg, var(--color-accent) 0px, var(--color-accent) 1px, transparent 1px, transparent 0.8rem);
-  opacity: 0.05;
-  pointer-events: none;
-}
-
-.attractive-section-header.neon,
-.attractive-section-header.retro,
-.attractive-section-header.glassmorphic,
-.attractive-section-header.brutalist,
-.attractive-section-header.cosmic,
-.attractive-section-header.aurora {
-  background: var(--color-bg);
-  position: relative;
-  border: solid var(--color-border);
-  border-width: 1px 0;
-}
-
-.unified-subtitle-wrapper {
-  display: flex;
-  justify-content: flex-start;
   width: 100%;
+  min-height: var(--header-height);
+  padding: 3.4rem var(--gutter) 2.4rem;
+  text-align: center;
 }
 
-.unified-subtitle {
-  display: inline-flex;
+/* a line on each side of the word */
+.header-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
+  gap: 3.2rem;
+  font-size: var(--title-size);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
-.neon-subtitle-variant {
-  font-family: monospace;
-  font-size: 1.4rem;
-  color: var(--color-primary-text);
+.header-title::before,
+.header-title::after {
+  content: '';
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line) 35%);
 }
 
-.neon-subtitle-variant .neon-bracket {
-  color: var(--color-accent);
-  font-weight: bold;
-  margin: 0 0.3rem;
+.header-title::after {
+  transform: scaleX(-1);
 }
 
-/* the accent colour is too pale on the light background */
-body.light .neon-subtitle-variant .neon-bracket {
-  color: inherit;
-}
-
-.retro-subtitle-variant span {
-  background: var(--color-bg-dark);
-  color: var(--color-primary-on-dark);
-  padding: 0.2rem 0.8rem;
-  font-size: 1.2rem;
-  font-weight: bold;
-  letter-spacing: 1px;
-  border-radius: 2rem;
-  box-shadow: 0.2rem 0.2rem 0 var(--color-secondary);
-  transform: rotate(-1deg);
-}
-
-.glass-subtitle-variant {
-  gap: 0.8rem;
-  background: var(--color-bg-card);
-  backdrop-filter: blur(0.8rem);
-  padding: 0.2rem 1.4rem;
-  border-radius: 3rem;
-  border: 1px solid var(--color-border);
-}
-
-.glass-subtitle-variant i {
-  font-size: 0.8rem;
-  color: var(--color-primary);
-}
-
-.glass-subtitle-variant span {
-  font-size: 1.2rem;
-  color: var(--color-primary-text);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.brutalist-subtitle-variant span {
-  font-family: monospace;
-  font-size: 1.2rem;
-  background: var(--color-bg-dark);
-  color: var(--color-primary-on-dark);
-  padding: 0.2rem 0.8rem;
-  font-weight: bold;
-}
-
-.cosmic-subtitle-variant span {
-  font-size: 1.2rem;
-  color: var(--color-primary-on-dark);
-  letter-spacing: 0.3rem;
-  font-family: monospace;
-  background: var(--color-bg-dark);
-  padding: 0.2rem 0.8rem;
-  border-radius: 0.4rem;
-}
-
-.aurora-subtitle-variant span {
-  font-size: 1.2rem;
-  color: var(--color-primary-text);
-  letter-spacing: 0.2rem;
-  background: var(--color-bg-card-alt);
-  padding: 0.2rem 1.2rem;
-  border-radius: 0.4rem;
-}
-
-.unified-title {
-  font-size: 4.8rem;
-  font-weight: 700;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* fades out downwards, like the large name in the footer */
+.header-title span {
   display: inline-block;
-  text-align: right;
-  line-height: 1;
-  margin-bottom: 0.8rem;
-  padding: 0.8rem 0;
+  /* room for the edges of the letters and the tails of j and y, which would be cut off */
+  margin-bottom: -0.25em;
+  padding: 0 0.06em 0.25em;
+  background: linear-gradient(
+    180deg,
+    var(--color-primary) 20%,
+    rgba(var(--color-primary-rgb), 0.16) 72%,
+    rgba(var(--color-primary-rgb), 0) 96%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  white-space: nowrap;
 }
 
-.unified-description {
-  width: 100%;
-}
-
-.unified-description p {
-  font-size: 1.2rem;
+.header-description {
   color: var(--color-text-secondary);
-  font-weight: 500;
-  text-align: start;
-  line-height: 1;
+  font-size: 1.7rem;
+  line-height: 1.5;
+  text-wrap: balance;
 }
 
-.unified-end-animation {
-  display: flex;
-  justify-content: flex-start;
-  gap: 0.8rem;
-  margin-top: 1.1rem;
-  width: 100%;
-}
-
-.unified-end-animation i {
-  font-size: 0.8rem;
-  color: var(--color-primary);
-  animation: retroHeartbeat 1s ease-in-out infinite;
-}
-
-.unified-end-animation i:nth-child(2) {
-  animation-delay: 0.15s;
-  color: var(--color-secondary);
-}
-
-.unified-end-animation i:nth-child(3) {
-  animation-delay: 0.3s;
-  color: var(--color-accent);
-}
-
-@keyframes retroHeartbeat {
-
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.2);
-  }
-}
-
+/* the word is nearly as wide as the screen, so there is no room for the lines */
 @media (max-width: 691px) {
-  .unified-title {
-    font-size: 4rem;
-  }
-}
-
-@media (max-width: 432px) {
-  .neon-subtitle-variant span,
-  .retro-subtitle-variant span,
-  .glass-subtitle-variant span,
-  .brutalist-subtitle-variant span,
-  .cosmic-subtitle-variant span,
-  .aurora-subtitle-variant span {
-    font-size: 1rem;
-    margin-bottom: 0.2rem;
+  .attractive-section-header {
+    /* below the theme button */
+    padding-top: 6.4rem;
   }
 
-  .unified-title {
-    font-size: 2.8rem;
+  .header-title {
+    display: block;
   }
 
-  .unified-description p {
-    font-size: 1.1rem;
+  .header-title::before,
+  .header-title::after {
+    content: none;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .unified-end-animation i {
-    animation: none;
+  .header-description {
+    font-size: 1.5rem;
   }
 }

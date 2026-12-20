@@ -9,6 +9,10 @@
   /* space left and right of every section and heading, so they all start on the same line
      and are never wider than 144rem */
   --gutter: max(12.5rem, (100% - 144rem) / 2);
+
+  /* the large word above each section, smaller on narrow and on low screens */
+  --title-size: min(13rem, 18vw, 16vh);
+  --header-height: calc(var(--title-size) * 1.15 + 8.4rem);
 }
 
 body.light {
@@ -231,7 +235,8 @@ section {
 
 .section {
   margin: 0;
-  min-height: 80vh;
+  /* together with its heading, one full screen */
+  min-height: calc(100vh - var(--header-height));
   padding: 5rem var(--gutter);
   /* boxes that slide in from the side must not make the page wider on a phone */
   overflow-x: clip;

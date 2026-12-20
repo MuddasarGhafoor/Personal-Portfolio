@@ -33,9 +33,7 @@ export default function HomePage() {
           <section key={header.id} id={header.id}>
             <AttractiveSectionHeader
               title={header.title}
-              subtitle={header.subtitle}
               description={header.description}
-              variant={header.variant}
             />
             <Component />
           </section>

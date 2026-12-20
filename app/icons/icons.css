@@ -31,10 +31,8 @@
 .fas.fa-arrow-right::before { content: '\f061'; }
 .fas.fa-arrow-up::before { content: '\f062'; }
 .fas.fa-arrow-up-right-from-square::before { content: '\f08e'; }
-.fas.fa-asterisk::before { content: '\2a'; }
 .fas.fa-briefcase::before { content: '\f0b1'; }
 .fas.fa-check::before { content: '\f00c'; }
-.fas.fa-circle::before { content: '\f111'; }
 .fas.fa-clock::before { content: '\f017'; }
 .fas.fa-cloud-arrow-up::before { content: '\f0ee'; }
 .fas.fa-code::before { content: '\f121'; }
