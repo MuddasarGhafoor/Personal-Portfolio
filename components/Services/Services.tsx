@@ -38,7 +38,10 @@ export default function Services() {
           >
             <article className={`service-card is-${service.id}`}>
               <div className="service-text">
-                <h3 className="service-title">{service.title}</h3>
+                <div className="service-head">
+                  <span className="service-icon"><i className={service.icon} aria-hidden="true"></i></span>
+                  <h3 className="service-title">{service.title}</h3>
+                </div>
                 <p className="service-description">{service.description}</p>
               </div>
               {service.includes && (
