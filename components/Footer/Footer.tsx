@@ -6,7 +6,7 @@ import { scrollToSection } from '@/lib/scroll';
 import './footer.css';
 
 /* one half of the strip has to be wider than a large screen */
-const REPEATS = 3;
+const REPEATS = 2;
 
 function StripHalf() {
   return (
