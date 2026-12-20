@@ -5,6 +5,10 @@
   --font-family-primary: "Playpen Sans", serif;
 
   --transition-fast: 0.2s ease-in-out;
+
+  /* space left and right of every section and heading, so they all start on the same line
+     and are never wider than 1440px */
+  --gutter: max(125px, (100% - 1440px) / 2);
 }
 
 body.light {
@@ -21,9 +25,14 @@ body.light {
 
   --color-border: #d6e4f0;
   --color-border-light: #e4edf5;
+
+  /* theme colour for small text: the plain one is too hard to read */
+  --color-primary-text: color-mix(in srgb, var(--color-primary) 70%, black);
 }
 
 body.dark {
+  --color-primary-text: var(--color-primary-on-dark);
+
   --color-bg: #181819;
   --color-bg-alt: #0f0f0f;
   --color-bg-dark: #050505;
@@ -178,6 +187,8 @@ html {
 }
 
 body {
+  /* for small text on a dark background, also in the light theme */
+  --color-primary-on-dark: color-mix(in srgb, var(--color-primary) 65%, white);
   font-family: var(--font-family-primary);
   background-color: var(--color-bg);
   color: var(--color-text-primary);
@@ -217,7 +228,7 @@ section {
 .section {
   margin: 0;
   min-height: 80vh;
-  padding: 50px 125px;
+  padding: 50px var(--gutter);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -226,6 +237,8 @@ section {
 
 .light-source {
   position: fixed;
+  top: 0;
+  left: 0;
   width: 200px;
   height: 200px;
   background: radial-gradient(circle,
@@ -236,7 +249,7 @@ section {
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 1;
-  transition: left 0.05s linear, top 0.05s linear;
+  transition: translate 0.05s linear;
 }
 
 .animated-bg {
@@ -386,23 +399,51 @@ section {
 }
 
 @media (max-width: 1024px) {
+  :root {
+    --gutter: 50px;
+  }
+
   .section {
-    padding: 25px 50px;
+    padding-top: 25px;
+    padding-bottom: 25px;
   }
 }
 
 @media (max-width: 768px) {
-  .section {
-    padding: 25px;
+  :root {
+    --gutter: 25px;
   }
 }
 
 @media (max-width: 480px) {
+  :root {
+    --gutter: 15px;
+  }
+
   .section {
-    padding: 15px;
+    padding-top: 15px;
+    padding-bottom: 15px;
   }
 
   .light-source {
     display: none;
+  }
+}
+
+/* for visitors who ask their device for less movement */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .particles,
+  .light-source {
+    display: none;
+  }
+
+  .animate-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { contactDetails, contactIntro, socialLinks } from '@/lib/data';
 import ContactChat from './ContactChat';
 import './contact.css';
@@ -31,7 +31,7 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-function Contact() {
+export default function Contact() {
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -90,6 +90,3 @@ function Contact() {
     </div>
   );
 }
-
-/* the page re-renders on every mouse move, this section does not need to */
-export default memo(Contact);

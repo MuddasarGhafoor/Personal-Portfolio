@@ -142,3 +142,13 @@
     font-size: 11px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-tooltip {
+    animation: none;
+  }
+
+  .dock-link:hover {
+    transform: none;
+  }
+}

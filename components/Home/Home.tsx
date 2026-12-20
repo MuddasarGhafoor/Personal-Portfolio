@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { homeContent, socialLinks } from '@/lib/data';
 import { scrollToSection } from '@/lib/scroll';
@@ -9,12 +11,13 @@ const DELETE_MS = 50;
 const HOLD_MS = 1800;
 const GAP_MS = 400;
 
+const { titles } = homeContent;
+
 export default function Home() {
   const [titleIndex, setTitleIndex] = useState(0);
   const [displayText, setDisplayText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const titles = homeContent.titles;
   /* the cursor only blinks while a whole title is shown; typing, deleting or empty, it stays solid */
   const holding = !isDeleting && displayText.length === titles[titleIndex].length;
 
@@ -23,13 +26,19 @@ export default function Home() {
     const currentTitle = titles[titleIndex];
     const typed = displayText.length;
 
+    /* visitors who prefer less movement see the first title and no typing */
+    const isStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isStill && typed === currentTitle.length) return;
+
     let delay = TYPE_MS;
     if (isDeleting) delay = DELETE_MS;
     else if (typed === currentTitle.length) delay = HOLD_MS;
     else if (typed === 0) delay = GAP_MS;
 
     const timer = setTimeout(() => {
-      if (isDeleting) {
+      if (isStill) {
+        setDisplayText(currentTitle);
+      } else if (isDeleting) {
         setDisplayText(currentTitle.substring(0, typed - 1));
         if (typed === 1) {
           setIsDeleting(false);

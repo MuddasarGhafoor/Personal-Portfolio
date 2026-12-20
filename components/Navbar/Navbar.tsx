@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { navItems } from '@/lib/data';
+import { scrollToSection } from '@/lib/scroll';
 import './navbar.css';
 
 export default function DockNavbar() {
@@ -27,18 +28,6 @@ export default function DockNavbar() {
     return () => window.removeEventListener('scroll', handleActiveSection);
   }, []);
 
-  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      const elementPosition = element.offsetTop;
-      window.scrollTo({
-        top: elementPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
-
   return (
     <>
       <div className="icon-dock">
@@ -53,7 +42,7 @@ export default function DockNavbar() {
               <a
                 href={`#${item.id}`}
                 className="dock-link"
-                onClick={(e) => handleSmoothScroll(e, item.id)}
+                onClick={(e) => scrollToSection(e, item.id)}
                 aria-label={item.name}
               >
                 <i className={`${item.icon} dock-icon`} aria-hidden="true"></i>

@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useEffect } from 'react';
+import { useEffect } from 'react';
 import { services, findSkill } from '@/lib/data';
 import { scrollToSection } from '@/lib/scroll';
 import TechIcon from '@/components/TechIcon/TechIcon';
@@ -40,7 +40,7 @@ function PhoneArt() {
 
 const art: Record<string, React.ReactNode> = { web: <DashboardArt />, mobile: <PhoneArt /> };
 
-function Services() {
+export default function Services() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -101,6 +101,3 @@ function Services() {
     </div>
   );
 }
-
-/* the page re-renders on every mouse move; memo keeps these cards out of that */
-export default memo(Services);

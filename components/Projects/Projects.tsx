@@ -1,12 +1,12 @@
 'use client';
 
-import { memo, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { codePlayUrl, findSkill, projects } from '@/lib/data';
 import TechIcon from '@/components/TechIcon/TechIcon';
 import './projects.css';
 
-function Projects() {
+export default function Projects() {
   const listRef = useRef<HTMLDivElement>(null);
 
   /* every row slides in when it is reached */
@@ -81,6 +81,3 @@ function Projects() {
     </div>
   );
 }
-
-/* the page re-renders on every mouse move, this section does not need to */
-export default memo(Projects);

@@ -2,5 +2,6 @@
 export function scrollToSection(event: { preventDefault: () => void }, id: string) {
   event.preventDefault();
   const section = document.getElementById(id);
-  if (section) window.scrollTo({ top: section.offsetTop, behavior: 'smooth' });
+  const isStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (section) window.scrollTo({ top: section.offsetTop, behavior: isStill ? 'instant' : 'smooth' });
 }

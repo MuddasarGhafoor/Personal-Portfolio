@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, memo, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { journey } from '@/lib/data';
@@ -9,7 +9,7 @@ import './experience.css';
 /* the entry that is open when the page loads */
 const OPEN_FIRST = 'villaex';
 
-function Experience() {
+export default function Experience() {
   const [openId, setOpenId] = useState(OPEN_FIRST);
   const gridRef = useRef<HTMLDivElement>(null);
 
@@ -93,7 +93,7 @@ function Experience() {
                     <dd>{entry.period}</dd>
                   </div>
                   <div className="journey-fact">
-                    <i className={`fas ${entry.current ? 'fa-circle-check' : 'fa-hourglass-half'}`} aria-hidden="true"></i>
+                    <i className={entry.current ? 'fas fa-circle-check' : 'fas fa-hourglass-half'} aria-hidden="true"></i>
                     <dt>{entry.current ? 'Status' : 'Duration'}</dt>
                     <dd>{entry.tag}</dd>
                   </div>
@@ -111,6 +111,3 @@ function Experience() {
     </div>
   );
 }
-
-/* the page re-renders on every mouse move, this section does not need to */
-export default memo(Experience);

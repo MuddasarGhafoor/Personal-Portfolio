@@ -1,15 +1,13 @@
 .attractive-section-header {
   position: relative;
   width: 100%;
-  padding: 14px 28px;
+  padding: 14px var(--gutter);
   overflow: hidden;
   min-height: 20vh;
   text-align: start;
 }
 
 .header-container {
-  max-width: 90%;
-  margin: auto;
   position: relative;
   z-index: 2;
 }
@@ -32,7 +30,8 @@
 .attractive-section-header.aurora {
   background: var(--color-bg);
   position: relative;
-  border: 1px solid var(--color-border);
+  border: solid var(--color-border);
+  border-width: 1px 0;
 }
 
 .unified-subtitle-wrapper {
@@ -49,7 +48,7 @@
 .neon-subtitle-variant {
   font-family: monospace;
   font-size: 14px;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .neon-subtitle-variant .neon-bracket {
@@ -58,9 +57,14 @@
   margin: 0 3px;
 }
 
+/* the accent colour is too pale on the light background */
+body.light .neon-subtitle-variant .neon-bracket {
+  color: inherit;
+}
+
 .retro-subtitle-variant span {
   background: var(--color-bg-dark);
-  color: var(--color-primary);
+  color: var(--color-primary-on-dark);
   padding: 2px 8px;
   font-size: 12px;
   font-weight: bold;
@@ -86,7 +90,7 @@
 
 .glass-subtitle-variant span {
   font-size: 12px;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -95,14 +99,14 @@
   font-family: monospace;
   font-size: 12px;
   background: var(--color-bg-dark);
-  color: var(--color-primary);
+  color: var(--color-primary-on-dark);
   padding: 2px 8px;
   font-weight: bold;
 }
 
 .cosmic-subtitle-variant span {
   font-size: 12px;
-  color: var(--color-primary);
+  color: var(--color-primary-on-dark);
   letter-spacing: 3px;
   font-family: monospace;
   background: var(--color-bg-dark);
@@ -112,7 +116,7 @@
 
 .aurora-subtitle-variant span {
   font-size: 12px;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   letter-spacing: 2px;
   background: var(--color-bg-card-alt);
   padding: 2px 12px;
@@ -188,10 +192,6 @@
 }
 
 @media (max-width: 480px) {
-  .header-container {
-    max-width: 100%;
-  }
-
   .neon-subtitle-variant span,
   .retro-subtitle-variant span,
   .glass-subtitle-variant span,
@@ -208,5 +208,11 @@
 
   .unified-description p {
     font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unified-end-animation i {
+    animation: none;
   }
 }

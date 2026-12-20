@@ -20,7 +20,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<Mode>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme-preferences');
+      const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         try {
           const preferences = JSON.parse(saved);
@@ -35,7 +35,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const [colorTheme, setColorTheme] = useState<ColorTheme>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme-preferences');
+      const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         try {
           const preferences = JSON.parse(saved);
@@ -49,7 +49,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   });
 
   useEffect(() => {
-    localStorage.setItem('theme-preferences', JSON.stringify({ mode, colorTheme }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ mode, colorTheme }));
   }, [mode, colorTheme]);
 
   useEffect(() => {

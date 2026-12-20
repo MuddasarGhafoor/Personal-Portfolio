@@ -1,3 +1,14 @@
+/* shown by Google, in the browser tab and when someone shares the link */
+export const siteConfig = {
+  url: 'https://muddasar-ali.vercel.app',
+  name: 'Muddasar Ali Ghafoor',
+  title: 'Muddasar Ali Ghafoor | Full-Stack Developer',
+  description: 'Full-stack developer in Lahore, Pakistan. I build web, mobile and desktop apps with Next.js, React and TypeScript. See my projects and get in touch.',
+};
+
+
+
+
 export interface FeatureFlags {
   loading: boolean;
   navbar: boolean;
@@ -59,23 +70,6 @@ export const socialLinks: SocialLink[] = [
   { name: 'Instagram', url: 'https://www.instagram.com/muddasaralighafoor', icon: 'fab fa-instagram' },
   { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61574487827038', icon: 'fab fa-facebook' },
 ];
-
-
-
-
-export interface CVConfig {
-  filePath: string;
-  fileName: string;
-  buttonText: string;
-  openInNewTab: boolean;
-}
-
-export const cvConfig: CVConfig = {
-  filePath: '/Muddasar Ali Ghafoor.pdf',
-  fileName: 'Muddasar_Ali_Ghafoor_CV.pdf',
-  buttonText: 'DOWNLOAD CV',
-  openInNewTab: true
-};
 
 
 
@@ -181,7 +175,7 @@ export const bioContent: Bio = {
     `,
   bioParagraphs: [
     "I'm Muddasar Ali Ghafoor, a full-stack developer focused on building software that is fast, accessible and easy to maintain. I design and develop complete applications, from the user interface to the API and database, using Next.js, React, TypeScript and PostgreSQL, and I also build mobile and desktop apps.",
-    "My work spans roles at software companies, freelance client projects and team-based AI development, all alongside my Software Engineering degree at COMSATS University Islamabad, Lahore Campus. I approach every project the same way: understand the problem, plan carefully, write clean code, and keep improving after launch."
+    "I have worked at two software companies, on a fintech platform and an AI platform, all alongside my Software Engineering degree at COMSATS University Islamabad, Lahore Campus. I approach every project the same way: understand the problem, plan carefully, write clean code, and keep improving after launch."
   ],
   signatureText: "The ability to infer creates new opportunities..."
 };
@@ -198,7 +192,8 @@ export interface SkillCategory {
   skills: Skill[];
 }
 
-/* each category is one moving strip in the Skills section; add a block here (e.g. 'AI / ML') for a new one */
+/* each category is one moving strip in the Skills section; add a block here (e.g. 'AI / ML') for a new one.
+   After adding a new icon, run "pnpm icons" */
 export const skillCategories: SkillCategory[] = [
   {
     title: 'Web Dev',

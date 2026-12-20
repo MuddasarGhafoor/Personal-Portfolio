@@ -1,0 +1,180 @@
+/* Made by scripts/icons.mjs, do not change by hand.
+   Font Awesome Free 6.5.0 by Fonticons, https://fontawesome.com (icons CC BY 4.0, fonts SIL OFL 1.1)
+   Devicon 2.18.0, https://devicon.dev (MIT) */
+
+.fas,
+.far,
+.fab,
+[class*='devicon-'] {
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@font-face {
+  font-family: 'Font Awesome 6 Free';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url('./solid.woff2') format('woff2');
+}
+
+.fas {
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+}
+
+.fas.fa-arrow-right::before { content: '\f061'; }
+.fas.fa-arrow-up::before { content: '\f062'; }
+.fas.fa-arrow-up-right-from-square::before { content: '\f08e'; }
+.fas.fa-asterisk::before { content: '\2a'; }
+.fas.fa-briefcase::before { content: '\f0b1'; }
+.fas.fa-calendar::before { content: '\f133'; }
+.fas.fa-check::before { content: '\f00c'; }
+.fas.fa-chevron-down::before { content: '\f078'; }
+.fas.fa-circle::before { content: '\f111'; }
+.fas.fa-circle-check::before { content: '\f058'; }
+.fas.fa-clock::before { content: '\f017'; }
+.fas.fa-code::before { content: '\f121'; }
+.fas.fa-desktop::before { content: '\f390'; }
+.fas.fa-envelope::before { content: '\f0e0'; }
+.fas.fa-globe::before { content: '\f0ac'; }
+.fas.fa-graduation-cap::before { content: '\f19d'; }
+.fas.fa-home::before { content: '\f015'; }
+.fas.fa-hourglass-half::before { content: '\f252'; }
+.fas.fa-laptop-code::before { content: '\f5fc'; }
+.fas.fa-layer-group::before { content: '\f5fd'; }
+.fas.fa-location-dot::before { content: '\f3c5'; }
+.fas.fa-mobile-screen::before { content: '\f3cf'; }
+.fas.fa-moon::before { content: '\f186'; }
+.fas.fa-palette::before { content: '\f53f'; }
+.fas.fa-paper-plane::before { content: '\f1d8'; }
+.fas.fa-pen::before { content: '\f304'; }
+.fas.fa-pen-ruler::before { content: '\f5ae'; }
+.fas.fa-plug::before { content: '\f1e6'; }
+.fas.fa-plus::before { content: '\2b'; }
+.fas.fa-road::before { content: '\f018'; }
+.fas.fa-robot::before { content: '\f544'; }
+.fas.fa-rocket::before { content: '\f135'; }
+.fas.fa-rotate-left::before { content: '\f2ea'; }
+.fas.fa-sun::before { content: '\f185'; }
+.fas.fa-user::before { content: '\f007'; }
+
+@font-face {
+  font-family: 'Font Awesome 6 Free';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('./regular.woff2') format('woff2');
+}
+
+.far {
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 400;
+}
+
+.far.fa-copy::before { content: '\f0c5'; }
+
+@font-face {
+  font-family: 'Font Awesome 6 Brands';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('./brands.woff2') format('woff2');
+}
+
+.fab {
+  font-family: 'Font Awesome 6 Brands';
+  font-weight: 400;
+}
+
+.fab.fa-facebook::before { content: '\f09a'; }
+.fab.fa-github::before { content: '\f09b'; }
+.fab.fa-instagram::before { content: '\f16d'; }
+.fab.fa-linkedin-in::before { content: '\f0e1'; }
+
+@font-face {
+  font-family: 'devicon';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('./devicon.woff2') format('woff2');
+}
+
+[class*='devicon-'] {
+  font-family: 'devicon';
+  font-weight: 400;
+}
+
+.devicon-android-plain::before { content: '\e90f'; }
+.devicon-c-original::before { content: '\ee07'; }
+.devicon-cplusplus-plain::before { content: '\e99a'; }
+.devicon-css3-plain::before { content: '\e9a1'; }
+.devicon-docker-plain::before { content: '\e9c3'; }
+.devicon-eslint-plain::before { content: '\e9ea'; }
+.devicon-figma-plain::before { content: '\e9f9'; }
+.devicon-framermotion-original::before { content: '\ea0a'; }
+.devicon-git-plain::before { content: '\ea2d'; }
+.devicon-github-original::before { content: '\ea29'; }
+.devicon-html5-plain::before { content: '\ea67'; }
+.devicon-java-plain::before { content: '\ea7f'; }
+.devicon-javascript-plain::before { content: '\ea81'; }
+.devicon-markdown-original::before { content: '\eadb'; }
+.devicon-microsoftsqlserver-plain::before { content: '\eaea'; }
+.devicon-mysql-original::before { content: '\eafd'; }
+.devicon-nextjs-plain::before { content: '\eb14'; }
+.devicon-nodejs-plain::before { content: '\ed9e'; }
+.devicon-npm-original-wordmark::before { content: '\edb0'; }
+.devicon-pnpm-plain::before { content: '\eb6e'; }
+.devicon-postgresql-plain::before { content: '\eb79'; }
+.devicon-prisma-original::before { content: '\eb7f'; }
+.devicon-python-plain::before { content: '\eb9c'; }
+.devicon-react-original::before { content: '\ebbc'; }
+.devicon-reactnative-original::before { content: '\ed65'; }
+.devicon-rust-original::before { content: '\ebe6'; }
+.devicon-sqlite-plain::before { content: '\ec1e'; }
+.devicon-tailwindcss-plain::before { content: '\ec39'; }
+.devicon-tauri-plain::before { content: '\ec3b'; }
+.devicon-threejs-original::before { content: '\ec47'; }
+.devicon-typescript-plain::before { content: '\ec63'; }
+.devicon-vercel-original::before { content: '\ec7d'; }
+.devicon-vite-plain::before { content: '\ec89'; }
+.devicon-vscode-plain::before { content: '\ec8e'; }
+
+.devicon-android-plain.colored { color: #a4c439; }
+.devicon-c-original.colored { color: #a9bacd; }
+.devicon-cplusplus-plain.colored { color: #004482; }
+.devicon-css3-plain.colored { color: #3d8fc6; }
+.devicon-docker-plain.colored { color: #019bc6; }
+.devicon-eslint-plain.colored { color: #4b32c3; }
+.devicon-figma-plain.colored { color: #f24e1e; }
+.devicon-git-plain.colored { color: #f34f29; }
+.devicon-github-original.colored { color: #181616; }
+.devicon-html5-plain.colored { color: #e54d26; }
+.devicon-java-plain.colored { color: #ea2d2e; }
+.devicon-javascript-plain.colored { color: #f0db4f; }
+.devicon-markdown-original.colored { color: #000; }
+.devicon-microsoftsqlserver-plain.colored { color: #ee352c; }
+.devicon-mysql-original.colored { color: #00618a; }
+.devicon-nextjs-plain.colored { color: #000; }
+.devicon-nodejs-plain.colored { color: #5fa04e; }
+.devicon-npm-original-wordmark.colored { color: #cb3837; }
+.devicon-pnpm-plain.colored { color: #f9ad00; }
+.devicon-postgresql-plain.colored { color: #336791; }
+.devicon-prisma-original.colored { color: #2d3748; }
+.devicon-python-plain.colored { color: #ffd845; }
+.devicon-react-original.colored { color: #61dafb; }
+.devicon-reactnative-original.colored { color: #61dafb; }
+.devicon-rust-original.colored { color: #000; }
+.devicon-sqlite-plain.colored { color: #0f80cc; }
+.devicon-tailwindcss-plain.colored { color: #38bdf8; }
+.devicon-tauri-plain.colored { color: #ffc131; }
+.devicon-threejs-original.colored { color: #000; }
+.devicon-typescript-plain.colored { color: #007acc; }
+.devicon-vercel-original.colored { color: #000; }
+.devicon-vite-plain.colored { color: #006bff; }
+.devicon-vscode-plain.colored { color: #3c99d4; }

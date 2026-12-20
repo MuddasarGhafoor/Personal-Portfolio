@@ -60,8 +60,7 @@
 /* everything below follows the width of this box, not of the screen */
 .footer-inner {
   container-type: inline-size;
-  width: min(1440px, 100% - 250px);
-  margin: 0 auto;
+  margin: 0 var(--gutter);
 }
 
 .footer-name {
@@ -185,17 +184,7 @@
   }
 }
 
-@media (max-width: 1024px) {
-  .footer-inner {
-    width: calc(100% - 100px);
-  }
-}
-
 @media (max-width: 768px) {
-  .footer-inner {
-    width: calc(100% - 50px);
-  }
-
   .footer-strip {
     font-size: 15px;
     line-height: 48px;
@@ -203,12 +192,6 @@
 
   .strip-item::after {
     margin: 0 22px;
-  }
-}
-
-@media (max-width: 480px) {
-  .footer-inner {
-    width: calc(100% - 30px);
   }
 }
 

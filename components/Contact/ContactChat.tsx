@@ -42,10 +42,13 @@ async function sendEmail(answers: Answers) {
   }
 }
 
+/* who wrote the message */
+const chatIcons = { robot: 'fas fa-robot', user: 'fas fa-user' };
+
 function ChatRow({ from, isEditing, children }: { from: 'robot' | 'user'; isEditing?: boolean; children: ReactNode }) {
   return (
     <div className={`chat-row from-${from} ${isEditing ? 'is-editing' : ''}`}>
-      <span className="chat-icon"><i className={`fas fa-${from}`} aria-hidden="true"></i></span>
+      <span className="chat-icon"><i className={chatIcons[from]} aria-hidden="true"></i></span>
       {children}
     </div>
   );
@@ -87,6 +90,8 @@ export default function ContactChat() {
     try {
       const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? '{}');
       const text = (value: unknown) => (typeof value === 'string' ? value : '');
+      /* the server has no sessionStorage, so this can only be read once the page has loaded */
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setAnswers({ name: text(saved.name), email: text(saved.email), message: text(saved.message) });
       setDraft(text(saved.draft));
     } catch {
@@ -170,7 +175,8 @@ export default function ContactChat() {
       setStatus('sent');
     } catch (error) {
       setStatus('open');
-      setNotice(`Oops! ${error.message} Nothing is lost: you can try again, or write to my email address instead.`);
+      const reason = error instanceof Error ? error.message : 'The message could not be sent.';
+      setNotice(`Oops! ${reason} Nothing is lost: you can try again, or write to my email address instead.`);
     }
   };
 
@@ -196,13 +202,13 @@ export default function ContactChat() {
     if (event.key === 'Escape' && editing) closeEditing();
   };
 
-  const inputProps = active && {
+  const inputProps = {
     value: draft,
     onChange: (event: { target: { value: string } }) => setDraft(event.target.value),
     onKeyDown: handleKeyDown,
-    placeholder: placeholders[active],
+    placeholder: active && placeholders[active],
     'aria-label': `Your ${active}`,
-    maxLength: maxLengths[active],
+    maxLength: active && maxLengths[active],
     className: 'chat-input',
   };
 
@@ -296,7 +302,7 @@ export default function ContactChat() {
 
         {status === 'sent' && (
           <ChatRow from="robot">
-            <p className="chat-bubble">Your message is sent. Thanks for reaching out, {answers.name}! I'll get back to you {replyTime}.</p>
+            <p className="chat-bubble">{`Your message is sent. Thanks for reaching out, ${answers.name}! I'll get back to you ${replyTime}.`}</p>
           </ChatRow>
         )}
       </div>
@@ -313,7 +319,7 @@ export default function ContactChat() {
           <button ref={sendRef} type="button" className="chat-wide is-plain" onClick={reset}>
             <i className="fas fa-plus" aria-hidden="true"></i> New message
           </button>
-        ) : inputProps ? (
+        ) : active ? (
           <div className="chat-field">
             {active === 'message' ? (
               <textarea {...inputProps} ref={inputRef as RefObject<HTMLTextAreaElement>} rows={1} />

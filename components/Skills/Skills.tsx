@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useEffect } from 'react';
+import { useEffect } from 'react';
 import { skillCategories, type SkillCategory } from '@/lib/data';
 import TechIcon from '@/components/TechIcon/TechIcon';
 import './skills.css';
@@ -42,7 +42,7 @@ function SkillsRow({ category, reverse }: { category: SkillCategory; reverse: bo
   );
 }
 
-function Skills() {
+export default function Skills() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -73,6 +73,3 @@ function Skills() {
     </div>
   );
 }
-
-/* the page re-renders on every mouse move; memo keeps these rows out of that */
-export default memo(Skills);

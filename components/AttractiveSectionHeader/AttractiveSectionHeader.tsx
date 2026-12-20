@@ -1,4 +1,6 @@
-import { useState, useEffect } from 'react';
+'use client';
+
+import { useEffect } from 'react';
 import './AttractiveSectionHeader.css';
 
 interface AttractiveSectionHeaderProps {
@@ -63,7 +65,7 @@ export default function AttractiveSectionHeader({
             )}
             {variant === 'brutalist' && (
               <div className="unified-subtitle brutalist-subtitle-variant">
-                <span>/* {subtitle} */</span>
+                <span>{`/* ${subtitle} */`}</span>
               </div>
             )}
             {variant === 'cosmic' && (

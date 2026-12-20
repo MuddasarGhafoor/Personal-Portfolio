@@ -16,8 +16,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   gap: 80px;
-  max-width: 1440px;
-  margin: 0 auto;
 }
 
 /* ---------- left: heading, details and social links ---------- */

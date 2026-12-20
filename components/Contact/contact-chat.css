@@ -402,7 +402,7 @@
   padding: 0;
   background: none;
   border: none;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-size: 13px;
   font-weight: 600;
 }
