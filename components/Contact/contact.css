@@ -1,3 +1,8 @@
+/* the last section: the footer fills the rest of a tall screen */
+#contact {
+  min-height: calc(100vh - 400px);
+}
+
 .contact-section {
   /* the border colours of the theme are too faint for lines on the page itself */
   --line: color-mix(in srgb, var(--color-text-muted) 32%, transparent);

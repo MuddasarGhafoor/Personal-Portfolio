@@ -1,124 +1,68 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import { navItems, socialLinks, footerContent } from '@/lib/data';
+import { useEffect, useRef } from 'react';
+import { footerContent, services } from '@/lib/data';
+import { scrollToSection } from '@/lib/scroll';
 import './footer.css';
 
+/* one half of the strip has to be wider than a large screen */
+const REPEATS = 3;
+
+function StripHalf() {
+  return (
+    <div className="strip-half">
+      {Array.from({ length: REPEATS }, (_, round) =>
+        services.map(service => (
+          <span key={`${round}-${service.title}`} className="strip-item">{service.title}</span>
+        ))
+      )}
+    </div>
+  );
+}
+
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const nameRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        observer.disconnect();
       },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      { threshold: 0.1 }
     );
 
-    document.querySelectorAll('.footer-column, .bottom-bar-content').forEach(el => {
-      observer.observe(el);
-    });
+    if (nameRef.current) observer.observe(nameRef.current);
 
     return () => observer.disconnect();
   }, []);
 
-  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      const elementPosition = element.offsetTop;
-      window.scrollTo({
-        top: elementPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
-
-  const marqueeText = "Available for work";
-  const separator = "✦";
-  const repetitions = 8;
-
-  const marqueeItems = Array(repetitions).fill(null).map((_, index) => (
-    <React.Fragment key={index}>
-      <span>{marqueeText}</span>
-      <span className="marquee-separator">{separator}</span>
-    </React.Fragment>
-  ));
-
   return (
     <footer className="footer">
-      <div className="marquee-container">
-        <div className="marquee-track">
-          <div className="marquee-content">
-            {marqueeItems}
-          </div>
-          <div className="marquee-content marquee-clone">
-            {marqueeItems}
-          </div>
+      {/* only decoration: the services have their own section, and the name is in the line below */}
+      <div className="footer-strip" aria-hidden="true">
+        <div className="strip-track">
+          <StripHalf />
+          <StripHalf />
         </div>
       </div>
 
-      <div className="footer-main">
-        <div className="footer-container">
-          <div className="footer-grid">
-            <div className="footer-column animate-on-scroll animate-bottom-up" style={{ transitionDelay: '0.1s' }}>
-              <div className="footer-social">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="social-link"
-                    aria-label={social.name}
-                  >
-                    <i className={social.icon}></i>
-                  </a>
-                ))}
-              </div>
-            </div>
+      <div className="footer-inner">
+        <p ref={nameRef} className="footer-name animate-on-scroll animate-bottom-up" aria-hidden="true">
+          {footerContent.name}
+        </p>
 
-            <div className="footer-column animate-on-scroll animate-bottom-up" style={{ transitionDelay: '0.2s' }}>
-              <div className="footer-logo">
-                <span className="logo-text">Muddasar</span>
-              </div>
-              <p className="footer-tagline">
-                {footerContent.tagline}
-              </p>
-              <div className="footer-badge">
-                <i className="fas fa-code"></i>
-                <span>{footerContent.badgeText}</span>
-              </div>
-            </div>
+        <div className="footer-line">
+          <p className="footer-copyright">
+            <span>© {new Date().getFullYear()} {footerContent.copyrightName}.</span>{' '}
+            <span>All rights reserved.</span>
+          </p>
 
-            <div className="footer-column animate-on-scroll animate-bottom-up" style={{ transitionDelay: '0.3s' }}>
-              <ul className="footer-links">
-                {navItems.map((item) => (
-                  <li key={item.id}>
-                    <a href={`#${item.id}`} onClick={(e) => handleSmoothScroll(e, item.id)}>
-                      <i className="fas fa-chevron-right"></i>
-                      <span>{item.name}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="footer-bottom">
-        <div className="footer-container">
-          <div className="bottom-bar-content">
-            <p className="copyright">
-              © {currentYear} {footerContent.copyrightName} | All rights reserved.
-            </p>
-          </div>
+          <a href="#home" className="back-to-top" aria-label="Back to top" onClick={(event) => scrollToSection(event, 'home')}>
+            <span>Back to top</span>
+            <i className="fas fa-arrow-up" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
     </footer>

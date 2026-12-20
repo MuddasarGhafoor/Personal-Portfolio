@@ -536,15 +536,13 @@ export const contactDetails: ContactDetail[] = [
 
 
 export interface FooterContent {
-  tagline: string;
-  badgeText: string;
+  name: string;
   copyrightName: string;
 }
 
 export const footerContent: FooterContent = {
-  tagline: 'Creating exceptional digital experiences through clean code and creative design.',
-  badgeText: 'Available for freelance',
-  copyrightName: 'Muddasar'
+  name: 'Muddasar',
+  copyrightName: 'Muddasar Ali Ghafoor'
 };
 
 
