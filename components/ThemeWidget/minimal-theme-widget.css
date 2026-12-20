@@ -218,6 +218,25 @@
   text-align: right;
 }
 
+/* ---------- the paint that changes the theme, see liquidPaint.ts ---------- */
+
+.paint {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  pointer-events: none;
+  view-transition-name: paint;
+}
+
+/* no cross-fade: the script moves the new page itself */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @media (max-width: 691px) {
   .minimal-trigger {
     width: 3.6rem;

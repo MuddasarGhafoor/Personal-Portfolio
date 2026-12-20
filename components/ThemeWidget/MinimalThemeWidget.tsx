@@ -1,20 +1,30 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { flushSync } from 'react-dom';
 import { useTheme } from '@/components/ThemeWidget/ThemeContext';
 import { themeConfigs } from '@/lib/data';
+import { preparePaint, spillPaint } from './liquidPaint';
 import './minimal-theme-widget.css';
 
 export default function MinimalThemeWidget() {
   const [isOpen, setIsOpen] = useState(false);
-  const { mode, colorTheme, toggleMode, setColorTheme } = useTheme();
+  const { mode, colorTheme, setMode, setColorTheme } = useTheme();
   const widgetRef = useRef<HTMLDivElement>(null);
 
-  const toggleWidget = () => setIsOpen(!isOpen);
+  const toggleWidget = () => {
+    if (!isOpen) preparePaint();
+    setIsOpen(!isOpen);
+  };
   const closeWidget = () => setIsOpen(false);
 
-  const handleColorThemeChange = (themeId: typeof themeConfigs[number]['id']) => {
-    setColorTheme(themeId);
+  /* the paint needs the new theme on the page at once, so these don't wait for React's next update */
+  const handleColorThemeChange = (button: Element, themeId: typeof colorTheme) => {
+    if (themeId !== colorTheme) spillPaint(button, 'theme', () => flushSync(() => setColorTheme(themeId)));
+  };
+
+  const handleModeChange = (button: Element, newMode: typeof mode) => {
+    if (newMode !== mode) spillPaint(button, 'background', () => flushSync(() => setMode(newMode)));
   };
 
   const currentTheme = themeConfigs.find(t => t.id === colorTheme);
@@ -66,7 +76,7 @@ export default function MinimalThemeWidget() {
           <div className="minimal-mode-section">
             <button
               className={`minimal-mode-btn ${mode === 'dark' ? 'active' : ''}`}
-              onClick={() => mode === 'light' && toggleMode()}
+              onClick={(event) => handleModeChange(event.currentTarget, 'dark')}
               title="Dark mode"
             >
               <i className="fas fa-moon"></i>
@@ -74,7 +84,7 @@ export default function MinimalThemeWidget() {
             </button>
             <button
               className={`minimal-mode-btn ${mode === 'light' ? 'active' : ''}`}
-              onClick={() => mode === 'dark' && toggleMode()}
+              onClick={(event) => handleModeChange(event.currentTarget, 'light')}
               title="Light mode"
             >
               <i className="fas fa-sun"></i>
@@ -89,7 +99,7 @@ export default function MinimalThemeWidget() {
               <button
                 key={theme.id}
                 className={`minimal-theme-circle ${colorTheme === theme.id ? 'active' : ''}`}
-                onClick={() => handleColorThemeChange(theme.id)}
+                onClick={(event) => handleColorThemeChange(event.currentTarget, theme.id)}
                 title={theme.name}
                 style={{ backgroundColor: theme.color }}
               />
@@ -101,7 +111,7 @@ export default function MinimalThemeWidget() {
               <button
                 key={theme.id}
                 className={`minimal-theme-circle ${colorTheme === theme.id ? 'active' : ''}`}
-                onClick={() => handleColorThemeChange(theme.id)}
+                onClick={(event) => handleColorThemeChange(event.currentTarget, theme.id)}
                 title={theme.name}
                 style={{ backgroundColor: theme.color }}
               />

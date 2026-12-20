@@ -10,7 +10,7 @@ type Mode = 'light' | 'dark';
 interface ThemeContextType {
   mode: Mode;
   colorTheme: ColorTheme;
-  toggleMode: () => void;
+  setMode: (mode: Mode) => void;
   setColorTheme: (theme: ColorTheme) => void;
   getThemeConfig: (id: ColorTheme) => typeof themeConfigs[0] | undefined;
 }
@@ -64,10 +64,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     document.body.classList.add(`theme-${colorTheme}`);
   }, [colorTheme]);
 
-  const toggleMode = () => {
-    setMode((prevMode) => (prevMode === 'light' ? 'dark' : 'light'));
-  };
-
   const getThemeConfig = (id: ColorTheme) => {
     return themeConfigs.find(theme => theme.id === id);
   };
@@ -76,7 +72,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     <ThemeContext.Provider value={{
       mode,
       colorTheme,
-      toggleMode,
+      setMode,
       setColorTheme,
       getThemeConfig
     }}>
