@@ -162,7 +162,6 @@ html {
   /* the size of the whole site. All sizes are written in rem as if 1rem were 10px (2.4rem = 24px),
      which is 62.5% here; 56.25% shows everything at 90% of that */
   font-size: 56.25%;
-  scroll-behavior: smooth;
 }
 
 body {
@@ -413,10 +412,6 @@ section {
 
 /* for visitors who ask their device for less movement */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   .particles,
   .light-source {
     display: none;

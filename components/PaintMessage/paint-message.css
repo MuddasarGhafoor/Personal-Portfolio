@@ -1,0 +1,161 @@
+.paint-message {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* the background of the page shows its lines and particles */
+  background: none;
+  /* below: room for the dock */
+  padding: 5rem var(--gutter) 11rem;
+  text-align: center;
+}
+
+/* one screen without the footer */
+main:has(.paint-message) ~ .footer {
+  display: none;
+}
+
+/* ---------- the word ---------- */
+
+.paint-word {
+  width: min(86rem, 100%);
+  height: auto;
+  /* on low screens, what the text, the buttons and the dock leave free */
+  max-height: min(56vh, 100vh - 36rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.paint-from {
+  stop-color: var(--color-primary);
+}
+
+.paint-to {
+  stop-color: var(--color-accent);
+}
+
+/* the paint runs down once, when the page opens */
+.drip {
+  stroke: url(#paint-color);
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+  animation: dripLine 1.8s var(--delay) cubic-bezier(0.3, 0, 0.2, 1) backwards;
+}
+
+.drip-end {
+  animation: dripEnd 1.8s var(--delay) cubic-bezier(0.3, 0, 0.2, 1) backwards;
+}
+
+.paint-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: paintDrop 0.5s 2.2s ease-out backwards;
+}
+
+@keyframes dripLine {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes dripEnd {
+  from {
+    transform: translateY(calc(-1 * var(--length)));
+  }
+}
+
+@keyframes paintDrop {
+  from {
+    transform: translateY(-4rem) scale(0);
+  }
+}
+
+/* ---------- text and buttons ---------- */
+
+.paint-message-title {
+  margin-top: 1rem;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.paint-message-text {
+  margin-top: 0.8rem;
+  color: var(--color-text-muted);
+  font-size: 1.8rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.paint-message-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 3.4rem;
+}
+
+.paint-message-links > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  height: 5rem;
+  padding: 0 2.4rem;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-light);
+  border-radius: 1.2rem;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 600;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.paint-message-links > :hover {
+  border-color: var(--color-primary);
+}
+
+.paint-message-links > :focus-visible {
+  outline: 0.2rem solid var(--color-primary);
+  outline-offset: 0.3rem;
+}
+
+.paint-message-links i {
+  color: var(--color-primary);
+  font-size: 1.4rem;
+}
+
+.paint-message-links > :first-child {
+  background: var(--gradient-primary);
+  border: none;
+  color: var(--color-on-gradient);
+}
+
+.paint-message-links > :first-child:hover {
+  box-shadow: var(--shadow-glow-hover);
+}
+
+.paint-message-links > :first-child i {
+  color: inherit;
+}
+
+@media (max-width: 691px) {
+  .paint-message-title {
+    font-size: 2.6rem;
+  }
+
+  .paint-message-text {
+    font-size: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drip,
+  .drip-end,
+  .paint-drop {
+    animation: none;
+  }
+}

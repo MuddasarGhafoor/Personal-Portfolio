@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { siteConfig } from '@/lib/data';
+import { siteConfig, themeConfigs } from '@/lib/data';
 import ClientWrapper from './ClientWrapper';
 import './icons/icons.css';
 import './globals.css';
@@ -16,10 +16,25 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description },
 };
 
+/* runs before the page is shown, so it never starts in the wrong colours:
+   puts the saved theme on the page, and leaves out the intro when the visitor comes from another page of this site
+   (leaving the 404 page loads the site again) */
+const beforeFirstPaint = `
+try {
+  const { mode, colorTheme } = JSON.parse(localStorage.getItem('theme-preferences'));
+  if (${JSON.stringify(themeConfigs.map(theme => theme.id))}.includes(colorTheme)) {
+    document.body.className = (mode === 'light' ? 'light' : 'dark') + ' theme-' + colorTheme;
+  }
+} catch {}
+if (document.referrer.startsWith(location.origin + '/') && document.referrer !== location.href) document.body.classList.add('no-intro');
+`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="dark theme-ocean">
+      {/* the script changes the classes before React starts */}
+      <body className="dark theme-ocean" suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: beforeFirstPaint }} />
         <ClientWrapper>
           {children}
         </ClientWrapper>

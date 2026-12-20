@@ -6,9 +6,12 @@ import './AttractiveSectionHeader.css';
 interface AttractiveSectionHeaderProps {
   title: string;
   description: string;
+  /* for a page of its own, where this is the main heading */
+  isPageTitle?: boolean;
 }
 
-export default function AttractiveSectionHeader({ title, description }: AttractiveSectionHeaderProps) {
+export default function AttractiveSectionHeader({ title, description, isPageTitle = false }: AttractiveSectionHeaderProps) {
+  const Heading = isPageTitle ? 'h1' : 'h2';
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -28,7 +31,7 @@ export default function AttractiveSectionHeader({ title, description }: Attracti
 
   return (
     <header ref={headerRef} className="attractive-section-header animate-on-scroll animate-bottom-up">
-      <h2 className="header-title"><span>{title}</span></h2>
+      <Heading className="header-title"><span>{title}</span></Heading>
       <p className="header-description">{description}</p>
     </header>
   );

@@ -30,6 +30,11 @@ export default function LoadingScreen({
   }, [onLoadingComplete]);
 
   useEffect(() => {
+    /* see app/layout.tsx, the stylesheet hides the intro then */
+    if (document.body.classList.contains('no-intro')) {
+      const end = setTimeout(() => done.current?.());
+      return () => clearTimeout(end);
+    }
     if (skipped) {
       const end = setTimeout(() => done.current?.(), SKIP_MS);
       return () => clearTimeout(end);

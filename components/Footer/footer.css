@@ -97,6 +97,23 @@
   line-height: 1.6;
 }
 
+.footer-copyright a {
+  margin-left: 0.8rem;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.footer-copyright a:hover {
+  color: var(--color-primary);
+}
+
+.footer-copyright a:focus-visible {
+  outline: 0.2rem solid var(--color-primary);
+  outline-offset: 0.4rem;
+  border-radius: 0.4rem;
+}
+
 .back-to-top {
   display: inline-flex;
   flex-shrink: 0;

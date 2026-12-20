@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { footerContent, services } from '@/lib/data';
 import { scrollToSection } from '@/lib/scroll';
 import './footer.css';
@@ -56,10 +57,10 @@ export default function Footer() {
         <div className="footer-line">
           <p className="footer-copyright">
             <span>© {new Date().getFullYear()} {footerContent.copyrightName}.</span>{' '}
-            <span>All rights reserved.</span>
+            <span>All rights reserved. <Link href="/privacy">Privacy</Link></span>
           </p>
 
-          <a href="#home" className="back-to-top" aria-label="Back to top" onClick={(event) => scrollToSection(event, 'home')}>
+          <a href="#top" className="back-to-top" aria-label="Back to top" onClick={(event) => scrollToSection(event, 'home')}>
             <span>Back to top</span>
             <i className="fas fa-arrow-up" aria-hidden="true"></i>
           </a>

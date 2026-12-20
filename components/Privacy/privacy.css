@@ -1,0 +1,84 @@
+.privacy {
+  position: relative;
+  z-index: 2;
+  /* the background of the page shows its lines and particles */
+  background: none;
+}
+
+.privacy-list {
+  --line: color-mix(in srgb, var(--color-text-muted) 32%, transparent);
+  width: min(92rem, 100% - 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 2rem 0 8rem;
+}
+
+.privacy-point {
+  display: flex;
+  gap: 2.4rem;
+  padding: 3rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.privacy-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  background: rgba(var(--color-primary-rgb), 0.12);
+  border-radius: 1.3rem;
+  color: var(--color-primary);
+  font-size: 1.9rem;
+}
+
+.privacy-point h2 {
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.privacy-point p {
+  margin-top: 0.6rem;
+  color: var(--color-text-secondary);
+  font-size: 1.7rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.privacy-point a {
+  color: var(--color-primary-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.privacy-point a:hover {
+  text-decoration: underline;
+}
+
+.privacy-updated {
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--line);
+  color: var(--color-text-muted);
+  font-size: 1.45rem;
+}
+
+@media (max-width: 691px) {
+  .privacy-point {
+    gap: 1.6rem;
+    padding: 2.4rem 0;
+  }
+
+  .privacy-icon {
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.6rem;
+  }
+
+  .privacy-point h2 {
+    font-size: 1.9rem;
+  }
+
+  .privacy-point p {
+    font-size: 1.6rem;
+  }
+}

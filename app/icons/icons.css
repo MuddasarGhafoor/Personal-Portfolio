@@ -58,6 +58,8 @@
 .fas.fa-rocket::before { content: '\f135'; }
 .fas.fa-rotate-left::before { content: '\f2ea'; }
 .fas.fa-screwdriver-wrench::before { content: '\f7d9'; }
+.fas.fa-server::before { content: '\f233'; }
+.fas.fa-shield-halved::before { content: '\f3ed'; }
 .fas.fa-sun::before { content: '\f185'; }
 .fas.fa-user::before { content: '\f007'; }
 

@@ -1,15 +1,21 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { navItems } from '@/lib/data';
 import { scrollToSection } from '@/lib/scroll';
 import './navbar.css';
 
 export default function DockNavbar() {
+  /* on other pages the icons are links back to the sections of the home page */
+  const isHome = usePathname() === '/';
   const [activeSection, setActiveSection] = useState('home');
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!isHome) return;
+
     const handleActiveSection = () => {
       const sections = navItems.map(item => document.getElementById(item.id));
       const scrollPosition = window.scrollY + 150;
@@ -26,7 +32,7 @@ export default function DockNavbar() {
     window.addEventListener('scroll', handleActiveSection, { passive: true });
     handleActiveSection();
     return () => window.removeEventListener('scroll', handleActiveSection);
-  }, []);
+  }, [isHome]);
 
   return (
     <>
@@ -35,18 +41,18 @@ export default function DockNavbar() {
           {navItems.map((item) => (
             <div
               key={item.id}
-              className={`dock-item ${activeSection === item.id ? 'active' : ''}`}
+              className={`dock-item ${isHome && activeSection === item.id ? 'active' : ''}`}
               onMouseEnter={() => setHoveredItem(item.id)}
               onMouseLeave={() => setHoveredItem(null)}
             >
-              <a
-                href={`#${item.id}`}
+              <Link
+                href={item.id === 'home' ? '/' : `/#${item.id}`}
                 className="dock-link"
-                onClick={(e) => scrollToSection(e, item.id)}
+                onClick={isHome ? (e) => scrollToSection(e, item.id) : undefined}
                 aria-label={item.name}
               >
                 <i className={`${item.icon} dock-icon`} aria-hidden="true"></i>
-              </a>
+              </Link>
 
               {hoveredItem === item.id && (
                 <div className="dock-tooltip">
