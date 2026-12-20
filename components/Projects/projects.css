@@ -147,16 +147,16 @@
   padding: 0 2.2rem;
   background: var(--gradient-primary);
   border: none;
-  color: #ffffff;
+  color: var(--color-on-gradient);
 }
 
 .project-links .project-details:hover {
   box-shadow: var(--shadow-glow-hover);
-  color: #ffffff;
+  color: var(--color-on-gradient);
 }
 
 .project-links .project-details i {
-  color: #ffffff;
+  color: var(--color-on-gradient);
   font-size: 1.2rem;
   transition: transform 0.25s ease;
 }

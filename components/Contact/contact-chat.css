@@ -51,7 +51,7 @@
   height: 4.2rem;
   background: var(--gradient-primary);
   border-radius: 50%;
-  color: #ffffff;
+  color: var(--color-on-gradient);
   font-weight: 700;
 }
 
@@ -254,7 +254,7 @@
 
 .from-robot .chat-icon {
   background: var(--gradient-primary);
-  color: #ffffff;
+  color: var(--color-on-gradient);
 }
 
 .from-user .chat-icon {
@@ -282,7 +282,7 @@
 .from-user .chat-bubble {
   background: var(--gradient-primary);
   border-top-right-radius: 0.4rem;
-  color: #ffffff;
+  color: var(--color-on-gradient);
 }
 
 .is-editing .chat-bubble {
@@ -452,7 +452,7 @@ textarea.chat-input {
   background: var(--gradient-primary);
   border: none;
   border-radius: 1.2rem;
-  color: #ffffff;
+  color: var(--color-on-gradient);
   transition: box-shadow 0.25s ease, opacity 0.2s ease;
 }
 

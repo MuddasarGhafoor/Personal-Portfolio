@@ -27,7 +27,7 @@
 .eyebrow-line {
   width: 4rem;
   height: 1px;
-  background: var(--color-secondary);
+  background: var(--color-primary);
 }
 
 .eyebrow-text {
@@ -310,7 +310,7 @@
 .scroll-line {
   width: 4rem;
   height: 1px;
-  background: var(--color-secondary);
+  background: var(--color-primary);
   animation: scrollLine 2s ease-in-out infinite;
 }
 

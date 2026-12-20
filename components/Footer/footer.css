@@ -10,12 +10,10 @@
 .footer-strip {
   overflow: hidden;
   background: var(--gradient-primary);
-  color: #ffffff;
+  color: var(--color-on-gradient);
   font-size: 1.7rem;
   font-weight: 600;
   line-height: 5.6rem;
-  /* keeps the text readable on the lighter theme colours */
-  text-shadow: 0 1px 0.3rem rgba(0, 0, 0, 0.3);
 }
 
 .strip-track {

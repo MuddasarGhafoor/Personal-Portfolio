@@ -121,7 +121,6 @@
 }
 
 .minimal-mode-btn:hover {
-  background: var(--color-bg-dark);
   transform: translateY(-1px);
   border-color: var(--color-primary);
 }
@@ -134,7 +133,11 @@
 .minimal-mode-btn.active {
   background: var(--gradient-primary);
   border-color: var(--color-primary);
-  color: var(--color-text-primary);
+  color: var(--color-on-gradient);
+}
+
+.minimal-mode-btn.active:hover i {
+  color: inherit;
 }
 
 .minimal-divider {
@@ -148,19 +151,29 @@
   margin: 1.2rem 0;
 }
 
-.minimal-themes-row {
-  display: flex;
-  justify-content: space-around;
+.minimal-themes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  row-gap: 0.8rem;
   padding: 0.4rem 0;
 }
 
+/* each circle has the class of its theme, so it knows the colours of that theme */
 .minimal-theme-circle {
   width: 2.8rem;
   height: 2.8rem;
   border-radius: 50%;
+  background: var(--theme-from);
+  color: var(--theme-text);
   cursor: pointer;
   transition: all var(--transition-fast);
   position: relative;
+}
+
+.dark .minimal-theme-circle {
+  background: rgb(var(--theme-on-dark));
+  color: var(--color-text-inverse);
 }
 
 .minimal-theme-circle:hover {
@@ -177,7 +190,6 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  color: var(--color-text-inverse);
   font-size: 1.6rem;
   font-weight: 800;
 }
@@ -205,8 +217,17 @@
 
 .minibar {
   flex: 1;
+  background: var(--color-primary);
   transition: all var(--transition-fast);
   position: relative;
+}
+
+.minibar:nth-child(2) {
+  background: var(--theme-from);
+}
+
+.minibar:nth-child(3) {
+  background: var(--theme-to);
 }
 
 .minimal-preview-label {

@@ -15,31 +15,120 @@
   --header-height: calc(var(--title-size) * 1.15 + 8.4rem);
 }
 
+/* ---------- colour themes ----------
+   on-light, on-dark: icons, titles and links in the light and in the dark mode (red, green, blue)
+   from, to: the gradient of buttons, chat and footer strip
+   text: the colour of text on that gradient
+   page: the background in the light mode
+   The names for the theme panel are in lib/data.ts. Text needs a contrast of at least 4.5. */
+
+.theme-ocean {
+  --theme-on-light: 37, 99, 235;
+  --theme-on-dark: 76, 141, 250;
+  --theme-from: #2563eb;
+  --theme-to: #0a7a9b;
+  --theme-text: #ffffff;
+  --theme-page: #edf5ff;
+}
+
+.theme-lagoon {
+  --theme-on-light: 0, 116, 156;
+  --theme-on-dark: 34, 184, 214;
+  --theme-from: #00749c;
+  --theme-to: #0f766e;
+  --theme-text: #ffffff;
+  --theme-page: #ecf7f9;
+}
+
+.theme-emerald {
+  --theme-on-light: 4, 120, 74;
+  --theme-on-dark: 16, 185, 129;
+  --theme-from: #047857;
+  --theme-to: #15803d;
+  --theme-text: #ffffff;
+  --theme-page: #eef8f3;
+}
+
+.theme-gold {
+  --theme-on-light: 153, 97, 0;
+  --theme-on-dark: 242, 194, 26;
+  --theme-from: #f5b81a;
+  --theme-to: #fcd94d;
+  --theme-text: #1a1a1a;
+  --theme-page: #fdf8ea;
+}
+
+.theme-sunset {
+  --theme-on-light: 199, 64, 6;
+  --theme-on-dark: 251, 122, 46;
+  --theme-from: #c2410c;
+  --theme-to: #d04606;
+  --theme-text: #ffffff;
+  --theme-page: #fdf4ee;
+}
+
+.theme-rose {
+  --theme-on-light: 212, 20, 95;
+  --theme-on-dark: 251, 90, 138;
+  --theme-from: #e11d48;
+  --theme-to: #be185d;
+  --theme-text: #ffffff;
+  --theme-page: #fdf2f5;
+}
+
+.theme-violet {
+  --theme-on-light: 124, 58, 237;
+  --theme-on-dark: 155, 109, 251;
+  --theme-from: #6d3bef;
+  --theme-to: #9333ea;
+  --theme-text: #ffffff;
+  --theme-page: #f6f2fe;
+}
+
+.theme-graphite {
+  --theme-on-light: 63, 63, 70;
+  --theme-on-dark: 212, 212, 216;
+  --theme-from: #27272a;
+  --theme-to: #52525b;
+  --theme-text: #ffffff;
+  --theme-page: #f5f5f6;
+}
+
+/* the only theme with another gradient in the dark mode */
+.dark.theme-graphite,
+.dark .theme-graphite {
+  --theme-from: #fafafa;
+  --theme-to: #d4d4d8;
+  --theme-text: #18181b;
+}
+
+/* ---------- light and dark ---------- */
+
 body.light {
-  --color-bg: #edf5ff;
-  --color-bg-alt: #eaf3fb;
-  --color-bg-dark: #111111;
+  --color-primary-rgb: var(--theme-on-light);
+  /* for small text, also on boxes tinted with the theme colour */
+  --color-primary-text: color-mix(in srgb, var(--color-primary) 85%, black);
+
+  --color-bg: var(--theme-page);
+  --color-bg-alt: color-mix(in srgb, var(--color-primary) 4%, var(--color-bg));
   --color-bg-card: #ffffff;
-  --color-bg-card-alt: #f7f9fc;
+  --color-bg-card-alt: color-mix(in srgb, var(--color-primary) 3%, white);
 
   --color-text-primary: #1a1a1a;
   --color-text-secondary: #444444;
   --color-text-muted: #666666;
   --color-text-inverse: #ffffff;
 
-  --color-border: #d6e4f0;
-  --color-border-light: #e4edf5;
-
-  /* theme colour for small text: the plain one is too hard to read */
-  --color-primary-text: color-mix(in srgb, var(--color-primary) 70%, black);
+  --color-border: color-mix(in srgb, var(--color-primary) 10%, #ececef);
+  --color-border-light: color-mix(in srgb, var(--color-primary) 6%, #f0f0f2);
 }
 
 body.dark {
-  --color-primary-text: var(--color-primary-on-dark);
+  --color-primary-rgb: var(--theme-on-dark);
+  --color-primary-text: color-mix(in srgb, var(--color-primary) 80%, white);
 
   --color-bg: #181819;
   --color-bg-alt: #0f0f0f;
-  --color-bg-dark: #050505;
   --color-bg-card: #202022;
   --color-bg-card-alt: #262629;
 
@@ -52,132 +141,15 @@ body.dark {
   --color-border-light: #333333;
 }
 
-body.theme-default {
-  --color-primary: #2563eb;
-  --color-secondary: #3b82f6;
-  --color-accent: #06b6d4;
-  --color-primary-rgb: 37, 99, 235;
+body {
+  --color-primary: rgb(var(--color-primary-rgb));
+  --color-accent: var(--theme-to);
 
-  --shadow-glow: 0 0 2rem rgba(37, 99, 235, 0.15);
-  --shadow-glow-hover: 0 0 3rem rgba(37, 99, 235, 0.25);
+  --gradient-primary: linear-gradient(135deg, var(--theme-from), var(--theme-to));
+  --color-on-gradient: var(--theme-text);
 
-  --gradient-primary: linear-gradient(
-    135deg,
-    #2563eb 0%,
-    #06b6d4 100%
-  );
-}
-
-body.theme-emerald {
-  --color-primary: #059669;
-  --color-secondary: #10b981;
-  --color-accent: #34d399;
-  --color-primary-rgb: 5, 150, 105;
-
-  --shadow-glow: 0 0 2rem rgba(5, 150, 105, 0.15);
-  --shadow-glow-hover: 0 0 3rem rgba(5, 150, 105, 0.25);
-
-  --gradient-primary: linear-gradient(
-    135deg,
-    #059669 0%,
-    #34d399 100%
-  );
-}
-
-body.theme-purple {
-  --color-primary: #7c3aed;
-  --color-secondary: #8b5cf6;
-  --color-accent: #a78bfa;
-  --color-primary-rgb: 124, 58, 237;
-
-  --shadow-glow: 0 0 2rem rgba(124, 58, 237, 0.15);
-  --shadow-glow-hover: 0 0 3rem rgba(124, 58, 237, 0.25);
-
-  --gradient-primary: linear-gradient(
-    135deg,
-    #7c3aed 0%,
-    #a78bfa 100%
-  );
-}
-
-body.theme-sunset {
-  --color-primary: #ea580c;
-  --color-secondary: #f97316;
-  --color-accent: #fb923c;
-  --color-primary-rgb: 234, 88, 12;
-
-  --shadow-glow: 0 0 2rem rgba(234, 88, 12, 0.15);
-  --shadow-glow-hover: 0 0 3rem rgba(234, 88, 12, 0.25);
-
-  --gradient-primary: linear-gradient(
-    135deg,
-    #ea580c 0%,
-    #fb923c 100%
-  );
-}
-
-body.theme-cyan {
-  --color-primary: #0891b2;
-  --color-secondary: #06b6d4;
-  --color-accent: #22d3ee;
-  --color-primary-rgb: 8, 145, 178;
-
-  --shadow-glow: 0 0 2rem rgba(8, 145, 178, 0.15);
-  --shadow-glow-hover: 0 0 3rem rgba(8, 145, 178, 0.25);
-
-  --gradient-primary: linear-gradient(
-    135deg,
-    #0891b2 0%,
-    #22d3ee 100%
-  );
-}
-
-body.theme-indigo {
-  --color-primary: #4f46e5;
-  --color-secondary: #6366f1;
-  --color-accent: #818cf8;
-  --color-primary-rgb: 79, 70, 229;
-
-  --shadow-glow: 0 0 2rem rgba(79, 70, 229, 0.15);
-  --shadow-glow-hover: 0 0 3rem rgba(79, 70, 229, 0.25);
-
-  --gradient-primary: linear-gradient(
-    135deg,
-    #4f46e5 0%,
-    #818cf8 100%
-  );
-}
-
-body.theme-rose {
-  --color-primary: #e11d48;
-  --color-secondary: #f43f5e;
-  --color-accent: #fb7185;
-  --color-primary-rgb: 225, 29, 72;
-
-  --shadow-glow: 0 0 2rem rgba(225, 29, 72, 0.15);
-  --shadow-glow-hover: 0 0 3rem rgba(225, 29, 72, 0.25);
-
-  --gradient-primary: linear-gradient(
-    135deg,
-    #e11d48 0%,
-    #fb7185 100%
-  );
-}
-
-body.theme-amber {
-  --color-primary: #d97706;
-  --color-secondary: #f59e0b;
-  --color-accent: #fbbf24;
-  --color-primary-rgb: 217, 119, 6;
-
-  --shadow-glow: 0 0 2rem rgba(217, 119, 6, 0.15);
-  --shadow-glow-hover: 0 0 3rem rgba(217, 119, 6, 0.25);
-
-  --gradient-primary: linear-gradient(
-    135deg,
-    #d97706 0%,
-    #fbbf24 100%
-  );
+  --shadow-glow: 0 0 2rem rgba(var(--color-primary-rgb), 0.15);
+  --shadow-glow-hover: 0 0 3rem rgba(var(--color-primary-rgb), 0.25);
 }
 
 * {
@@ -194,8 +166,6 @@ html {
 }
 
 body {
-  /* for small text on a dark background, also in the light theme */
-  --color-primary-on-dark: color-mix(in srgb, var(--color-primary) 65%, white);
   font-family: var(--font-family-primary);
   font-size: 1.6rem;
   background-color: var(--color-bg);

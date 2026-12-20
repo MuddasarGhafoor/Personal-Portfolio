@@ -27,11 +27,7 @@ export default function MinimalThemeWidget() {
     if (newMode !== mode) spillPaint(button, 'background', () => flushSync(() => setMode(newMode)));
   };
 
-  const currentTheme = themeConfigs.find(t => t.id === colorTheme);
-  const currentPreviewColors = currentTheme?.previewColors || themeConfigs[0].previewColors;
-
-  const firstRowThemes = themeConfigs.filter(theme => theme.row === 1);
-  const secondRowThemes = themeConfigs.filter(theme => theme.row === 2);
+  const currentTheme = themeConfigs.find(theme => theme.id === colorTheme);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -94,26 +90,13 @@ export default function MinimalThemeWidget() {
 
           <div className="minimal-divider"></div>
 
-          <div className="minimal-themes-row">
-            {firstRowThemes.map((theme) => (
+          <div className="minimal-themes">
+            {themeConfigs.map((theme) => (
               <button
                 key={theme.id}
-                className={`minimal-theme-circle ${colorTheme === theme.id ? 'active' : ''}`}
+                className={`minimal-theme-circle theme-${theme.id} ${colorTheme === theme.id ? 'active' : ''}`}
                 onClick={(event) => handleColorThemeChange(event.currentTarget, theme.id)}
                 title={theme.name}
-                style={{ backgroundColor: theme.color }}
-              />
-            ))}
-          </div>
-
-          <div className="minimal-themes-row">
-            {secondRowThemes.map((theme) => (
-              <button
-                key={theme.id}
-                className={`minimal-theme-circle ${colorTheme === theme.id ? 'active' : ''}`}
-                onClick={(event) => handleColorThemeChange(event.currentTarget, theme.id)}
-                title={theme.name}
-                style={{ backgroundColor: theme.color }}
               />
             ))}
           </div>
@@ -122,16 +105,12 @@ export default function MinimalThemeWidget() {
 
           <div className="minimal-preview-section">
             <div className="minimal-preview-bars">
-              {currentPreviewColors.map((color, index) => (
-                <div
-                  key={index}
-                  className="minibar"
-                  style={{ backgroundColor: color }}
-                ></div>
-              ))}
+              <div className="minibar"></div>
+              <div className="minibar"></div>
+              <div className="minibar"></div>
             </div>
             <span className="minimal-preview-label">
-              {currentTheme?.name || 'Default'}
+              {currentTheme?.name}
             </span>
           </div>
         </div>

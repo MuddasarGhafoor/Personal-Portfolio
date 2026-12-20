@@ -552,74 +552,16 @@ export const footerContent: FooterContent = {
 
 
 
-export interface ThemeConfig {
-  id: string;
-  name: string;
-  color: string;
-  row: number;
-  previewColors: string[];
-}
-
-export const themeConfigs: ThemeConfig[] = [
-  {
-    id: 'default',
-    name: 'Default',
-    color: '#2563eb',
-    row: 1,
-    previewColors: ['#2563eb', '#3b82f6', '#06b6d4']
-  },
-  {
-    id: 'emerald',
-    name: 'Emerald',
-    color: '#059669',
-    row: 1,
-    previewColors: ['#059669', '#10b981', '#34d399']
-  },
-  {
-    id: 'purple',
-    name: 'Purple',
-    color: '#7c3aed',
-    row: 1,
-    previewColors: ['#7c3aed', '#8b5cf6', '#a78bfa']
-  },
-  {
-    id: 'sunset',
-    name: 'Sunset',
-    color: '#ea580c',
-    row: 1,
-    previewColors: ['#ea580c', '#f97316', '#fb923c']
-  },
-  {
-    id: 'cyan',
-    name: 'Cyan',
-    color: '#0891b2',
-    row: 2,
-    previewColors: ['#0891b2', '#06b6d4', '#22d3ee']
-  },
-  {
-    id: 'indigo',
-    name: 'Indigo',
-    color: '#4f46e5',
-    row: 2,
-    previewColors: ['#4f46e5', '#6366f1', '#818cf8']
-  },
-  {
-    id: 'rose',
-    name: 'Rose',
-    color: '#e11d48',
-    row: 2,
-    previewColors: ['#e11d48', '#f43f5e', '#fb7185']
-  },
-  {
-    id: 'amber',
-    name: 'Amber',
-    color: '#d97706',
-    row: 2,
-    previewColors: ['#d97706', '#f59e0b', '#fbbf24']
-  },
-];
+/* the 8 themes in the order of the panel, their colours are in app/globals.css */
+export const themeConfigs = [
+  { id: 'ocean', name: 'Ocean' },
+  { id: 'lagoon', name: 'Lagoon' },
+  { id: 'emerald', name: 'Emerald' },
+  { id: 'gold', name: 'Gold' },
+  { id: 'sunset', name: 'Sunset' },
+  { id: 'rose', name: 'Rose' },
+  { id: 'violet', name: 'Violet' },
+  { id: 'graphite', name: 'Graphite' },
+] as const;
 
 export type ColorTheme = typeof themeConfigs[number]['id'];
-
-
-
