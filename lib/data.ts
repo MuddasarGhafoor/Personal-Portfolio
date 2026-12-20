@@ -351,7 +351,6 @@ export interface JourneyEntry {
   location: string;
   /* how long it lasted, or the status if it is still going on */
   tag: string;
-  current?: boolean;
   description: string;
   points: string[];
 }
@@ -366,7 +365,6 @@ export const journey: JourneyEntry[] = [
     period: 'Jan 2026 – Present',
     location: 'Remote',
     tag: 'Open for work',
-    current: true,
     description: 'Available on Fiverr for websites and web apps, from a single landing page to a full product.',
     points: [
       'Websites, web apps and API integrations',
@@ -413,7 +411,6 @@ export const journey: JourneyEntry[] = [
     period: '2024 – Present',
     location: 'Lahore, Pakistan',
     tag: 'In progress',
-    current: true,
     description: 'Learning how software is designed, built and tested, and using it in academic and team projects.',
     points: [
       'Software design, data structures and algorithms',
