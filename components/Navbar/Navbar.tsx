@@ -36,7 +36,7 @@ export default function DockNavbar() {
 
   return (
     <>
-      <div className="icon-dock">
+      <nav className="icon-dock" aria-label="Main">
         <div className="dock-container">
           {navItems.map((item) => (
             <div
@@ -62,7 +62,7 @@ export default function DockNavbar() {
             </div>
           ))}
         </div>
-      </div>
+      </nav>
     </>
   );
 }

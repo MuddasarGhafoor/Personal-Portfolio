@@ -7,7 +7,7 @@ export const homeContent = {
   quote: "I don't just write code.",
   iquote: "I create",
   quoteAccent: "experiences",
-  quotelast: "that leave marks.",
+  quotelast: "that leave a mark.",
   openToWorkText: 'Open to work',
   openToWorkAction: "Let's talk",
   projectsButtonText: 'VIEW PROJECTS',

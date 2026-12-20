@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/content/site';
+import { playpenSans } from '@/lib/font';
 import { themeConfigs } from '@/lib/themes';
 import ClientWrapper from './ClientWrapper';
 import './icons/icons.css';
@@ -32,7 +33,7 @@ if (document.referrer.startsWith(location.origin + '/') && document.referrer !==
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={playpenSans.variable}>
       {/* the script changes the classes before React starts */}
       <body className="dark theme-ocean" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: beforeFirstPaint }} />

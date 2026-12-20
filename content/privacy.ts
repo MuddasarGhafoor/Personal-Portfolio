@@ -29,7 +29,7 @@ export const privacyContent: { title: string; description: string; points: Priva
     {
       icon: 'fas fa-server',
       title: 'Services behind this site',
-      text: 'Vercel hosts the site, and Google provides its font and my inbox. Both see your IP address when your browser connects to them, as with any website. To stop spam, the chat counts how many messages come from one IP address within ten minutes.',
+      text: 'Vercel hosts the site and sees your IP address when your browser connects to it, as with any website. My inbox is from Google. To stop spam, the chat counts how many messages come from one IP address within ten minutes.',
     },
     {
       icon: 'fas fa-user',

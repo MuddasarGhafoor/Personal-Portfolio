@@ -3,6 +3,7 @@
 import { contactEmail } from '@/content/contact';
 import { errorContent } from '@/content/error-pages';
 import { siteConfig } from '@/content/site';
+import { playpenSans } from '@/lib/font';
 import PaintMessage from '@/components/PaintMessage/PaintMessage';
 import './icons/icons.css';
 import './globals.css';
@@ -10,7 +11,7 @@ import './globals.css';
 /* only when the frame around all pages breaks too, so it can't use the dock or the saved theme */
 export default function GlobalError() {
   return (
-    <html lang="en">
+    <html lang="en" className={playpenSans.variable}>
       <body className="dark theme-ocean">
         <title>{`${errorContent.title} | ${siteConfig.name}`}</title>
         <main>
