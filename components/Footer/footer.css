@@ -11,11 +11,11 @@
   overflow: hidden;
   background: var(--gradient-primary);
   color: #ffffff;
-  font-size: 17px;
+  font-size: 1.7rem;
   font-weight: 600;
-  line-height: 56px;
+  line-height: 5.6rem;
   /* keeps the text readable on the lighter theme colours */
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 0.3rem rgba(0, 0, 0, 0.3);
 }
 
 .strip-track {
@@ -50,7 +50,7 @@
 
 .strip-item::after {
   content: '✦';
-  margin: 0 30px;
+  margin: 0 3rem;
   font-weight: 400;
   opacity: 0.6;
 }
@@ -65,7 +65,7 @@
 
 .footer-name {
   margin: 0;
-  padding: 44px 0 0;
+  padding: 4.4rem 0 0;
   background: linear-gradient(180deg, rgba(var(--color-primary-rgb), 0.6) 20%, rgba(var(--color-primary-rgb), 0.03) 92%);
   background-clip: text;
   -webkit-background-clip: text;
@@ -77,6 +77,8 @@
   text-align: center;
   white-space: nowrap;
   user-select: none;
+  /* its empty edges lie over the line below and would catch the clicks on Back to top */
+  pointer-events: none;
 }
 
 /* ---------- last line, on both sides of the dock ---------- */
@@ -85,15 +87,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  height: 112px;
+  gap: 2rem;
+  height: 11.2rem;
   border-top: 1px solid var(--line);
 }
 
 .footer-copyright {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: 14.5px;
+  font-size: 1.45rem;
   line-height: 1.6;
 }
 
@@ -101,10 +103,10 @@
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 12px;
-  border-radius: 10px;
+  gap: 1.2rem;
+  border-radius: 1rem;
   color: var(--color-text-primary);
-  font-size: 14.5px;
+  font-size: 1.45rem;
   font-weight: 600;
   text-decoration: none;
   transition: color 0.2s ease;
@@ -113,12 +115,12 @@
 .back-to-top i {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 3.8rem;
+  height: 3.8rem;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 1rem;
   color: var(--color-primary);
-  font-size: 13px;
+  font-size: 1.3rem;
   transition: border-color 0.2s ease;
 }
 
@@ -131,24 +133,24 @@
 }
 
 .back-to-top:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 4px;
+  outline: 0.2rem solid var(--color-primary);
+  outline-offset: 0.4rem;
 }
 
 /* ---------- smaller screens ---------- */
 
 /* the copyright needs two lines to fit next to the dock */
-@container (max-width: 1220px) {
+@container (max-width: 1098px) {
   .footer-copyright span {
     display: block;
   }
 }
 
 /* no room next to the dock: the line moves above it */
-@container (max-width: 940px) {
+@container (max-width: 846px) {
   .footer-line {
     height: auto;
-    padding: 18px 0 112px;
+    padding: 1.8rem 0 11.2rem;
   }
 
   .footer-copyright span {
@@ -156,17 +158,17 @@
   }
 }
 
-@container (max-width: 500px) {
+@container (max-width: 450px) {
   .footer-name {
-    padding-top: 30px;
+    padding-top: 3rem;
   }
 
   .footer-line {
-    padding: 14px 0 98px;
+    padding: 1.4rem 0 9.8rem;
   }
 
   .footer-copyright {
-    font-size: 13.5px;
+    font-size: 1.35rem;
   }
 
   .footer-copyright span {
@@ -174,24 +176,24 @@
   }
 
   .back-to-top {
-    font-size: 13.5px;
+    font-size: 1.35rem;
   }
 }
 
-@container (max-width: 350px) {
+@container (max-width: 315px) {
   .back-to-top span {
     display: none;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 691px) {
   .footer-strip {
-    font-size: 15px;
-    line-height: 48px;
+    font-size: 1.5rem;
+    line-height: 4.8rem;
   }
 
   .strip-item::after {
-    margin: 0 22px;
+    margin: 0 2.2rem;
   }
 }
 

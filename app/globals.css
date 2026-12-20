@@ -7,8 +7,8 @@
   --transition-fast: 0.2s ease-in-out;
 
   /* space left and right of every section and heading, so they all start on the same line
-     and are never wider than 1440px */
-  --gutter: max(125px, (100% - 1440px) / 2);
+     and are never wider than 144rem */
+  --gutter: max(12.5rem, (100% - 144rem) / 2);
 }
 
 body.light {
@@ -54,8 +54,8 @@ body.theme-default {
   --color-accent: #06b6d4;
   --color-primary-rgb: 37, 99, 235;
 
-  --shadow-glow: 0 0 20px rgba(37, 99, 235, 0.15);
-  --shadow-glow-hover: 0 0 30px rgba(37, 99, 235, 0.25);
+  --shadow-glow: 0 0 2rem rgba(37, 99, 235, 0.15);
+  --shadow-glow-hover: 0 0 3rem rgba(37, 99, 235, 0.25);
 
   --gradient-primary: linear-gradient(
     135deg,
@@ -70,8 +70,8 @@ body.theme-emerald {
   --color-accent: #34d399;
   --color-primary-rgb: 5, 150, 105;
 
-  --shadow-glow: 0 0 20px rgba(5, 150, 105, 0.15);
-  --shadow-glow-hover: 0 0 30px rgba(5, 150, 105, 0.25);
+  --shadow-glow: 0 0 2rem rgba(5, 150, 105, 0.15);
+  --shadow-glow-hover: 0 0 3rem rgba(5, 150, 105, 0.25);
 
   --gradient-primary: linear-gradient(
     135deg,
@@ -86,8 +86,8 @@ body.theme-purple {
   --color-accent: #a78bfa;
   --color-primary-rgb: 124, 58, 237;
 
-  --shadow-glow: 0 0 20px rgba(124, 58, 237, 0.15);
-  --shadow-glow-hover: 0 0 30px rgba(124, 58, 237, 0.25);
+  --shadow-glow: 0 0 2rem rgba(124, 58, 237, 0.15);
+  --shadow-glow-hover: 0 0 3rem rgba(124, 58, 237, 0.25);
 
   --gradient-primary: linear-gradient(
     135deg,
@@ -102,8 +102,8 @@ body.theme-sunset {
   --color-accent: #fb923c;
   --color-primary-rgb: 234, 88, 12;
 
-  --shadow-glow: 0 0 20px rgba(234, 88, 12, 0.15);
-  --shadow-glow-hover: 0 0 30px rgba(234, 88, 12, 0.25);
+  --shadow-glow: 0 0 2rem rgba(234, 88, 12, 0.15);
+  --shadow-glow-hover: 0 0 3rem rgba(234, 88, 12, 0.25);
 
   --gradient-primary: linear-gradient(
     135deg,
@@ -118,8 +118,8 @@ body.theme-cyan {
   --color-accent: #22d3ee;
   --color-primary-rgb: 8, 145, 178;
 
-  --shadow-glow: 0 0 20px rgba(8, 145, 178, 0.15);
-  --shadow-glow-hover: 0 0 30px rgba(8, 145, 178, 0.25);
+  --shadow-glow: 0 0 2rem rgba(8, 145, 178, 0.15);
+  --shadow-glow-hover: 0 0 3rem rgba(8, 145, 178, 0.25);
 
   --gradient-primary: linear-gradient(
     135deg,
@@ -134,8 +134,8 @@ body.theme-indigo {
   --color-accent: #818cf8;
   --color-primary-rgb: 79, 70, 229;
 
-  --shadow-glow: 0 0 20px rgba(79, 70, 229, 0.15);
-  --shadow-glow-hover: 0 0 30px rgba(79, 70, 229, 0.25);
+  --shadow-glow: 0 0 2rem rgba(79, 70, 229, 0.15);
+  --shadow-glow-hover: 0 0 3rem rgba(79, 70, 229, 0.25);
 
   --gradient-primary: linear-gradient(
     135deg,
@@ -150,8 +150,8 @@ body.theme-rose {
   --color-accent: #fb7185;
   --color-primary-rgb: 225, 29, 72;
 
-  --shadow-glow: 0 0 20px rgba(225, 29, 72, 0.15);
-  --shadow-glow-hover: 0 0 30px rgba(225, 29, 72, 0.25);
+  --shadow-glow: 0 0 2rem rgba(225, 29, 72, 0.15);
+  --shadow-glow-hover: 0 0 3rem rgba(225, 29, 72, 0.25);
 
   --gradient-primary: linear-gradient(
     135deg,
@@ -166,8 +166,8 @@ body.theme-amber {
   --color-accent: #fbbf24;
   --color-primary-rgb: 217, 119, 6;
 
-  --shadow-glow: 0 0 20px rgba(217, 119, 6, 0.15);
-  --shadow-glow-hover: 0 0 30px rgba(217, 119, 6, 0.25);
+  --shadow-glow: 0 0 2rem rgba(217, 119, 6, 0.15);
+  --shadow-glow-hover: 0 0 3rem rgba(217, 119, 6, 0.25);
 
   --gradient-primary: linear-gradient(
     135deg,
@@ -183,6 +183,9 @@ body.theme-amber {
 }
 
 html {
+  /* the size of the whole site. All sizes are written in rem as if 1rem were 10px (2.4rem = 24px),
+     which is 62.5% here; 56.25% shows everything at 90% of that */
+  font-size: 56.25%;
   scroll-behavior: smooth;
 }
 
@@ -190,6 +193,7 @@ body {
   /* for small text on a dark background, also in the light theme */
   --color-primary-on-dark: color-mix(in srgb, var(--color-primary) 65%, white);
   font-family: var(--font-family-primary);
+  font-size: 1.6rem;
   background-color: var(--color-bg);
   color: var(--color-text-primary);
 }
@@ -228,7 +232,7 @@ section {
 .section {
   margin: 0;
   min-height: 80vh;
-  padding: 50px var(--gutter);
+  padding: 5rem var(--gutter);
   /* boxes that slide in from the side must not make the page wider on a phone */
   overflow-x: clip;
   display: flex;
@@ -241,8 +245,8 @@ section {
   position: fixed;
   top: 0;
   left: 0;
-  width: 200px;
-  height: 200px;
+  width: 20rem;
+  height: 20rem;
   background: radial-gradient(circle,
       rgba(var(--color-primary-rgb), 0.15) 0%,
       rgba(var(--color-primary-rgb), 0.05) 30%,
@@ -268,9 +272,9 @@ section {
   right: 0;
   bottom: 0;
   background-image:
-    linear-gradient(rgba(var(--color-primary-rgb), 0.03) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(var(--color-primary-rgb), 0.03) 2px, transparent 2px);
-  background-size: 40px 40px;
+    linear-gradient(rgba(var(--color-primary-rgb), 0.03) 0.2rem, transparent 0.2rem),
+    linear-gradient(90deg, rgba(var(--color-primary-rgb), 0.03) 0.2rem, transparent 0.2rem);
+  background-size: 4rem 4rem;
   pointer-events: none;
 }
 
@@ -313,7 +317,7 @@ section {
   }
 
   100% {
-    transform: translateY(-100vh) translateX(calc(var(--start-x, 50%) - 50px));
+    transform: translateY(-100vh) translateX(calc(var(--start-x, 50%) - 5rem));
     opacity: 0;
   }
 }
@@ -324,11 +328,11 @@ section {
 }
 
 .animate-bottom-up {
-  transform: translateY(60px);
+  transform: translateY(6rem);
 }
 
 .animate-top-down {
-  transform: translateY(-60px);
+  transform: translateY(-6rem);
 }
 
 .animate-bottom-up.visible,
@@ -338,11 +342,11 @@ section {
 }
 
 .animate-left-right {
-  transform: translateX(-80px);
+  transform: translateX(-8rem);
 }
 
 .animate-right-left {
-  transform: translateX(80px);
+  transform: translateX(8rem);
 }
 
 .animate-left-right.visible,
@@ -402,29 +406,29 @@ section {
 
 @media (max-width: 1024px) {
   :root {
-    --gutter: 50px;
+    --gutter: 5rem;
   }
 
   .section {
-    padding-top: 25px;
-    padding-bottom: 25px;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 691px) {
   :root {
-    --gutter: 25px;
+    --gutter: 2.5rem;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 432px) {
   :root {
-    --gutter: 15px;
+    --gutter: 1.5rem;
   }
 
   .section {
-    padding-top: 15px;
-    padding-bottom: 15px;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
   }
 
   .light-source {

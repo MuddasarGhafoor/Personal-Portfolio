@@ -1,47 +1,47 @@
 .about-container {
-  padding: 0 28px;
+  padding: 0 2.8rem;
   position: relative;
   z-index: 2;
   width: 100% ;
 }
 
 .bio-section {
-  margin-bottom: 36px;
+  margin-bottom: 3.6rem;
 }
 
 .bio-card {
   width: 80%;
   margin: auto;
   background: var(--color-bg);
-  backdrop-filter: blur(10px);
-  border-radius: 18px;
+  backdrop-filter: blur(1rem);
+  border-radius: 1.8rem;
   border: 1px solid rgba(var(--color-primary-rgb), 0.3);
-  box-shadow: 0 0 30px rgba(var(--color-primary-rgb), 0.1);
+  box-shadow: 0 0 3rem rgba(var(--color-primary-rgb), 0.1);
   overflow: hidden;
 }
 
 .bio-card:hover {
   border-color: rgba(var(--color-primary-rgb), 0.5);
-  box-shadow: 0 0 40px rgba(var(--color-primary-rgb), 0.2);
+  box-shadow: 0 0 4rem rgba(var(--color-primary-rgb), 0.2);
 }
 
 .terminal-bar {
   background: var(--color-bg-alt);
-  padding: 12px 18px;
+  padding: 1.2rem 1.8rem;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 1.2rem;
   border-bottom: 1px solid var(--color-border);
 }
 
 .terminal-dots {
   display: flex;
-  gap: 6px;
+  gap: 0.6rem;
 }
 
 .terminal-dot {
-  width: 11px;
-  height: 11px;
+  width: 1.1rem;
+  height: 1.1rem;
   border-radius: 50%;
 }
 
@@ -58,67 +58,68 @@
 }
 
 .terminal-title {
-  font-size: 14px;
+  font-size: 1.4rem;
   color: var(--color-text-muted);
   font-family: monospace;
   flex: 1;
 }
 
 .terminal-command-indicator {
-  font-size: 9px;
+  font-size: 0.9rem;
   color: var(--color-primary-text);
   animation: blink 1.5s ease-in-out infinite;
 }
 
 .terminal-content {
-  padding: 24px;
+  padding: 2.4rem;
 }
 
 .terminal-line {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 0.8rem;
+  margin-bottom: 1.6rem;
   font-family: monospace;
+  font-size: 1.3rem;
 }
 
 .prompt {
   color: var(--color-primary-text);
   font-weight: 600;
-  font-size: 18px;
+  font-size: 1.8rem;
 }
 
 .command {
   color: var(--color-text-primary);
-  font-size: 18px;
+  font-size: 1.8rem;
 }
 
 .terminal-output {
-  margin: 0 0 16px 12px;
-  border-left: 2px solid rgba(var(--color-primary-rgb), 0.3);
+  margin: 0 0 1.6rem 1.2rem;
+  border-left: 0.2rem solid rgba(var(--color-primary-rgb), 0.3);
 }
 
 .ascii-art {
   font-family: monospace;
-  font-size: 12px;
+  font-size: 1.2rem;
   color: var(--color-primary-text);
   white-space: pre;
   overflow-x: auto;
 }
 
 .bio-output p {
-  margin-bottom: 11px;
+  margin-bottom: 1.1rem;
   color: var(--color-text-muted);
-  font-size: 14px;
+  font-size: 1.4rem;
   line-height: 1.5;
   position: relative;
-  padding-left: 12px;
+  padding-left: 1.2rem;
 }
 
 .bio-highlight {
   color: var(--color-primary);
   font-weight: 800;
-  margin-right: 11px;
+  margin-right: 1.1rem;
 }
 
 .blinking-cursor {
@@ -139,17 +140,18 @@
 
 .bio-signature-terminal {
   background: var(--color-bg-alt);
-  padding: 18px;
+  padding: 1.8rem;
   border-top: 1px solid rgba(var(--color-primary-rgb), 0.2);
   display: flex;
   align-items: center;
   font-family: monospace;
+  font-size: 1.3rem;
 }
 
 .signature-text {
   color: var(--color-text-muted);
   font-style: italic;
-  font-size: 14px;
+  font-size: 1.4rem;
 }
 
 .signature-cursor {
@@ -157,19 +159,19 @@
   animation: blink 1s step-end infinite;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 921px) {
   .bio-card {
     width: 90%;
   }
 
   .ascii-art {
-    font-size: 9px;
+    font-size: 0.9rem;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 691px) {
   .about-container {
-    padding: 0 18px;
+    padding: 0 1.8rem;
   }
 
   .bio-card {
@@ -177,76 +179,76 @@
   }
 
   .terminal-content {
-    padding: 18px;
+    padding: 1.8rem;
   }
 
   .prompt,
   .command {
-    font-size: 16px;
+    font-size: 1.6rem;
   }
 
   .ascii-art {
-    font-size: 6px;
+    font-size: 0.6rem;
   }
 
   .bio-output p {
-    font-size: 12px;
+    font-size: 1.2rem;
   }
 
   .bio-highlight {
-    margin-right: 6px;
+    margin-right: 0.6rem;
   }
 
   .bio-signature-terminal {
-    padding: 14px;
+    padding: 1.4rem;
   }
 
   .signature-text {
-    font-size: 12px;
+    font-size: 1.2rem;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 432px) {
   .about-container {
     padding: 0;
   }
 
   .terminal-bar {
-    padding: 8px 12px;
+    padding: 0.8rem 1.2rem;
   }
 
   .terminal-dots {
-    gap: 4px;
+    gap: 0.4rem;
   }
 
   .terminal-dot {
-    width: 8px;
-    height: 8px;
+    width: 0.8rem;
+    height: 0.8rem;
   }
 
   .terminal-title {
-    font-size: 10px;
+    font-size: 1rem;
   }
 
   .terminal-content {
-    padding: 11px;
+    padding: 1.1rem;
   }
 
   .prompt,
   .command {
-    font-size: 14px;
+    font-size: 1.4rem;
   }
 
   .ascii-art {
-    font-size: 5px;
+    font-size: 0.5rem;
   }
 
   .bio-output p {
-    margin-bottom: 8px;
+    margin-bottom: 0.8rem;
   }
 
   .signature-text {
-    font-size: 11px;
+    font-size: 1.1rem;
   }
 }
 

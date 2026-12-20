@@ -34,7 +34,7 @@ export default function Projects() {
           <article key={project.id} className="project-row animate-on-scroll animate-bottom-up">
             <div className="project-frame">
               <div className="project-shot">
-                <Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 1000px) 92vw, 800px" />
+                <Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 900px) 92vw, 720px" />
               </div>
             </div>
 

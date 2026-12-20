@@ -3,8 +3,8 @@
   --line: color-mix(in srgb, var(--color-text-muted) 30%, transparent);
   display: block;
   min-height: 0;
-  padding-top: 20px;
-  padding-bottom: 50px;
+  padding-top: 2rem;
+  padding-bottom: 5rem;
 }
 
 .services-grid {
@@ -14,8 +14,8 @@
     'web web site mobile'
     'desktop api design mobile'
     'database hosting fixes fixes';
-  grid-auto-rows: minmax(236px, auto);
-  gap: 16px;
+  grid-auto-rows: minmax(23.6rem, auto);
+  gap: 1.6rem;
 }
 
 /* ---------- card: text, then the technologies below a line ---------- */
@@ -27,35 +27,35 @@
   overflow: hidden;
   background: var(--color-bg-card);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 1rem;
 }
 
 .service-text {
-  padding: 24px 26px;
+  padding: 2.4rem 2.6rem;
 }
 
 .service-head {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 14px;
+  gap: 1.4rem;
+  margin-bottom: 1.4rem;
 }
 
 .service-icon {
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1.1rem;
   background: rgba(var(--color-primary-rgb), 0.12);
   color: var(--color-primary);
-  font-size: 17px;
+  font-size: 1.7rem;
 }
 
 .service-title {
   margin: 0;
-  font-size: 22px;
+  font-size: 2.2rem;
   font-weight: 700;
   line-height: 1.3;
   color: var(--color-text-primary);
@@ -63,7 +63,7 @@
 
 .service-description {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 1.45rem;
   line-height: 1.6;
   color: var(--color-text-muted);
   /* no single word alone on the last line */
@@ -73,24 +73,24 @@
 .service-tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 16px;
+  gap: 0.6rem 1.6rem;
   margin: auto 0 0;
-  padding: 15px 26px;
+  padding: 1.5rem 2.6rem;
   border-top: 1px solid var(--line);
   list-style: none;
-  font-size: 13px;
+  font-size: 1.3rem;
   color: var(--color-text-secondary);
 }
 
 .service-tech li {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 0.7rem;
   white-space: nowrap;
 }
 
 .service-tech .tech-icon {
-  font-size: 17px;
+  font-size: 1.7rem;
 }
 
 /* ---------- list of what is included ---------- */
@@ -98,18 +98,18 @@
 .service-includes {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 0.7rem;
   margin: 0;
-  padding: 0 26px 22px;
+  padding: 0 2.6rem 2.2rem;
   list-style: none;
-  font-size: 13.5px;
+  font-size: 1.35rem;
   line-height: 1.45;
   color: var(--color-text-secondary);
 }
 
 .service-includes li {
   position: relative;
-  padding-left: 16px;
+  padding-left: 1.6rem;
 }
 
 .service-includes li::before {
@@ -117,8 +117,8 @@
   position: absolute;
   top: 0.55em;
   left: 0;
-  width: 6px;
-  height: 6px;
+  width: 0.6rem;
+  height: 0.6rem;
   border-radius: 50%;
   background: var(--color-primary);
 }
@@ -134,7 +134,7 @@
 .is-web .service-includes,
 .is-fixes .service-includes {
   justify-content: center;
-  padding: 22px 26px;
+  padding: 2.2rem 2.6rem;
   border-left: 1px solid var(--line);
 }
 
@@ -146,37 +146,37 @@
 /* ---------- link below the cards ---------- */
 
 .services-contact {
-  margin: 28px 0 0;
+  margin: 2.8rem 0 0;
   text-align: center;
-  font-size: 14px;
+  font-size: 1.4rem;
   color: var(--color-text-muted);
 }
 
 .services-contact a {
-  margin-left: 6px;
+  margin-left: 0.6rem;
   color: var(--color-primary-text);
   font-weight: 600;
   text-decoration: none;
 }
 
 .services-contact i {
-  margin-left: 4px;
-  font-size: 12px;
+  margin-left: 0.4rem;
+  font-size: 1.2rem;
   transition: transform 0.25s ease;
 }
 
 .services-contact a:hover i {
-  transform: translateX(4px);
+  transform: translateX(0.4rem);
 }
 
 /* smaller titles and fewer columns, so the longest title stays on one line beside its icon */
-@media (max-width: 1700px) {
+@media (max-width: 1530px) {
   .service-title {
-    font-size: 20px;
+    font-size: 2rem;
   }
 }
 
-@media (max-width: 1530px) {
+@media (max-width: 1377px) {
   .services-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-areas:
@@ -187,13 +187,17 @@
   }
 }
 
-@media (max-width: 1220px) {
+@media (max-width: 1098px) {
   .service-title {
-    font-size: 18px;
+    font-size: 1.65rem;
   }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
+  .service-title {
+    font-size: 1.8rem;
+  }
+
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
@@ -204,7 +208,7 @@
       'database hosting'
       'fixes fixes';
     grid-auto-rows: auto;
-    gap: 14px;
+    gap: 1.4rem;
   }
 
   .is-mobile {
@@ -215,7 +219,7 @@
 
   .is-mobile .service-includes {
     justify-content: center;
-    padding: 22px 26px;
+    padding: 2.2rem 2.6rem;
     border-left: 1px solid var(--line);
   }
 
@@ -224,11 +228,11 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 576px) {
   .services-grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'web' 'site' 'mobile' 'desktop' 'api' 'design' 'database' 'hosting' 'fixes';
-    gap: 12px;
+    gap: 1.2rem;
   }
 
   .service-card {
@@ -236,25 +240,25 @@
   }
 
   .service-text {
-    padding: 18px 20px;
+    padding: 1.8rem 2rem;
   }
 
   .service-head {
-    margin-bottom: 10px;
+    margin-bottom: 1rem;
   }
 
   .service-card .service-includes {
-    padding: 0 20px 18px;
+    padding: 0 2rem 1.8rem;
     border-left: 0;
   }
 
   .service-tech {
-    padding: 13px 20px;
+    padding: 1.3rem 2rem;
   }
 
   .services-contact a {
     display: block;
-    margin: 4px 0 0;
+    margin: 0.4rem 0 0;
   }
 }
 

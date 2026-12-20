@@ -33,7 +33,7 @@ export default function Background() {
           <div key={left} className="particle" style={{
             '--delay': `${i * 0.5}s`,
             '--duration': `${5 + (i % 5)}s`,
-            '--size': `${2 + (i % 4)}px`,
+            '--size': `${(2 + (i % 4)) / 10}rem`,
             '--start-x': `${left}%`
           } as CSSProperties}></div>
         ))}

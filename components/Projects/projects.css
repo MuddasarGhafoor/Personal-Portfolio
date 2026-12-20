@@ -1,12 +1,12 @@
 .projects-section {
   /* room above and below the line between two projects */
-  --space: 64px;
+  --space: 6.4rem;
   /* the border colours of the theme are too faint for lines on the page itself */
   --line: color-mix(in srgb, var(--color-text-muted) 32%, transparent);
   display: block;
   min-height: 0;
-  padding-top: 50px;
-  padding-bottom: 80px;
+  padding-top: 5rem;
+  padding-bottom: 8rem;
 }
 
 .projects-list {
@@ -21,7 +21,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   align-items: center;
-  gap: 70px;
+  gap: 7rem;
 }
 
 .project-row + .project-row {
@@ -38,17 +38,17 @@
 }
 
 .project-frame {
-  padding: 14px;
+  padding: 1.4rem;
   background: linear-gradient(135deg, rgba(var(--color-primary-rgb), 0.28), rgba(var(--color-primary-rgb), 0.06));
   border: 1px solid var(--color-border-light);
-  border-radius: 24px;
+  border-radius: 2.4rem;
 }
 
 .project-shot {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 1.4rem;
 }
 
 .project-shot img {
@@ -60,27 +60,27 @@
 .project-kind {
   display: inline-block;
   margin: 0;
-  padding: 5px 14px;
+  padding: 0.5rem 1.4rem;
   background: rgba(var(--color-primary-rgb), 0.12);
-  border-radius: 20px;
+  border-radius: 2rem;
   color: var(--color-primary-text);
-  font-size: 13px;
+  font-size: 1.3rem;
   font-weight: 600;
   line-height: 1.4;
 }
 
 .project-title {
-  margin: 20px 0 0;
+  margin: 2rem 0 0;
   color: var(--color-text-primary);
-  font-size: 38px;
+  font-size: 3.8rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .project-description {
-  margin: 18px 0 0;
+  margin: 1.8rem 0 0;
   color: var(--color-text-muted);
-  font-size: 17px;
+  font-size: 1.7rem;
   line-height: 1.7;
   text-wrap: pretty;
 }
@@ -89,32 +89,32 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px 28px;
-  margin: 30px 0 0;
-  padding: 20px 0;
+  gap: 1rem 2.8rem;
+  margin: 3rem 0 0;
+  padding: 2rem 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   color: var(--color-text-secondary);
-  font-size: 14px;
+  font-size: 1.4rem;
   list-style: none;
 }
 
 .project-tech li {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.8rem;
 }
 
 .project-tech .tech-icon {
-  font-size: 18px;
+  font-size: 1.8rem;
 }
 
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 30px;
-  font-size: 14.5px;
+  gap: 1rem;
+  margin-top: 3rem;
+  font-size: 1.45rem;
   font-weight: 600;
 }
 
@@ -122,11 +122,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  height: 46px;
-  padding: 0 18px;
+  gap: 0.9rem;
+  height: 4.6rem;
+  padding: 0 1.8rem;
   border: 1px solid var(--color-border-light);
-  border-radius: 12px;
+  border-radius: 1.2rem;
   color: var(--color-text-primary);
   text-decoration: none;
   white-space: nowrap;
@@ -140,11 +140,11 @@
 
 .project-links i {
   color: var(--color-primary);
-  font-size: 13px;
+  font-size: 1.3rem;
 }
 
 .project-links .project-details {
-  padding: 0 22px;
+  padding: 0 2.2rem;
   background: var(--gradient-primary);
   border: none;
   color: #ffffff;
@@ -157,75 +157,75 @@
 
 .project-links .project-details i {
   color: #ffffff;
-  font-size: 12px;
+  font-size: 1.2rem;
   transition: transform 0.25s ease;
 }
 
 .project-details:hover i,
 .projects-more a:hover i {
-  transform: translateX(4px);
+  transform: translateX(0.4rem);
 }
 
 .project-links a:focus-visible,
 .projects-more a:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
+  outline: 0.2rem solid var(--color-primary);
+  outline-offset: 0.3rem;
 }
 
 .projects-more {
-  margin: 70px 0 0;
+  margin: 7rem 0 0;
   color: var(--color-text-muted);
-  font-size: 15px;
+  font-size: 1.5rem;
   line-height: 1.5;
   text-align: center;
 }
 
 .projects-more a {
-  margin-left: 6px;
+  margin-left: 0.6rem;
   color: var(--color-primary-text);
   font-weight: 600;
   text-decoration: none;
 }
 
 .projects-more i {
-  margin-left: 4px;
-  font-size: 12px;
+  margin-left: 0.4rem;
+  font-size: 1.2rem;
   transition: transform 0.25s ease;
 }
 
 /* ---------- laptops ---------- */
 
-@media (max-width: 1400px) {
+@media (max-width: 1260px) {
   .projects-section {
-    --space: 52px;
+    --space: 5.2rem;
   }
 
   .project-row {
-    gap: 48px;
+    gap: 4.8rem;
   }
 
   .project-title {
-    font-size: 32px;
+    font-size: 3.2rem;
   }
 
   .project-description {
-    font-size: 16px;
+    font-size: 1.6rem;
   }
 }
 
 /* ---------- tablets and phones: picture above the text ---------- */
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
   .projects-section {
-    --space: 48px;
-    padding-top: 36px;
-    padding-bottom: 70px;
+    --space: 4.8rem;
+    padding-top: 3.6rem;
+    padding-bottom: 7rem;
   }
 
   .project-row,
   .project-row:nth-child(even) {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
+    gap: 2.8rem;
   }
 
   .project-row:nth-child(even) .project-frame {
@@ -233,61 +233,61 @@
   }
 
   .projects-more {
-    margin-top: 56px;
+    margin-top: 5.6rem;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 540px) {
   .projects-section {
-    --space: 38px;
+    --space: 3.8rem;
   }
 
   .project-row,
   .project-row:nth-child(even) {
-    gap: 22px;
+    gap: 2.2rem;
   }
 
   .project-frame {
-    padding: 8px;
-    border-radius: 18px;
+    padding: 0.8rem;
+    border-radius: 1.8rem;
   }
 
   .project-shot {
-    border-radius: 11px;
+    border-radius: 1.1rem;
   }
 
   .project-title {
-    margin-top: 14px;
-    font-size: 26px;
+    margin-top: 1.4rem;
+    font-size: 2.6rem;
   }
 
   .project-description {
-    margin-top: 12px;
-    font-size: 15px;
+    margin-top: 1.2rem;
+    font-size: 1.5rem;
     line-height: 1.6;
   }
 
   .project-tech {
-    gap: 8px 18px;
-    margin-top: 22px;
-    padding: 15px 0;
-    font-size: 13px;
+    gap: 0.8rem 1.8rem;
+    margin-top: 2.2rem;
+    padding: 1.5rem 0;
+    font-size: 1.3rem;
   }
 
   .project-links {
-    gap: 8px;
-    margin-top: 22px;
+    gap: 0.8rem;
+    margin-top: 2.2rem;
   }
 
   .project-links a,
   .project-links .project-details {
     flex: 1 1 auto;
-    padding: 0 14px;
+    padding: 0 1.4rem;
   }
 
   .projects-more a {
     display: block;
-    margin: 4px 0 0;
+    margin: 0.4rem 0 0;
   }
 }
 

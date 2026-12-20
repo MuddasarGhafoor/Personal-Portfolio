@@ -7,51 +7,51 @@
 .home-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 1.2rem;
   min-height: 70vh;
   align-items: center;
 }
 
 .identity {
-  border-left: 2px solid var(--color-primary);
-  padding-left: 22px;
+  border-left: 0.2rem solid var(--color-primary);
+  padding-left: 2.2rem;
 }
 
 .eyebrow {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 1.6rem;
+  margin-bottom: 2.4rem;
 }
 
 .eyebrow-line {
-  width: 40px;
+  width: 4rem;
   height: 1px;
   background: var(--color-secondary);
 }
 
 .eyebrow-text {
-  font-size: 12px;
-  letter-spacing: 3px;
+  font-size: 1.2rem;
+  letter-spacing: 0.3rem;
   color: var(--color-primary-text);
 }
 
 .name {
-  margin-bottom: 22px;
+  margin-bottom: 2.2rem;
 }
 
 .name-bold,
 .name-light,
 .name-outline-container {
   display: block;
-  font-size: 48px;
+  font-size: 4.8rem;
   line-height: 1.2;
 }
 
 .name-bold {
   color: var(--color-text-primary);
   font-weight: 800;
-  letter-spacing: -2px;
+  letter-spacing: -0.2rem;
 }
 
 .name-light {
@@ -106,8 +106,8 @@
 .typing-cursor {
   color: var(--color-primary);
   display: inline-block;
-  margin-left: 2px;
-  width: 2px;
+  margin-left: 0.2rem;
+  width: 0.2rem;
   position: relative;
   top: -1px;
 }
@@ -116,14 +116,14 @@
 .status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 1rem;
   align-self: flex-start;
-  padding: 8px 16px 8px 14px;
+  padding: 0.8rem 1.6rem 0.8rem 1.4rem;
   border: 1px solid var(--color-border);
   border-radius: 999px;
   background: var(--color-bg-card);
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: 1.3rem;
   letter-spacing: 1px;
   text-decoration: none;
   transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
@@ -131,8 +131,8 @@
 
 .status-dot {
   flex-shrink: 0;
-  width: 8px;
-  height: 8px;
+  width: 0.8rem;
+  height: 0.8rem;
   border-radius: 50%;
   background: #22c55e;
   animation: statusPing 2s ease-out infinite;
@@ -148,7 +148,7 @@
 }
 
 .status-arrow {
-  font-size: 11px;
+  font-size: 1.1rem;
   color: var(--color-primary);
   transition: transform 0.2s ease;
 }
@@ -156,16 +156,16 @@
 .status-pill:hover {
   border-color: var(--color-primary);
   color: var(--color-text-primary);
-  transform: translateX(2px);
+  transform: translateX(0.2rem);
 }
 
 .status-pill:hover .status-arrow {
-  transform: translateX(3px);
+  transform: translateX(0.3rem);
 }
 
 .status-pill:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
+  outline: 0.2rem solid var(--color-primary);
+  outline-offset: 0.3rem;
 }
 
 /* the green "available" dot sends out a soft ring */
@@ -176,7 +176,7 @@
 
   70%,
   100% {
-    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 0.8rem rgba(34, 197, 94, 0);
   }
 }
 
@@ -188,21 +188,21 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 18px;
-  margin-bottom: 24px;
+  gap: 1.8rem;
+  margin-bottom: 2.4rem;
 }
 
 .cta-primary {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 1.2rem;
   background: transparent;
   border: 1px solid var(--color-primary);
-  padding: 16px 28px;
+  padding: 1.6rem 2.8rem;
   color: var(--color-text-primary);
-  font-size: 14px;
+  font-size: 1.4rem;
   font-weight: 500;
-  letter-spacing: 2px;
+  letter-spacing: 0.2rem;
   cursor: pointer;
   transition: all var(--transition-fast);
   position: relative;
@@ -230,17 +230,17 @@
 }
 
 .cta-primary:hover .cta-arrow {
-  transform: translateX(4px);
+  transform: translateX(0.4rem);
 }
 
 .cta-line {
-  width: 60px;
+  width: 6rem;
   height: 1px;
   background: linear-gradient(90deg, var(--color-primary), transparent);
 }
 
 .quote {
-  font-size: 32px;
+  font-size: 3.2rem;
   line-height: 1.3;
   color: var(--color-text-muted);
   font-weight: 300;
@@ -254,24 +254,24 @@
 }
 
 .bottom-bar {
-  padding: 32px;
+  padding: 3.2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: var(--color-bg-card-alt);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(1rem);
 }
 
 .social {
   display: flex;
-  gap: 24px;
+  gap: 2.4rem;
 }
 
 .social .social-link {
   color: var(--color-text-muted);
   text-decoration: none;
-  font-size: 12px;
-  letter-spacing: 2px;
+  font-size: 1.2rem;
+  letter-spacing: 0.2rem;
   transition: all var(--transition-fast);
   position: relative;
 }
@@ -279,7 +279,7 @@
 .social .social-link::after {
   content: '';
   position: absolute;
-  bottom: -4px;
+  bottom: -0.4rem;
   left: 0;
   width: 0;
   height: 1px;
@@ -298,17 +298,17 @@
 .scroll {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 1.8rem;
 }
 
 .scroll-text {
-  font-size: 12px;
-  letter-spacing: 2px;
+  font-size: 1.2rem;
+  letter-spacing: 0.2rem;
   color: var(--color-primary-text);
 }
 
 .scroll-line {
-  width: 40px;
+  width: 4rem;
   height: 1px;
   background: var(--color-secondary);
   animation: scrollLine 2s ease-in-out infinite;
@@ -318,35 +318,35 @@
 
   0%,
   100% {
-    width: 40px;
+    width: 4rem;
     opacity: 0.5;
   }
 
   50% {
-    width: 80px;
+    width: 8rem;
     opacity: 1;
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 921px) {
   .name-bold,
   .name-light,
   .name-outline-container {
-    font-size: 40px;
+    font-size: 4rem;
   }
 
   .quote {
-    font-size: 28px;
+    font-size: 2.8rem;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 691px) {
   .home-content {
     grid-template-columns: 1fr;
     min-height: 80vh;
     align-items: flex-start;
-    margin-left: 25px;
-    margin-top: 10px;
+    margin-left: 2.5rem;
+    margin-top: 1rem;
   }
 
   .statement {
@@ -366,24 +366,24 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 432px) {
   .home-content {
-    margin-top: 25px;
-    margin-left: 10px;
+    margin-top: 2.5rem;
+    margin-left: 1rem;
   }
 
   .eyebrow-text {
-    font-size: 11px;
+    font-size: 1.1rem;
   }
 
   .name-bold,
   .name-light,
   .name-outline-container {
-    font-size: 32px;
+    font-size: 3.2rem;
   }
 
   .cta-primary {
-    padding: 14px;
+    padding: 1.4rem;
   }
 
   .cta-line {
@@ -391,15 +391,15 @@
   }
 
   .quote {
-    font-size: 22px;
+    font-size: 2.2rem;
   }
 
   .social {
-    gap: 12px;
+    gap: 1.2rem;
   }
 
   .social .social-link {
-    font-size: 10px;
+    font-size: 1rem;
     letter-spacing: 0px;
   }
 }
