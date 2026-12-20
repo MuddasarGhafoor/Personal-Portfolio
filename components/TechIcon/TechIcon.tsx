@@ -1,4 +1,4 @@
-import type { Skill } from '@/lib/data';
+import type { Skill } from '@/content/skills';
 import './tech-icon.css';
 
 /* a technology logo in its real colour; its size comes from where it is used */

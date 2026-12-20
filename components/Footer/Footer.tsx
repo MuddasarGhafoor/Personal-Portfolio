@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { footerContent, services } from '@/lib/data';
+import { services } from '@/content/services';
+import { footerContent } from '@/content/site';
 import { scrollToSection } from '@/lib/scroll';
 import './footer.css';
 

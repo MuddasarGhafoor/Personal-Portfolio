@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { homeContent, socialLinks } from '@/lib/data';
+import { homeContent } from '@/content/home';
+import { socialLinks } from '@/content/site';
 import { scrollToSection } from '@/lib/scroll';
 import './home.css';
 
@@ -85,8 +86,8 @@ export default function Home() {
             </div>
 
             <h1 className="name">
-              <span className="name-bold">MUDDASAR</span>
-              <span className="name-light">ALI GHAFOOR</span>
+              <span className="name-bold">{homeContent.firstName}</span>
+              <span className="name-light">{homeContent.lastName}</span>
               {/* screen readers get every title once, not letters changing */}
               <span className="sr-only">{titles.join(', ')}</span>
               <div className="name-outline-container" aria-hidden="true">

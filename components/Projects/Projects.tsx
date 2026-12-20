@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { codePlayUrl, findSkill, projects } from '@/lib/data';
+import { codePlayUrl, projects, projectsMore } from '@/content/projects';
+import { findSkill } from '@/content/skills';
 import TechIcon from '@/components/TechIcon/TechIcon';
 import './projects.css';
 
@@ -73,9 +74,9 @@ export default function Projects() {
       </div>
 
       <p className="projects-more">
-        Want to see more?{' '}
+        {projectsMore.text}{' '}
         <a href={`${codePlayUrl}/projects`} target="_blank" rel="noopener noreferrer">
-          All my projects are on CodePlay <i className="fas fa-arrow-right" aria-hidden="true"></i>
+          {projectsMore.link} <i className="fas fa-arrow-right" aria-hidden="true"></i>
         </a>
       </p>
     </div>

@@ -1,6 +1,8 @@
 'use client';
 
-import { contactEmail, siteConfig } from '@/lib/data';
+import { contactEmail } from '@/content/contact';
+import { errorContent } from '@/content/error-pages';
+import { siteConfig } from '@/content/site';
 import PaintMessage from '@/components/PaintMessage/PaintMessage';
 import './icons/icons.css';
 import './globals.css';
@@ -10,17 +12,17 @@ export default function GlobalError() {
   return (
     <html lang="en">
       <body className="dark theme-ocean">
-        <title>{`Something went wrong | ${siteConfig.name}`}</title>
+        <title>{`${errorContent.title} | ${siteConfig.name}`}</title>
         <main>
           <PaintMessage
             word="Oops"
-            title="Something went wrong"
-            text="That's on my side, not yours. Trying again often helps."
+            title={errorContent.title}
+            text={errorContent.text}
           >
             <button type="button" onClick={() => window.location.reload()}>
-              <i className="fas fa-rotate-left" aria-hidden="true"></i>Try again
+              <i className="fas fa-rotate-left" aria-hidden="true"></i>{errorContent.retryButton}
             </button>
-            <a href={`mailto:${contactEmail}`}><i className="fas fa-envelope" aria-hidden="true"></i>Email me</a>
+            <a href={`mailto:${contactEmail}`}><i className="fas fa-envelope" aria-hidden="true"></i>{errorContent.emailButton}</a>
           </PaintMessage>
         </main>
       </body>

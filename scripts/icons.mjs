@@ -21,7 +21,7 @@ const families = {
 async function findUsedIcons() {
   const used = { fas: new Set(), far: new Set(), fab: new Set(), devicon: new Set() };
 
-  for (const folder of ['app', 'components', 'lib']) {
+  for (const folder of ['app', 'components', 'content']) {
     for (const file of await readdir(folder, { recursive: true })) {
       if (!/\.tsx?$/.test(file)) continue;
       const code = await readFile(join(folder, file), 'utf8');

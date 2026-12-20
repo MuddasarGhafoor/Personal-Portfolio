@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode, RefObject } from 'react';
-import { replyTime } from '@/lib/data';
+import { chatContent } from '@/content/chat';
 import './contact-chat.css';
 
 const fields = ['name', 'email', 'message'] as const;
@@ -11,23 +11,12 @@ type Answers = Record<Field, string>;
 
 const emptyAnswers: Answers = { name: '', email: '', message: '' };
 const maxLengths = { name: 100, email: 200, message: 5000 };
-const placeholders = {
-  name: 'Type your name...',
-  email: 'Type your email address...',
-  message: 'Type your message...'
-};
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /* unfinished chats stay here until the tab is closed */
 const STORAGE_KEY = 'contact-chat';
 const TYPING_TIME = 600;
-
-function question(field: Field, answers: Answers) {
-  if (field === 'name') return "Hi! What's your name?";
-  if (field === 'email') return `Nice to meet you, ${answers.name}! What's your email address?`;
-  return 'Thanks! What would you like to talk about?';
-}
 
 async function sendEmail(answers: Answers) {
   const response = await fetch('/api/contact', {
@@ -149,7 +138,7 @@ export default function ContactChat() {
     hasStarted.current = true;
 
     if (active === 'email' && !emailPattern.test(value)) {
-      setNotice("Hmm, that doesn't look like a valid email address. Could you check it?");
+      setNotice(chatContent.invalidEmail);
       return;
     }
 
@@ -176,7 +165,7 @@ export default function ContactChat() {
     } catch (error) {
       setStatus('open');
       const reason = error instanceof Error ? error.message : 'The message could not be sent.';
-      setNotice(`Oops! ${reason} Nothing is lost: you can try again, or write to my email address instead.`);
+      setNotice(chatContent.failed(reason));
     }
   };
 
@@ -206,7 +195,7 @@ export default function ContactChat() {
     value: draft,
     onChange: (event: { target: { value: string } }) => setDraft(event.target.value),
     onKeyDown: handleKeyDown,
-    placeholder: active && placeholders[active],
+    placeholder: active && chatContent.placeholders[active],
     'aria-label': `Your ${active}`,
     maxLength: active && maxLengths[active],
     className: 'chat-input',
@@ -215,10 +204,10 @@ export default function ContactChat() {
   return (
     <div className="chat-panel">
       <div className="chat-header">
-        <span className="chat-avatar" aria-hidden="true">M</span>
+        <span className="chat-avatar" aria-hidden="true">{chatContent.owner[0]}</span>
         <div className="chat-owner">
-          <strong>Muddasar</strong>
-          <span>Replies {replyTime}</span>
+          <strong>{chatContent.owner}</strong>
+          <span>{chatContent.status}</span>
         </div>
 
         {isResetting ? (
@@ -259,7 +248,7 @@ export default function ContactChat() {
           return (
             <Fragment key={field}>
               <ChatRow from="robot">
-                <p className="chat-bubble">{question(field, answers)}</p>
+                <p className="chat-bubble">{chatContent.questions[field](answers.name)}</p>
               </ChatRow>
               {answers[field] && (
                 <ChatRow from="user" isEditing={editing === field}>
@@ -274,7 +263,7 @@ export default function ContactChat() {
         {isReview && (
           <ChatRow from="robot">
             <div className="chat-bubble chat-review">
-              <p>Is everything right? Then send it.</p>
+              <p>{chatContent.review}</p>
               <dl>
                 {fields.map(field => (
                   <div key={field}>
@@ -302,7 +291,7 @@ export default function ContactChat() {
 
         {status === 'sent' && (
           <ChatRow from="robot">
-            <p className="chat-bubble">{`Your message is sent. Thanks for reaching out, ${answers.name}! I'll get back to you ${replyTime}.`}</p>
+            <p className="chat-bubble">{chatContent.sent(answers.name)}</p>
           </ChatRow>
         )}
       </div>

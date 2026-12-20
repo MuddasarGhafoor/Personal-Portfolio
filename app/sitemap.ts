@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
-import { privacyContent, siteConfig } from '@/lib/data';
+import { privacyContent } from '@/content/privacy';
+import { siteConfig } from '@/content/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

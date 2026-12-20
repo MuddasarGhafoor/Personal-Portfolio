@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { journey } from '@/lib/data';
+import { journey } from '@/content/experience';
 import './experience.css';
 
 export default function Experience() {

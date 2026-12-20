@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { skillCategories, type SkillCategory } from '@/lib/data';
+import { skillCategories, type SkillCategory } from '@/content/skills';
 import TechIcon from '@/components/TechIcon/TechIcon';
 import './skills.css';
 

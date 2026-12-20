@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { siteConfig, themeConfigs } from '@/lib/data';
+import { siteConfig } from '@/content/site';
+import { themeConfigs } from '@/lib/themes';
 import ClientWrapper from './ClientWrapper';
 import './icons/icons.css';
 import './globals.css';

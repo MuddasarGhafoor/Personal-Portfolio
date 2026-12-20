@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { themeConfigs, type ColorTheme } from '@/lib/data';
+import { themeConfigs, type ColorTheme } from '@/lib/themes';
 
 const STORAGE_KEY = 'theme-preferences';
 

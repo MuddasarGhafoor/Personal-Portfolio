@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { contactDetails, contactIntro, socialLinks } from '@/lib/data';
+import { contactDetails, contactIntro } from '@/content/contact';
+import { socialLinks } from '@/content/site';
 import ContactChat from './ContactChat';
 import './contact.css';
 

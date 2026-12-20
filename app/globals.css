@@ -20,7 +20,7 @@
    from, to: the gradient of buttons, chat and footer strip
    text: the colour of text on that gradient
    page: the background in the light mode
-   The names for the theme panel are in lib/data.ts. Text needs a contrast of at least 4.5. */
+   The names for the theme panel are in lib/themes.ts. Text needs a contrast of at least 4.5. */
 
 .theme-ocean {
   --theme-on-light: 37, 99, 235;

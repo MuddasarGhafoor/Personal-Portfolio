@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { privacyContent, siteConfig } from '@/lib/data';
+import { privacyContent } from '@/content/privacy';
+import { siteConfig } from '@/content/site';
 import Background from '@/components/Background/Background';
 import Privacy from '@/components/Privacy/Privacy';
 

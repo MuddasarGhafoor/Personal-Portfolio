@@ -1,22 +1,24 @@
 'use client';
 
-import { contactEmail, siteConfig } from '@/lib/data';
+import { contactEmail } from '@/content/contact';
+import { errorContent } from '@/content/error-pages';
+import { siteConfig } from '@/content/site';
 import PaintMessage from '@/components/PaintMessage/PaintMessage';
 
 /* shown instead of the page when something in it breaks, the dock and the theme button stay */
 export default function ErrorPage({ retry }: { retry: () => void }) {
   return (
     <>
-      <title>{`Something went wrong | ${siteConfig.name}`}</title>
+      <title>{`${errorContent.title} | ${siteConfig.name}`}</title>
       <PaintMessage
         word="Oops"
-        title="Something went wrong"
-        text="That's on my side, not yours. Trying again often helps."
+        title={errorContent.title}
+        text={errorContent.text}
       >
         <button type="button" onClick={retry}>
-          <i className="fas fa-rotate-left" aria-hidden="true"></i>Try again
+          <i className="fas fa-rotate-left" aria-hidden="true"></i>{errorContent.retryButton}
         </button>
-        <a href={`mailto:${contactEmail}`}><i className="fas fa-envelope" aria-hidden="true"></i>Email me</a>
+        <a href={`mailto:${contactEmail}`}><i className="fas fa-envelope" aria-hidden="true"></i>{errorContent.emailButton}</a>
       </PaintMessage>
     </>
   );

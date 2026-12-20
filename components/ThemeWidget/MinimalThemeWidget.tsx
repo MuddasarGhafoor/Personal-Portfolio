@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { useTheme } from '@/components/ThemeWidget/ThemeContext';
-import { themeConfigs } from '@/lib/data';
+import { themeConfigs } from '@/lib/themes';
 import { preparePaint, spillPaint } from './liquidPaint';
 import './minimal-theme-widget.css';
 

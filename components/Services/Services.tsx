@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
-import { services, findSkill } from '@/lib/data';
+import { services, servicesContact } from '@/content/services';
+import { findSkill } from '@/content/skills';
 import { scrollToSection } from '@/lib/scroll';
 import TechIcon from '@/components/TechIcon/TechIcon';
 import './services.css';
@@ -60,9 +61,9 @@ export default function Services() {
       </div>
 
       <p className="services-contact">
-        Not sure which one you need?{' '}
+        {servicesContact.text}{' '}
         <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>
-          Tell me your idea <i className="fas fa-arrow-right" aria-hidden="true"></i>
+          {servicesContact.link} <i className="fas fa-arrow-right" aria-hidden="true"></i>
         </a>
       </p>
     </div>

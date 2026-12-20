@@ -2,9 +2,8 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { featureFlags } from '@/lib/data';
+import { featureFlags, loadingConfig } from '@/content/site';
 import { ThemeProvider } from '@/components/ThemeWidget/ThemeContext';
-import { loadingConfig } from '@/lib/data';
 import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
 import ThemeWidget from '@/components/ThemeWidget/MinimalThemeWidget';

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { bioContent } from '@/lib/data';
+import { bioContent } from '@/content/about';
 import './about.css';
 
 export default function About() {
@@ -36,7 +36,7 @@ export default function About() {
                 <span className="terminal-dot yellow"></span>
                 <span className="terminal-dot green"></span>
               </div>
-              <span className="terminal-title">user@muddasar:~ /about/whoami</span>
+              <span className="terminal-title">{bioContent.terminalTitle}</span>
               <div className="terminal-command-indicator">●</div>
             </div>
             <div className="terminal-content">

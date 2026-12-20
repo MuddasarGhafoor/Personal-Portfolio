@@ -1,4 +1,5 @@
-import { contactEmail, privacyContent } from '@/lib/data';
+import { contactEmail } from '@/content/contact';
+import { privacyContent } from '@/content/privacy';
 import AttractiveSectionHeader from '@/components/AttractiveSectionHeader/AttractiveSectionHeader';
 import './privacy.css';
 
